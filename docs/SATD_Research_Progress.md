@@ -1,5 +1,7 @@
 # SATD Embedding Comparison
 
+> **This is a dated document.** It covers experiments 1–3 only. Since it was written, the BGE-M3 code has been added to the [Pipeline B notebook](../experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb), and Pipeline B's split was found to leak paraphrased copies as well. The current overview is [`EXPERIMENTS.md`](../EXPERIMENTS.md).
+
 **Research Progress and Experimental Findings**  
 25 August 2026
 
@@ -93,7 +95,7 @@ The experimental work developed into two related pipelines. Pipeline A evaluates
 
 | Date | Milestone |
 |---|---|
-| ~20 Jun 2026 | Pipeline A findings summary PDF appears in `results/`. |
+| ~20 Jun 2026 | Pipeline A findings summary PDF appears in `experiments/01_pipeline_a_from_scratch/results/`. |
 | 7 Jul 2026 | Pipeline A notebook, keyword files, Phase 5/6 result CSVs, and README document the from-scratch experiment. |
 | 3 Aug 2026 | Pipeline B notebook and report compare the paper-data protocol with Pipeline A using Qwen3 and E5. |
 | 12 Aug 2026 | BGE-M3 is added to the same Pipeline B protocol; report committed, but the BGE training notebook is not in the repository. |

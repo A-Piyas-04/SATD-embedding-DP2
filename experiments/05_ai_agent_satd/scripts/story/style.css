@@ -1,0 +1,86 @@
+@page { size: A4; margin: 19mm 20mm 19mm 20mm;
+  @bottom-left { content: "The debt that never says TODO"; font: 8pt Bahnschrift, sans-serif; color: #6a747c; }
+  @bottom-right { content: counter(page); font: 600 9pt Bahnschrift, sans-serif; color: #14212b; } }
+@page cover { margin: 0; @bottom-left { content: none } @bottom-right { content: none } }
+:root { --ink:#14212b; --mut:#5b6770; --line:#d6dbde; --ai:#237ee0; --hu:#f0702b; --hl:#ffe45c; --tint:#f1f4f6; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html { font: 10.9pt/1.56 Constantia, Georgia, serif; color: var(--ink); font-variant-numeric: lining-nums; }
+body { margin: 0; }
+a { color: inherit; }
+h1,h2,h3,.sans,table,svg text { font-family: Bahnschrift, "Segoe UI", sans-serif; }
+p { margin: 0 0 3.1mm; orphans: 3; widows: 3; }
+.wide { margin-right: -52mm !important; clear: both; }
+table.wide { width: 170mm; }
+
+/* cover */
+.cover { page: cover; width: 210mm; height: 297mm; background: var(--ink); color: #fff; padding: 26mm 22mm 20mm; display: flex; flex-direction: column; break-after: page; }
+.cover .code { white-space: nowrap; font: 11.8pt/2.1 "Cascadia Mono", Consolas, monospace; color: #9fb0bb; }
+.cover .code i { font-style: normal; color: #56666f; display: inline-block; width: 10mm; }
+.cover .code mark { color: var(--ink); }
+.cover h1 { font-size: 50pt; line-height: 1.02; font-weight: 700; letter-spacing: -.4pt; margin: auto 0 7mm; max-width: 160mm; }
+.cover .sub { font-size: 15pt; line-height: 1.45; max-width: 142mm; color: #dfe6ea; }
+.cover .meta { margin-top: 24mm; font: 10pt/1.55 Bahnschrift, sans-serif; color: #b4c1c9; max-width: 150mm; }
+
+/* one section = one page */
+.page { break-before: page; padding-right: 52mm; }
+.ch { display: grid; grid-template-columns: 19mm 1fr auto; column-gap: 0; margin: 0 -52mm 6mm 0; padding-top: 4mm; border-top: 1.1mm solid var(--ink); }
+.ch b { font: 700 40pt/.95 Bahnschrift, sans-serif; }
+.ch h2 { font-size: 23pt; line-height: 1.12; font-weight: 700; margin: 0; }
+.ch p { font-style: italic; font-size: 12.5pt; line-height: 1.4; color: var(--mut); margin: 1.6mm 0 0; }
+.ch .tags { font: 21pt/1.15 "Segoe UI Emoji"; padding-left: 5mm; white-space: nowrap; } .ch.sub .tags { font-size: 18pt; }
+.ch.sub { border-top-width: .4mm; } .ch.sub b { font-size: 21pt; line-height: 1.05; color: #8b979f; } .ch.sub h2 { font-size: 18pt; line-height: 1.2; }
+
+/* key facts: datasets, cleaning, training, files */
+.key { margin: 5mm -52mm 6mm 0; clear: both; border: .5mm solid var(--ink); background: var(--tint); break-inside: avoid; }
+.key h3 { margin: 0; background: var(--ink); color: #fff; padding: 2.2mm 4mm; font-size: 13pt; display: flex; align-items: center; gap: 3mm; }
+.key h3 i { font: 15pt/1 "Segoe UI Emoji"; }
+.key h3 b { background: var(--hl); color: var(--ink); padding: .7mm 2.2mm .5mm; font-size: 10pt; letter-spacing: .5pt; white-space: nowrap; }
+.key dl { display: grid; grid-template-columns: 34mm 1fr; margin: 0; padding: 2.4mm 4mm 2.6mm; font: 9.5pt/1.45 Bahnschrift, sans-serif; }
+.key dt { font-weight: 700; padding: 1mm 0; } .key dd { margin: 0; padding: 1mm 0; }
+.e { font-family: "Segoe UI Emoji"; font-style: normal; font-weight: 400; }
+table .lab { white-space: nowrap; font-weight: 700; }
+.two { display: grid; grid-template-columns: 1fr 1fr; column-gap: 9mm; }
+
+h3 { font-size: 13pt; line-height: 1.25; font-weight: 700; margin: 6.5mm 0 1.8mm; break-after: avoid; }
+.lead { font-size: 13pt; line-height: 1.52; }
+.big { font: 700 17pt/1.32 Bahnschrift, sans-serif; margin: 6mm 0; break-inside: avoid; }
+mark { background: var(--hl); color: inherit; padding: 0 .6mm; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ai { color: #1a67bb; font-weight: 700; } .hu { color: #b84a0e; font-weight: 700; }
+
+/* margin notes */
+aside { float: right; clear: right; width: 43mm; margin: 1mm -52mm 5mm 0; font: 8.7pt/1.42 Bahnschrift, sans-serif; color: var(--mut); break-inside: avoid; }
+aside b { display: block; color: var(--ink); font-size: 9.4pt; }
+aside b::before { content: "// "; color: #9aa6ad; }
+
+/* real comments */
+.spec { margin: 4mm 0; }
+.spec div { break-inside: avoid; background: var(--tint); padding: 2.6mm 4mm; margin-bottom: 1.2mm; font: 9.6pt/1.5 "Cascadia Mono", Consolas, monospace; }
+.spec small { display: block; font: 8.4pt/1.4 Bahnschrift, sans-serif; margin-top: .6mm; color: var(--mut); }
+
+figure { margin: 5mm 0 6mm; break-inside: avoid; }
+figure > b { display: block; font: 700 11.5pt/1.3 Bahnschrift, sans-serif; margin-bottom: 2.5mm; }
+figcaption { font: 8.8pt/1.45 Bahnschrift, sans-serif; color: var(--mut); margin-top: 2mm; }
+svg { display: block; width: 100%; height: auto; overflow: visible; }
+
+/* what if */
+.q { break-inside: avoid; margin: 0 -52mm 0 0; padding: 4.6mm 0 1.6mm; border-top: .3mm solid var(--line); display: grid; grid-template-columns: 118mm 43mm; column-gap: 9mm; }
+.q h3 { margin: 0 0 1.4mm; font-size: 13.5pt; }
+.q .r { font: 9pt/1.4 Bahnschrift, sans-serif; color: var(--mut); padding-top: 1mm; }
+.q .r span { display: block; font-size: 17pt; line-height: 1.2; font-weight: 700; color: var(--ink); }
+
+table { border-collapse: collapse; width: 100%; font-size: 9.3pt; line-height: 1.42; margin: 4mm 0 6mm; }
+th { text-align: left; font-weight: 700; border-bottom: .5mm solid var(--ink); padding: 1.6mm 3mm 1.6mm 0; vertical-align: bottom; }
+td { border-bottom: .25mm solid var(--line); padding: 2mm 3mm 2mm 0; vertical-align: top; }
+tr { break-inside: avoid; } td:first-child { font-weight: 600; }
+.num td:not(:first-child), .num th:not(:first-child) { text-align: right; }
+code { font: 8.6pt "Cascadia Mono", Consolas, monospace; overflow-wrap: anywhere; }
+ol, ul { margin: 0 0 4mm; padding-left: 5.5mm; } li { margin-bottom: 1.6mm; }
+.toc { list-style: none; padding: 0; margin: 4mm 0 0; font: 10.8pt/1.3 Bahnschrift, sans-serif; }
+.toc li { display: grid; grid-template-columns: 11mm 1fr 34mm 10mm; padding: 1.75mm 0; border-bottom: .25mm solid var(--line); margin: 0; }
+.toc li b { font-weight: 700; } .toc li span:last-child { text-align: right; } .toc a { text-decoration: none; }
+.sure { display: grid; grid-template-columns: 34mm 1fr; column-gap: 6mm; border-top: .3mm solid var(--line); padding: 4mm 0 1mm; break-inside: avoid; }
+.sure h3 { margin: 0; font-size: 14pt; } .sure p.k { font: 8.8pt/1.4 Bahnschrift, sans-serif; color: var(--mut); }
+.say { background: var(--ink); color: #fff; padding: 6mm 7mm 4mm; font-size: 12.3pt; line-height: 1.55; break-inside: avoid; margin: 4mm 0 6mm; }
+.say mark { color: var(--ink); }
+.qa { break-inside: avoid; margin-bottom: 3.6mm; } .qa b { font: 700 11.3pt/1.35 Bahnschrift, sans-serif; display: block; margin-bottom: .6mm; } .qa p { margin: 0; }
+li::marker { font-family: Bahnschrift, sans-serif; font-weight: 600; font-variant-numeric: lining-nums; }

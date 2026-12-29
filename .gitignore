@@ -1,16 +1,30 @@
-# Large data files
+# Large data files (hosted on Google Drive, see data/README.md)
 *.npy
 *.csv
 *.joblib
 *.pkl
 *.parquet
 *.zip
-data/raw/
+**/data/raw/
 models/
 
-# Exceptions — keep results CSVs and keyword txt files
-!results/*.csv
+# Generated files
+node_modules/
+__pycache__/
+*.pyc
+.cache/
+.pylibs/
+
+# Exceptions: small result files that belong in git
+!experiments/*/results/*.csv
 !data/keywords/*.txt
+
+# Experiment 05: only the final dataset is tracked.
+# data/processed/label_sample*.csv (the key to the blind rating sheet) stays
+# ignored on purpose, so that raters with access to this repo do not see it.
+!experiments/05_ai_agent_satd/data/processed/satd_ai_vs_human.csv
+
+# Exceptions: demo files
 !Demo/models/
 !Demo/models/README.md
 !satd-app/models/

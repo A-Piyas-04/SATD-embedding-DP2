@@ -1,0 +1,63 @@
+{
+ "rows": 5715,
+ "by": {
+  "ai_explicit": 2328,
+  "ai_implicit": 2427,
+  "human_explicit": 840,
+  "human_implicit": 120
+ },
+ "repos": 1057,
+ "paper_list_finds_pct": {
+  "ai_explicit": 91.9,
+  "ai_implicit": 3.3,
+  "human_explicit": 98.6,
+  "human_implicit": 0.8
+ },
+ "paper_list_finds_all_pct": {
+  "ai": 46.7,
+  "human": 86.4
+ },
+ "paper_hits_only_noisy_words_pct": 33.5,
+ "implicit_share_by_agent": {
+  "Claude": [
+   53.0,
+   730
+  ],
+  "Copilot": [
+   50.1,
+   3092
+  ],
+  "Cursor": [
+   63.5,
+   598
+  ],
+  "Devin": [
+   28.2,
+   255
+  ],
+  "Jules": [
+   48.8,
+   80
+  ]
+ },
+ "top_phrases": {
+  "ai": {
+   "for now": 54.6,
+   "in a real": 12.5,
+   "simplified": 11.3,
+   "placeholder": 7.2,
+   "mock implementation": 4.3,
+   "in production": 4.1,
+   "not implemented": 2.1
+  },
+  "human": {
+   "for now": 59.1,
+   "placeholder": 11.3,
+   "in a real": 6.1,
+   "not implemented": 6.1,
+   "in production": 5.2,
+   "mock implementation": 5.2,
+   "simplified": 3.5
+  }
+ }
+}

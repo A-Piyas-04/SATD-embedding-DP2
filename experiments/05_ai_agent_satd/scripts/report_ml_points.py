@@ -1,0 +1,4 @@
+A5, BI, C5 = ML["A"], ML["B_ident"], ML["C_authorship"]
+f1 = lambda art, task, split, m="svm": A5[art][task][m][split]
+ML_POINT_1 = f"<b>Our earlier scores need to be re-run.</b> The training data we used already contains paraphrased copies of comments, and a random split puts copies of test comments into training. In a baseline test on code comments, the score for classifying the type of debt falls from {f1('code_comments','type','random_all')[0]:.2f} to {f1('code_comments','type','grouped_originals')[0]:.2f} (macro F1) when this is corrected."
+ML_POINT_2 = f"<b>Detectors trained on human SATD depend on marker words.</b> Our baseline finds {100*BI['svm_ai']['recall_with_marker']:.0f}% of the paper's AI comments that contain a word such as TODO, but {100*BI['svm_ai']['recall_without_marker']:.0f}% of those that do not. This is why a detector for implicit SATD is needed."

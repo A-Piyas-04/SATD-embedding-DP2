@@ -1,6 +1,6 @@
 """SATD inference used by the Gradio demo.
 
-Matches notebooks/satd-classifications-optimized V2.ipynb:
+Matches experiments/04_inference_458k_issues/satd-classifications-optimized V2.ipynb:
   text -> Qwen3-Embedding-0.6B (L2-normalized) -> identification XGBoost
        -> if SATD -> categorization XGBoost
 """

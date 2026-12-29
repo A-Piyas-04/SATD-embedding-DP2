@@ -1,0 +1,11 @@
+commit rows 220883 {('ai', False): 118365, ('ai', True): 578, ('ambiguous', False): 64492, ('ambiguous', True): 5274, ('bot', False): 1819, ('bot', True): 52, ('human', False): 22624, ('human', True): 7643, ('unknown', False): 36}
+batch 0 files 3111 satd 95
+batch 25 files 60115 satd 2444
+batch 50 files 121615 satd 4311
+batch 75 files 178953 satd 6407
+batch 100 files 236065 satd 8436
+batch 125 files 306439 satd 9700
+batch 150 files 378532 satd 12902
+batch 175 files 442494 satd 13399
+batch 200 files 504953 satd 13894
+commits 140888 {'ai': 73154, 'ambiguous': 50155, 'human': 16379, 'bot': 1189, 'unknown': 11} satd 15567 moved 0.10194642513008287

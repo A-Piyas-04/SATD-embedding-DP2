@@ -1,0 +1,143 @@
+{
+ "precision": {
+  "implicit_ai": [
+   19,
+   25,
+   0.57,
+   0.89
+  ],
+  "implicit_human": [
+   15,
+   25,
+   0.41,
+   0.77
+  ],
+  "paper_only_ai": [
+   1,
+   25,
+   0.01,
+   0.2
+  ],
+  "paper_only_human": [
+   2,
+   25,
+   0.02,
+   0.25
+  ],
+  "strict_ai": [
+   22,
+   25,
+   0.7,
+   0.96
+  ],
+  "strict_human": [
+   24,
+   25,
+   0.8,
+   0.99
+  ]
+ },
+ "dedup": {
+  "strict_blocks": {
+   "ai": [
+    3890,
+    2328
+   ],
+   "human": [
+    1113,
+    840
+   ]
+  },
+  "strict": {
+   "pct": {
+    "ai": 1.67,
+    "human": 2.54
+   },
+   "or": 0.495,
+   "ci": [
+    0.392,
+    0.625
+   ],
+   "p": 3.2e-09,
+   "n": 84418,
+   "without_copied_commits": {
+    "or": 0.498,
+    "ci": [
+     0.394,
+     0.628
+    ],
+    "p": 4.2e-09,
+    "n": 83516
+   },
+   "per_kloc": {
+    "ai": 0.274,
+    "human": 0.646
+   },
+   "per_kloc_precision_adjusted": {
+    "ai": 0.241,
+    "human": 0.62
+   }
+  },
+  "implicit_blocks": {
+   "ai": [
+    2805,
+    2427
+   ],
+   "human": [
+    150,
+    120
+   ]
+  },
+  "implicit": {
+   "pct": {
+    "ai": 2.23,
+    "human": 0.61
+   },
+   "or": 2.491,
+   "ci": [
+    1.924,
+    3.226
+   ],
+   "p": 4.5e-12,
+   "n": 84418,
+   "without_copied_commits": {
+    "or": 2.495,
+    "ci": [
+     1.929,
+     3.228
+    ],
+    "p": 3.4e-12,
+    "n": 83516
+   },
+   "per_kloc": {
+    "ai": 0.285,
+    "human": 0.092
+   },
+   "per_kloc_precision_adjusted": {
+    "ai": 0.217,
+    "human": 0.055
+   }
+  },
+  "explicit_or_implicit": {
+   "pct": {
+    "ai": 3.59,
+    "human": 3.02
+   },
+   "or": 0.821,
+   "ci": [
+    0.668,
+    1.008
+   ],
+   "p": 0.06,
+   "n": 84418
+  },
+  "implicit_share_of_all": {
+   "ai": 51.0,
+   "human": 12.5
+  }
+ },
+ "likely_copied_commits_pct": {
+  "ai": 1.2,
+  "human": 0.6
+ }
+}

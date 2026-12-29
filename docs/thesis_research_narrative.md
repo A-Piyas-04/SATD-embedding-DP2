@@ -1,8 +1,10 @@
 # SATD embedding comparison: research narrative
 
+> **This is a dated document.** It covers experiments 1–3 only. Since it was written, the BGE-M3 code has been added to the [Pipeline B notebook](../experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb), and Pipeline B's split was found to leak paraphrased copies as well. The current overview is [`EXPERIMENTS.md`](../EXPERIMENTS.md).
+
 This document reconstructs the thesis project from what is actually in this repository: notebooks, result CSVs, reports, keyword lists, and README/docs. It is written so a first-time researcher can see the problem, the questions, the chronology, both pipelines, the numbers, and the limits of the claims.
 
-**How this note was built.** Numbers come from [`results/phase5_results_summary.csv`](../results/phase5_results_summary.csv), [`results/phase6_identification_comparison.csv`](../results/phase6_identification_comparison.csv), [`results/phase6_categorization_comparison.csv`](../results/phase6_categorization_comparison.csv), [`navid-experiment/glm_pipeline_results.txt`](../navid-experiment/glm_pipeline_results.txt), [`navid-experiment/satd_report.md`](../navid-experiment/satd_report.md), and [`navid-experiment/satd_report_bge.md`](../navid-experiment/satd_report_bge.md). Methods come from [`notebooks/full_pipeline.ipynb`](../notebooks/full_pipeline.ipynb), [`docs/pipeline_a_from_scratch.md`](pipeline_a_from_scratch.md), [`docs/pipeline_b_paper_data.md`](pipeline_b_paper_data.md), and [`navid-experiment/glm_pipeline_artifacts_separated.ipynb`](../navid-experiment/glm_pipeline_artifacts_separated.ipynb). Large processed CSVs, embeddings, and `.joblib` models are **not** in git; they live on [Google Drive](https://drive.google.com/drive/folders/1E-jzrNGE2NyKEsrI8Ud9Phk3gx_8a2dD).
+**How this note was built.** Numbers come from [`experiments/01_pipeline_a_from_scratch/results/phase5_results_summary.csv`](../experiments/01_pipeline_a_from_scratch/results/phase5_results_summary.csv), [`experiments/01_pipeline_a_from_scratch/results/phase6_identification_comparison.csv`](../experiments/01_pipeline_a_from_scratch/results/phase6_identification_comparison.csv), [`experiments/01_pipeline_a_from_scratch/results/phase6_categorization_comparison.csv`](../experiments/01_pipeline_a_from_scratch/results/phase6_categorization_comparison.csv), [`experiments/02_pipeline_b_paper_data/results/glm_pipeline_results.txt`](../experiments/02_pipeline_b_paper_data/results/glm_pipeline_results.txt), [`experiments/02_pipeline_b_paper_data/satd_report.md`](../experiments/02_pipeline_b_paper_data/satd_report.md), and [`experiments/03_bge_m3_extension/satd_report_bge.md`](../experiments/03_bge_m3_extension/satd_report_bge.md). Methods come from [`experiments/01_pipeline_a_from_scratch/full_pipeline.ipynb`](../experiments/01_pipeline_a_from_scratch/full_pipeline.ipynb), [`experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md`](../experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md), [`experiments/02_pipeline_b_paper_data/pipeline_b_paper_data.md`](../experiments/02_pipeline_b_paper_data/pipeline_b_paper_data.md), and [`experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb`](../experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb). Large processed CSVs, embeddings, and `.joblib` models are **not** in git; they live on [Google Drive](https://drive.google.com/drive/folders/1E-jzrNGE2NyKEsrI8Ud9Phk3gx_8a2dD).
 
 **What this note does not do.** It does not invent experiments. It does not treat unread papers as if they were cited. Background SATD literature that is **not named in this repo** is marked as *field context*. The only paper cited by authors, year, and title in the repo is Sutoyo, Avgeriou, and Capiluppi (2024).
 
@@ -75,10 +77,10 @@ The work is two **similar but not identical** experiments, then an embedding swa
 
 | When (from git, report dates, file mtimes) | What |
 |---|---|
-| ~20 June 2026 | [`results/SATD_Findings_Summary.pdf`](../results/SATD_Findings_Summary.pdf) — Pipeline A summary |
+| ~20 June 2026 | [`experiments/01_pipeline_a_from_scratch/results/SATD_Findings_Summary.pdf`](../experiments/01_pipeline_a_from_scratch/results/SATD_Findings_Summary.pdf) — Pipeline A summary |
 | 7 July 2026 | Pipeline A notebook, keyword files, phase 5/6 CSVs, README (from-scratch story). GitHub: `https://github.com/A-Piyas-04/SATD-embedding-DP2.git`. Kaggle datasets under Shahriar Pias (`shahriarpias/satd-sources-cleaned`, `combined-text-label`) |
-| 3 August 2026 | Pipeline B: [`navid-experiment/glm_pipeline_artifacts_separated.ipynb`](../navid-experiment/glm_pipeline_artifacts_separated.ipynb), [`satd_report.md`](../navid-experiment/satd_report.md) — paper-data vs from-scratch tables |
-| 12 August 2026 | Same Pipeline B protocol, **BGE-M3** added; [`satd_report_bge.md`](../navid-experiment/satd_report_bge.md). No BGE training notebook is in the repo; PDFs of both reports are committed |
+| 3 August 2026 | Pipeline B: [`experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb`](../experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb), [`satd_report.md`](../experiments/02_pipeline_b_paper_data/satd_report.md) — paper-data vs from-scratch tables |
+| 12 August 2026 | Same Pipeline B protocol, **BGE-M3** added; [`satd_report_bge.md`](../experiments/03_bge_m3_extension/satd_report_bge.md). No BGE training notebook is in the repo; PDFs of both reports are committed |
 
 **Phases planned but not implemented:** 7 (code embeddings: CodeBERT, GraphCodeBERT, UniXcoder, CodeT5), 8 (keyword numeric features from the eight lists), 9 (retrain concatenating keywords onto embeddings).
 
@@ -128,7 +130,7 @@ Pipeline B Qwen/E5: same 32. Adding BGE-M3 adds another 16 (2 classifiers × 4 a
 
 ## 7. Pipeline A — from-scratch (31 sources)
 
-**Location:** [`notebooks/full_pipeline.ipynb`](../notebooks/full_pipeline.ipynb), [`docs/pipeline_a_from_scratch.md`](pipeline_a_from_scratch.md), [`results/`](../results/), root [`README.md`](../README.md).
+**Location:** [`experiments/01_pipeline_a_from_scratch/full_pipeline.ipynb`](../experiments/01_pipeline_a_from_scratch/full_pipeline.ipynb), [`experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md`](../experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md), [`experiments/01_pipeline_a_from_scratch/results/`](../experiments/01_pipeline_a_from_scratch/results/), root [`README.md`](../README.md).
 
 **Goal:** Rebuild a corpus from original files, balance classes, embed, classify, compare to Sutoyo / supervisor numbers.
 
@@ -161,7 +163,7 @@ Text columns tried: `satd`, `commenttext`, `comment text`, `text`. Label columns
 - Drop text with **two words or fewer**.
 - Drop duplicates on `(text, artifact_type)`.
 
-After cleaning ([`pipeline_a_from_scratch.md`](pipeline_a_from_scratch.md)): **~386,646** rows.
+After cleaning ([`pipeline_a_from_scratch.md`](../experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md)): **~386,646** rows.
 
 | Artifact | Rows | C/D | REQ | TES | DOC | Not-SATD |
 |---|---|---|---|---|---|---|
@@ -190,7 +192,7 @@ Qwen3-Embedding-0.6B and E5-Large-v2 vectors saved as `.npy` (Drive). 32 classif
 
 ### 7.6 Pipeline A results (macro F1)
 
-Source: [`results/phase5_results_summary.csv`](../results/phase5_results_summary.csv) and phase 6 comparison CSVs. README overall average: **Qwen3 + XGBoost = 0.8648** across artifacts and both tasks.
+Source: [`experiments/01_pipeline_a_from_scratch/results/phase5_results_summary.csv`](../experiments/01_pipeline_a_from_scratch/results/phase5_results_summary.csv) and phase 6 comparison CSVs. README overall average: **Qwen3 + XGBoost = 0.8648** across artifacts and both tasks.
 
 #### Identification vs BiLSTM+AugGPT (or supervisor BiLSTM on commits)
 
@@ -224,7 +226,7 @@ README headline for this pipeline only: frozen embeddings + XGBoost cannot beat 
 
 ## 8. Pipeline B — paper’s pre-augmented data
 
-**Location:** [`navid-experiment/`](../navid-experiment/), [`docs/pipeline_b_paper_data.md`](pipeline_b_paper_data.md).
+**Location:** [`experiments/02_pipeline_b_paper_data/`](../experiments/02_pipeline_b_paper_data/), [`experiments/02_pipeline_b_paper_data/pipeline_b_paper_data.md`](../experiments/02_pipeline_b_paper_data/pipeline_b_paper_data.md).
 
 **Goal:** Hold the **paper’s data distribution** (almost) fixed and only change the representation and classifier. This answers RQ3: if we lose identification on Pipeline A, is that the embeddings or the rebuild?
 
@@ -245,7 +247,7 @@ Stratified 80/10/10 **before** extra augmentation (leakage-aware). Logistic regr
 
 ### 8.2 Pipeline B results — Qwen3 vs E5 (3 August 2026)
 
-Source: [`navid-experiment/glm_pipeline_results.txt`](../navid-experiment/glm_pipeline_results.txt) and [`satd_report.md`](../navid-experiment/satd_report.md).
+Source: [`experiments/02_pipeline_b_paper_data/results/glm_pipeline_results.txt`](../experiments/02_pipeline_b_paper_data/results/glm_pipeline_results.txt) and [`satd_report.md`](../experiments/02_pipeline_b_paper_data/satd_report.md).
 
 #### Identification (macro F1)
 
@@ -273,7 +275,7 @@ Averages over artifacts and tasks: E5 **0.8988**, Qwen3 **0.8953**. Best combina
 
 ### 8.3 Pipeline B extension — BGE-M3 (12 August 2026)
 
-Source: [`navid-experiment/satd_report_bge.md`](../navid-experiment/satd_report_bge.md). Training notebook for BGE is **not** in the repo.
+Source: [`experiments/03_bge_m3_extension/satd_report_bge.md`](../experiments/03_bge_m3_extension/satd_report_bge.md). Training notebook for BGE is **not** in the repo.
 
 XGBoost only in the published comparison tables (LogReg is weaker, especially for BGE):
 
@@ -344,7 +346,7 @@ Future work that is already specified in-repo (Phases 7–9) is a better next st
 
 ## 11. Limitations and gaps in the repository
 
-- **Two stories in the README vs navid reports.** The root README identification headline is Pipeline A only. Pipeline B identification wins on comments/PRs are in `navid-experiment/`. A thesis must present both.
+- **Two stories in the README vs navid reports.** The root README identification headline is Pipeline A only. Pipeline B identification wins on comments/PRs are in `experiments/02_pipeline_b_paper_data/`. A thesis must present both.
 - **Pipeline A leakage risk:** split after paraphrase.
 - **Pipeline A contamination:** paper `data-augmentation-*` files sit inside the 31-file list.
 - **Commit baselines** mixed paper vs supervisor replication.
@@ -387,18 +389,18 @@ Plus the open question in §10: larger or fine-tuned encoders, reported **per pi
 | Path | Supports |
 |---|---|
 | [`README.md`](../README.md) | Citation; Pipeline A headlines; Drive link; phase list |
-| [`docs/pipeline_a_from_scratch.md`](pipeline_a_from_scratch.md) | Pipeline A methods, 31 files, Phases 1–9 |
-| [`docs/pipeline_b_paper_data.md`](pipeline_b_paper_data.md) | Pipeline B methods, four AugGPT files, BGE |
+| [`experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md`](../experiments/01_pipeline_a_from_scratch/pipeline_a_from_scratch.md) | Pipeline A methods, 31 files, Phases 1–9 |
+| [`experiments/02_pipeline_b_paper_data/pipeline_b_paper_data.md`](../experiments/02_pipeline_b_paper_data/pipeline_b_paper_data.md) | Pipeline B methods, four AugGPT files, BGE |
 | [`data/README.md`](../data/README.md) | Drive layout; embedding shapes; keyword files |
-| [`notebooks/full_pipeline.ipynb`](../notebooks/full_pipeline.ipynb) | Pipeline A implementation; 31-file map |
-| [`results/phase5_results_summary.csv`](../results/phase5_results_summary.csv) | All 32 Pipeline A macro F1s |
-| [`results/phase6_identification_comparison.csv`](../results/phase6_identification_comparison.csv) | Pipeline A vs BiLSTM |
-| [`results/phase6_categorization_comparison.csv`](../results/phase6_categorization_comparison.csv) | Pipeline A vs BERT |
-| [`results/SATD_Findings_Summary.pdf`](../results/SATD_Findings_Summary.pdf) | Pipeline A PDF summary |
-| [`navid-experiment/glm_pipeline_artifacts_separated.ipynb`](../navid-experiment/glm_pipeline_artifacts_separated.ipynb) | Pipeline B code; four-file load; optional Qwen2.5 aug |
-| [`navid-experiment/glm_pipeline_results.txt`](../navid-experiment/glm_pipeline_results.txt) | Pipeline B Qwen/E5 vs baseline |
-| [`navid-experiment/satd_report.md`](../navid-experiment/satd_report.md) | Dual-pipeline interpretation (3 Aug 2026) |
-| [`navid-experiment/satd_report_bge.md`](../navid-experiment/satd_report_bge.md) | BGE-M3 on Pipeline B (12 Aug 2026) |
+| [`experiments/01_pipeline_a_from_scratch/full_pipeline.ipynb`](../experiments/01_pipeline_a_from_scratch/full_pipeline.ipynb) | Pipeline A implementation; 31-file map |
+| [`experiments/01_pipeline_a_from_scratch/results/phase5_results_summary.csv`](../experiments/01_pipeline_a_from_scratch/results/phase5_results_summary.csv) | All 32 Pipeline A macro F1s |
+| [`experiments/01_pipeline_a_from_scratch/results/phase6_identification_comparison.csv`](../experiments/01_pipeline_a_from_scratch/results/phase6_identification_comparison.csv) | Pipeline A vs BiLSTM |
+| [`experiments/01_pipeline_a_from_scratch/results/phase6_categorization_comparison.csv`](../experiments/01_pipeline_a_from_scratch/results/phase6_categorization_comparison.csv) | Pipeline A vs BERT |
+| [`experiments/01_pipeline_a_from_scratch/results/SATD_Findings_Summary.pdf`](../experiments/01_pipeline_a_from_scratch/results/SATD_Findings_Summary.pdf) | Pipeline A PDF summary |
+| [`experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb`](../experiments/02_pipeline_b_paper_data/glm_pipeline_artifacts_separated.ipynb) | Pipeline B code; four-file load; optional Qwen2.5 aug |
+| [`experiments/02_pipeline_b_paper_data/results/glm_pipeline_results.txt`](../experiments/02_pipeline_b_paper_data/results/glm_pipeline_results.txt) | Pipeline B Qwen/E5 vs baseline |
+| [`experiments/02_pipeline_b_paper_data/satd_report.md`](../experiments/02_pipeline_b_paper_data/satd_report.md) | Dual-pipeline interpretation (3 Aug 2026) |
+| [`experiments/03_bge_m3_extension/satd_report_bge.md`](../experiments/03_bge_m3_extension/satd_report_bge.md) | BGE-M3 on Pipeline B (12 Aug 2026) |
 | [`data/keywords/`](../data/keywords/) | Future Phase 8 inputs |
 
 ## Appendix B — Drive artifacts (not in git)
