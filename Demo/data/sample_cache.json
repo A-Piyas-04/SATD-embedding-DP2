@@ -1,0 +1,124 @@
+{
+  "samples": [
+    {
+      "sample_id": 1,
+      "issue_id": 921,
+      "button": "1 \u00b7 Not-SATD",
+      "title": "Create a reference architecture for high throughput RT analytics using XD and Ka",
+      "description": "As a developer, I'd like to have the XD + Kafka POC published in samples repo, so I can include it as reference architecture for the XD blog.",
+      "mode": "Title + Description",
+      "identification": "Not-SATD",
+      "category": null,
+      "final_label": "Not-SATD",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 2,
+      "issue_id": 955,
+      "button": "2 \u00b7 Not-SATD",
+      "title": "Creating Streams sporadically using Kafka as a message bus throws TopicNotFound ",
+      "description": "XD Version Spring XD 1.1.1.Release 1 Admin on own (on-metal) Rackspace machine 2 Containers each having own (on-metal) rackspace machine 1 zookeeper node collocated with admin  While executing XD performance testing on Rackspace using Kafka as a transport we occasionally get the following exception: {noformat} 2015-03-26 18:36:30,677 1.1.1.RELEASE  INFO DeploymentsPathChildrenCache-0 server.DeploymentListener - Path cache event: path=/deployments/modules/allocated/4c3c9ccf-44db-4772-87c2-70c63b82c3aa/foo3.sink.throughput.1, type=CHILD_ADDED 2015-03-26 18:36:30,685 1.1.1.RELEASE  INFO DeploymentsPathChildrenCache-0 server.DeploymentListener - Deploying module 'throughput' for stream 'foo3' 2015-03-26 18:36:30,820 1.1.1.RELEASE  INFO DeploymentsPathChildrenCache-0 server.DeploymentListener - Deploying module [ModuleDescriptor@19f0b0a6 moduleName = 'throughput', moduleLabel = 'throughput', group = 'foo3', sourceChannelName = [null], sinkChannelName = [null], index = 1, type = sink, parameters = map[[empty]], children = list[[empty]]] 2015-03-26 18:36:31,372 1.1.1.RELEASE ERROR DeploymentsPathChildrenCache-0 server.DeploymentListener - Exception deploying module org.springframework.integration.kafka.core.TopicNotFoundException: No topic named 'foo3.0' found  at org.springframework.integration.kafka.core.DefaultConnectionFactory.getPartitions(DefaultConnectionFactory.java:209)  at org.springframework.xd.dirt.integration.kafka.KafkaMessageBus.createKafkaConsumer(KafkaMessageBus.jav",
+      "mode": "Title + Description",
+      "identification": "Not-SATD",
+      "category": null,
+      "final_label": "Not-SATD",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 3,
+      "issue_id": 1017,
+      "button": "3 \u00b7 SATD \u2192 C/D",
+      "title": "deployed modules are not redeployed properly once the container come back online",
+      "description": "Deployed component s are not deployed to the containers that failed and restarted.   We have 3 containers and 3 jobs where all jobs are deployed evenly, one job per container. However, when two of the containers fail and come back up, we end up with 3 jobs on 1 container.  See attached document for detail.  ",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "C/D",
+      "final_label": "C/D",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 4,
+      "issue_id": 1054,
+      "button": "4 \u00b7 SATD \u2192 C/D",
+      "title": "Update to SHDP 2.1.1 for fixing hdfs store writer to recover after error writing",
+      "description": "The hdfs sink doesn't recover after error writing to hdfs.  Steps to reproduce -  create a stream using hdfs sink with a small rollover:  {code} xd:>stream create --name errtest --definition \"\"time | hdfs --rollover=50\"\" --deploy  {code}  stop the datanode(s) and wait for an exception like:  {code} 2015-03-03 10:41:57,832 1.1.0.RELEASE ERROR task-scheduler-3 handler.LoggingHandler - org.springframework.messaging.MessageHandlingException: failed to write Message payload to HDFS; nested exception is org.apache.hadoop.ipc.RemoteException(java.io.IOException): File /xd/errtest/errtest-7.txt.tmp could only be replicated to 0 nodes instead of minReplication (=1).  There are 1 datanode(s) running and 1 node(s) are excluded in this operation.  at org.apache.hadoop.hdfs.server.blockmanagement.BlockManager.chooseTarget4NewBlock(BlockManager.java:1549)  at org.apache.hadoop.hdfs.server.namenode.FSNamesystem.getAdditionalBlock(FSNamesystem.java:3200)  at org.apache.hadoop.hdfs.server.namenode.NameNodeRpcServer.addBlock(NameNodeRpcServer.java:641)  at org.apache.hadoop.hdfs.protocolPB.ClientNamenodeProtocolServerSideTranslatorPB.addBlock(ClientNamenodeProtocolServerSideTranslatorPB.java:482)  at org.apache.hadoop.hdfs.protocol.proto.ClientNamenodeProtocolProtos$ClientNamenodeProtocol$2.callBlockingMethod(ClientNamenodeProtocolProtos.java)  at org.apache.hadoop.ipc.ProtobufRpcEngine$Server$ProtoBufRpcInvoker.call(ProtobufRpcEngine.java:619)  at org.apache.hadoop.ipc.RPC$Server.call(RPC.jav",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "C/D",
+      "final_label": "C/D",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 5,
+      "issue_id": 1185,
+      "button": "5 \u00b7 SATD \u2192 TES",
+      "title": "Acceptance tests need to create or use an existing topic prior to executing test",
+      "description": "",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "TES",
+      "final_label": "TES",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 6,
+      "issue_id": 1421,
+      "button": "6 \u00b7 SATD \u2192 TES",
+      "title": "Spike: Study elastic instances and scheduling in Bamboo to create Windows CI inf",
+      "description": "As a build manager, I'd like to setup CI infrastructure so that I can run integration tests in Windows OS automatically as we commit-trigger new builds.   *Scope:* * Use the environment where Bamboo is running * Gain access to powershell  * Setup services (redis, rabbit, etc.) * Kick-off CI task",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "TES",
+      "final_label": "TES",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 7,
+      "issue_id": 1433,
+      "button": "7 \u00b7 SATD \u2192 DOC",
+      "title": "Streams section of doc should explicitly mention that labels are required for am",
+      "description": "Currently I believe we only mention labels in this section of the doc: https://github.com/spring-projects/spring-xd/wiki/DSL-Reference#labels  And it is not even clear there that they are *required* when 2 or more module names would otherwise be ambiguous. It was probably written before we made that a mandatory part of the definition.  We should mention this somewhere in the 'streams' section of the manual. Even if none of the examples there currently have more than one occurrence of the same module, we should add one to illustrate this point. ",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "DOC",
+      "final_label": "DOC",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 8,
+      "issue_id": 1616,
+      "button": "8 \u00b7 SATD \u2192 DOC",
+      "title": "Make sure Spring XD's PDF reference doc has right release revision references",
+      "description": "The scope is to make sure that a new PDF is generated (both for 1.0.2 and 1.1 M1 releases) and/or revision references are correctly rendered.  ",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "DOC",
+      "final_label": "DOC",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 9,
+      "issue_id": 956,
+      "button": "9 \u00b7 SATD \u2192 REQ",
+      "title": "Able to bypass authorization checks by appending \"\".json\"\" or \"\".xml",
+      "description": "How to reproduce:  1) Enable security 2) Use a user that has the following role only: \"\"ROLE_CREATE\"\" 3) Make a normal REST call:  {code} http://localhost:9393/runtime/containers {code}  yields the *desired response*:  {code}     {        \"\"timestamp\"\": \"\"2015-03-26T16:51:17.010Z\"\",        \"\"status\"\": 403,        \"\"error\"\": \"\"Forbidden\"\",        \"\"message\"\": \"\"Access is denied\"\",        \"\"path\"\": \"\"/runtime/containers\"\"     } {code}  Now try:  {code} http://localhost:9393/runtime/containers.json {code}  This produces:  {code}       {        \"\"links\"\":        [            {                \"\"rel\"\": \"\"self\"\",                \"\"href\"\": \"\"http://localhost:9393/runtime/containers{?page,size,sort}\"\"            }        ],        \"\"content\"\":        [            {                \"\"containerId\"\": \"\"86eea5aa-b18e-41c5-a3f5-42dfa10713c1\"\",                \"\"groups\"\": \"\"\"\",                \"\"deploymentSize\"\": 0,                \"\"deployedModules\"\":                [                ],                \"\"messageRates\"\": null,                \"\"attributes\"\":                {                    \"\"ip\"\": \"\"10.0.1.119\"\",                    \"\"host\"\": \"\"INTEGRATION.local\"\",                    \"\"groups\"\": \"\"\"\",                    \"\"pid\"\": \"\"52686\"\",                    \"\"id\"\": \"\"86eea5aa-b18e-41c5-a3f5-42dfa10713c1\"\"                },                \"\"links\"\":                [                    {                        \"\"rel\"\": \"\"self\"\",                        \"\"href\"\": \"\"http://localhost:9393/runtime/con",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "REQ",
+      "final_label": "REQ",
+      "source": "Pipeline A offline cache (same models as batch)"
+    },
+    {
+      "sample_id": 10,
+      "issue_id": 957,
+      "button": "10 \u00b7 SATD \u2192 REQ",
+      "title": "Shell: Improve Login/Authentication Capabilities",
+      "description": "Currently the shell does not automatically detect whether authentication for the targeted admin server is necessary.   Upon start, or change of the admin server URL, the shell should check the requirements, and if necessary prompt the user to provide credentials.   There is also a REST endpoint that could be used for that:  {code} http://localhost:9393/security/info {code}  See also XD-2870 for reference. ",
+      "mode": "Title + Description",
+      "identification": "SATD",
+      "category": "REQ",
+      "final_label": "REQ",
+      "source": "Pipeline A offline cache (same models as batch)"
+    }
+  ]
+}

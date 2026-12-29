@@ -13,3 +13,10 @@ models/
 !data/keywords/*.txt
 !Demo/models/
 !Demo/models/README.md
+!satd-app/models/
+!satd-app/models/README.md
+!Demo/data/
+!Demo/data/SOURCE.txt
+!Demo/data/issue_demo_sample_1000.parquet
+!Demo/data/issue_demo_embeddings_title_desc_1000.npy
+!Demo/data/issue_demo_batch_results.parquet

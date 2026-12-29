@@ -1,0 +1,4 @@
+Source: issue_202608272234.parquet (Musaddiq / V2 applied issue dataset)
+Slice: first 1000 rows (ID, Title, Description) — real data, not synthetic
+Full file: D:\merged_partition_content\merged_partition_content\pdf\3_2\DP2\repo\issue_202608272234.parquet
+Rows in slice: 1000

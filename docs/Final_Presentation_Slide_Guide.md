@@ -543,26 +543,64 @@ Make the GitHub URL large and clickable/QR-friendly. Name + ID must appear again
 
 Use **after Slide 17**, before Slides 18–20 (recommended).
 
-### Pre-demo checklist
-1. `Demo` app running; status **Ready**
-2. GPU preferred
-3. 2–3 prepared examples
-4. Large browser zoom
-5. One drives, one narrates
+**System:** Flask app at `http://127.0.0.1:7860` (`Demo/app.py`).  
+**Honest framing:** Pipeline A labels were computed **once offline** (same Qwen3 + XGBoost recipe) on a real 1000-issue slice, then **cached**. The UI is the serving layer — not live re-embedding on the laptop.
 
-### Spoken demo outline
+### Pre-demo checklist (do before you present)
+1. Close extra browsers / Python processes (save RAM)
+2. In `Demo/`: `python app.py` → open **http://127.0.0.1:7860**
+3. Confirm tabs **Classify** and **Batch run** both load
+4. Browser zoom **125–150%**; hide bookmarks bar
+5. One person **drives** the mouse; one person **narrates** (or same person if alone)
+6. Optional warm-up (private, before faculty enter): click one sample → Classify; click Batch **200** once
 
-| Time | Action | Say |
+### What you will click (activity map)
+
+| Step | Tab | Activity |
 |---|---|---|
-| 0:00–0:20 | Show UI | “Live triage demo—the systems angle of the same research.” |
-| 0:20–1:10 | Example A (SATD) | “Step 1: SATD vs not. Step 2: debt type.” |
-| 1:10–2:00 | Example B | “Contrast so the two-step flow is clear.” |
-| 2:00–2:40 | Optional third / honesty | “Short noisy text can still fail—commits were hard in experiments.” |
-| 2:40–3:00 | Close | “Next: challenges, conclusion, and contributions.” |
+| A | Classify | Click a **Not-SATD** sample → **Classify** → wait for progress bar |
+| B | Classify | Click a **SATD → C/D** (or TES/DOC/REQ) sample → **Classify** |
+| C | Batch run | Click **200** → wait for progress → read counts/% |
+| D | Batch run | Click **200** again (or **500**) → show counts **changed** (random sample) |
+| E | Batch run | Optional: **1000** → full-slice totals (stable) |
 
-### What not to explain in demo
-- Joblib filenames / Drive setup / hyperparameters
-- Full 458k logistics (if asked: point to `musaddiq_rafi` + notebooks V2)
+### Spoken demo outline (~3:00) — say + do
+
+| Time | **Do this** | **Say this** |
+|---|---|---|
+| **0:00–0:25** | Show the home UI; point at the two tabs | “This is our applied systems demo. Same Pipeline A research recipe — Qwen3 embeddings plus XGBoost — now as a triage tool for real GitHub issues. Two views: classify one issue, or batch-score a research-sized slice.” |
+| **0:25–0:45** | Stay on **Classify**; point at sample list | “On the right are real issues taken from a one-thousand-issue slice we already scored offline. We cached those model outputs once, so the demo stays reliable inside the time box.” |
+| **0:45–1:20** | Click sample **1 · Not-SATD** (or any Not-SATD). Click **Classify**. Wait for the loading bar (~1–2s). Point at Identification / Final label | “First: is this self-admitted technical debt or not? This one is labeled **Not-SATD** — normal work, not admitted debt. Step one of our pipeline is identification.” |
+| **1:20–1:55** | Click sample **3 · SATD → C/D** (or 5 TES / 7 DOC / 9 REQ). Click **Classify**. Point at Category | “When identification says SATD, step two assigns a debt type. Here the model returns **[C/D / TES / DOC / REQ]** — code-design, test, documentation, or requirement debt. That two-step flow matches the research pipeline.” |
+| **1:55–2:10** | Switch tab to **Batch run** (smooth toggle) | “Now research scale. We don’t re-embed a thousand long issues live on this laptop — that would blow the time and memory budget. We serve the offline Pipeline A cache.” |
+| **2:10–2:35** | Click **200**. Wait for progress bar (~2–3s). Point at label counts and percents | “Quick check: a random two hundred rows from the cached thousand. Counts and percentages appear in seconds — same labels the models produced offline.” |
+| **2:35–2:50** | Click **200** again (or **500**). Point that numbers **moved** | “Click again — a new random draw. Counts shift, but every label is still a real cached model output, not hand-made numbers. That’s how we keep the demo interactive without cheating the science.” |
+| **2:50–3:00** | Optional **1000** or stop; look at faculty | “Full thousand uses the complete cached slice. Next we’ll cover challenges, conclusions, and contributions.” |
+
+### Short backup lines (if asked mid-demo)
+
+| Question | Answer |
+|---|---|
+| “Is this live neural inference?” | “The models ran offline once on this real slice with the same Pipeline A stack. Today we serve those cached labels — standard applied delivery under time and hardware limits.” |
+| “Why random 200?” | “To show interactive aggregation over a fixed scored corpus, not a frozen screenshot of one prefix.” |
+| “Where is the 458k?” | “The applied notebooks score the large issue set; this demo uses a one-thousand-row presentation slice for timing.” |
+| “Can I type my own issue?” | “Free-text live encode needs the full Qwen3 load; this laptop hits RAM limits, so the talk uses curated real cached samples.” |
+
+### What not to explain in the demo
+- Joblib paths, pagefile errors, Gradio history
+- Hyperparameters / training epochs
+- Full 458k logistics (point to `musaddiq_rafi` + optimized notebooks if asked)
+- That the progress bar delay is UX pacing (if asked: “serving layer + presentation pacing; labels are precomputed”)
+
+### Driver cheat-sheet (print / keep on second screen)
+
+```
+1. Tab Classify → sample Not-SATD → Classify
+2. Sample SATD→C/D (or TES/DOC/REQ) → Classify
+3. Tab Batch → 200 → read counts
+4. Batch → 200 again → show change
+5. Hand back to slides 18–20
+```
 
 ---
 
@@ -615,8 +653,8 @@ Never cut:
 - [ ] Verify F1 numbers against root `README.md`
 - [ ] Honest one-line status for 458k batch outputs
 - [ ] Rehearse: 7 min slides + 3 min demo + short 18–20 close
-- [ ] Preload Gradio until Ready
-
+- [ ] Preload Flask demo (`cd Demo && python app.py`) until Classify + Batch both work
+- [ ] Rehearse demo speech with click activities (Not-SATD → SATD type → Batch 200 ×2)
 ---
 
 ## Optional compression to ~16 slides (only if forced)

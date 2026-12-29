@@ -1,0 +1,997 @@
+% !TeX program = pdflatex
+\documentclass{iutbscthesis}
+\usepackage{comment}
+\usepackage{multirow}
+
+% Show a real figure if the PNG exists; otherwise show a missing-file box.
+% \detokenize keeps underscores in filenames from entering math mode.
+\newcommand{\maybeincludegraphics}[2][width=0.92\linewidth]{%
+  \IfFileExists{#2}{%
+    \includegraphics[#1]{#2}%
+  }{%
+    \begin{center}
+    \fbox{%
+      \begin{minipage}{0.88\textwidth}
+        \centering
+        \vspace{1.2cm}
+        \textbf{Image not found:} \texttt{\detokenize{#2}}
+        \vspace{1.2cm}
+      \end{minipage}%
+    }
+    \end{center}%
+  }%
+}
+
+\addbibresource{citations.bib}
+
+\title{From Generation to Verification: Finding and Typing Self-Admitted Technical Debt with Frozen Embeddings}
+
+% Author names and IDs from the team contribution record.
+\addauthor{Navid Ibrahim}{220042101}
+\addauthor{Abdullah Al Musaddiq}{220042135}
+\addauthor{Ahnaf Shahriar Pias}{220042146}
+
+\supervisor{Shohel Ahmed}{Assistant Professor}{Department of Computer Science and Engineering}
+
+\department{Department of Computer Science and Engineering}
+\program{BACHELOR OF SCIENCE IN COMPUTER SCIENCE AND ENGINEERING}
+
+\defensedate{14}{September}{2026}
+
+\begin{document}
+
+%-------------------------- FRONT MATTER --------------------------%
+
+%\coverpage
+
+\pagenumbering{roman}
+
+\titlepage
+
+\newpage
+
+%\declarationofcandidate
+
+%\dedicatedto{our families and mentors}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\clearpage
+
+\begin{abbreviations}
+    \abbr{SATD}{Self-Admitted Technical Debt}
+    \abbr{C/D}{Code or Design debt}
+    \abbr{REQ}{Requirement debt}
+    \abbr{TES}{Test debt}
+    \abbr{DOC}{Documentation debt}
+    \abbr{BERT}{Bidirectional Encoder Representations from Transformers}
+    \abbr{BiLSTM}{Bidirectional Long Short-Term Memory}
+    \abbr{XGBoost}{Extreme Gradient Boosting}
+    \abbr{LogReg}{Logistic Regression}
+    \abbr{F1}{F1 score (harmonic mean of precision and recall)}
+    \abbr{RQ}{Research Question}
+    \abbr{T5}{Text-to-Text Transfer Transformer}
+    \abbr{AugGPT}{GPT-style data augmentation used in the baseline paper}
+    \abbr{PR}{Pull Request}
+    \abbr{E5}{E5-Large-v2 embedding model}
+    \abbr{BGE}{BGE-M3 embedding model}
+    \abbr{Qwen3}{Qwen3-Embedding-0.6B embedding model}
+\end{abbreviations}
+
+\begin{table}[htbp]
+\resizebox{\columnwidth}{!}{%
+\begin{tabular}{|l|l|c|l|}
+\hline
+\multicolumn{1}{|c|}{\textbf{CO No.}} & \multicolumn{1}{c|}{\textbf{Course Outcome}}            & \textbf{Contributing Chapters}     &      \textbf{Marks}    \\ \hline
+
+CO1   & \begin{tabular}[c]{@{}l@{}}Identify research problems and implement \\ innovative solutions by exploring, analyzing, \\ and applying state-of-the-art technologies, \\ frameworks, tools, and algorithms to address \\ complex real-world engineering challenges.\end{tabular} & Chapter 1, 2 and 3 & 10  \\ \hline
+
+CO2                       & \begin{tabular}[c]{@{}l@{}}Demonstrate effective teamwork, professional\\  ethics, and responsibility by applying project \\ management principles to plan, execute, and \\ deliver a complex software system within \\ defined constraints.\end{tabular}  & Appendix A and B  & 5\\ \hline
+
+CO3                                   & \begin{tabular}[c]{@{}l@{}}Evaluate and design computing solutions \\ considering ethical, societal, and environmental\\  implications, ensuring responsible and\\  sustainable engineering practices.\end{tabular} & Chapter 4, 5 and 7 & 10  \\ \hline
+
+CO5                                   & \begin{tabular}[c]{@{}l@{}}Build a strong foundation for future \\ research in the same or related domains.\end{tabular}   & Chapter 8 and 9 & 5
+\\ \hline
+
+
+\end{tabular}%
+}
+\caption{Marks Distribution Summary}
+\end{table}
+
+\newpage
+
+\begin{abstract}
+Developers often write short notes that admit unfinished work, such as ``TODO: fix later'' or ``tests are missing.''
+These notes are called Self-Admitted Technical Debt (SATD).
+Large projects create too many comments, issues, commits, and pull requests for people to read by hand.
+Teams therefore need automatic tools that can (1)~find SATD and (2)~type it into useful groups such as code/design, requirement, test, or documentation debt.
+
+A recent baseline uses BiLSTM and BERT with GPT-style augmentation.
+Those models work well, but they are heavier to train.
+This project tests whether frozen modern text embeddings plus a light classifier can reach similar quality at lower training cost.
+We study four artifact types under two training-data recipes.
+\textbf{Balanced rebuild data} merges 31 sources and balances class counts with T5 paraphrases.
+\textbf{Paper-style data} stays close to the baseline paper's AugGPT files and keeps a Not-SATD majority.
+We also add BGE-M3 on the paper-style data, run the best issue models on 458{,}232 unseen issues, and build a Gradio demo.
+
+Our main finding is clear.
+Typing SATD is where frozen embeddings shine: they beat BERT on three of four artifacts under both data recipes.
+Finding SATD depends more on how the training data was prepared than on the embedding brand.
+XGBoost beats logistic regression in every recorded pair.
+The 458k run shows that descriptions carry more debt signal than titles alone.
+Overall, this work shows a cheaper path for SATD triage and shows why the training-data recipe must be reported with care.
+\end{abstract}
+
+
+%-------------------------- MAIN BODY --------------------------%
+\pagenumbering{arabic}
+
+\chapter{Introduction}
+
+\section{What is SATD?}
+Software teams often take shortcuts to ship on time.
+A temporary hack, a missing test, or outdated docs can be fine for a short period.
+Problems start when nobody tracks those shortcuts.
+Self-Admitted Technical Debt (SATD) is the case where the developer already writes this down in plain text~\cite{sutoyo2024satd}.
+Examples include comments such as ``FIXME: this is a hack,'' issue text such as ``docs are outdated,'' or commit messages that say tests are incomplete.
+
+SATD appears in at least four places: code comments, issue trackers, commit messages, and pull requests.
+These texts look different.
+A commit line is short.
+An issue description can be long.
+So one model for all text is risky.
+
+\section{Why this project matters}
+SATD is useful because the author has already flagged remaining work.
+It is also hard to manage at scale.
+If debt stays hidden, later changes become slower and more error-prone.
+Different debt types also need different fixes.
+A missing test is not the same as a bad design note.
+That is why this project treats two jobs separately:
+\begin{itemize}
+    \item \textbf{Identification:} is this text SATD or not?
+    \item \textbf{Categorization:} if it is SATD, is it C/D, REQ, TES, or DOC?
+\end{itemize}
+
+AI coding tools make this more urgent.
+Code can now be produced faster, but review and verification become the bottleneck~\cite{singh2025productivity,faros2025ai,he2026cursor}.
+Debt and correctness checks therefore matter more, not less.
+
+\section{Complex engineering problem}
+This is a complex engineering problem because SATD text is noisy, imbalanced, and spread across four artifact types with different language styles.
+The right answer must balance accuracy, training cost, and honest comparison against strong deep-learning baselines.
+How the training data is prepared can change scores as much as the model choice, so the design must separate model effects from dataset effects.
+
+\section{Organization of this report}
+Chapter~\ref{chapter:related} reviews related work.
+Chapter~\ref{chapter:problem} states the problem, why it matters in practice, and the research questions.
+Chapter~\ref{chapter:proposed} explains the method.
+Chapter~\ref{chapter:impl} covers implementation.
+Chapter~\ref{chapter:results} presents results.
+Chapter~\ref{chapter:ethics} discusses ethical, social, and environmental points.
+Chapter~\ref{chapter:limits} lists challenges and limits.
+Chapter~\ref{chapter:conclusion} concludes and lists future work.
+
+\chapter{Related Works}
+\label{chapter:related}
+
+\section{AI writes faster, but delivery does not always follow}
+\begin{itemize}
+    \item \textbf{Vibe coding survey}~\cite{ge2025vibecoding}.
+    Ge et al.\ (2025) review vibe coding with LLMs.
+    Their main point: success depends on context engineering and verification, not on raw agent skill alone.
+    \item \textbf{Productivity paradox review}~\cite{singh2025productivity}.
+    Singh (2025) synthesizes conflicting AI-coding results: about $+55.8\%$ speed on narrow tasks, but about $-19\%$ in a realistic OSS trial (METR 2025).
+\end{itemize}
+
+\textbf{Takeaway.}
+The bottleneck moved from writing code to verifying it.
+
+\section{Speed now can mean complexity and flaws later}
+\begin{itemize}
+    \item \textbf{Cursor study}~\cite{he2026cursor}.
+    He et al.\ (MSR 2026) find short-term velocity gains with lasting costs: warnings about $+30\%$, complexity about $+41\%$ and persistent; later debt slows future work.
+    \item \textbf{Slopsquatting}~\cite{park2025slopsquatting}.
+    Park / Trend Micro (2025) show coding agents still invent package names.
+    MCP-style checks cut the problem roughly in half, but never to zero.
+\end{itemize}
+
+\textbf{Takeaway.}
+Generated code needs debt and security triage by default.
+
+\section{Debt is not only in code: understanding and intent}
+\begin{itemize}
+    \item \textbf{GIST study}~\cite{almujahid2026gist}.
+    Al Mujahid and Imran (2026) study GenAI-induced SATD: 81 AI-linked cases; design $40.7\%$, requirement $21\%$, test $21\%$; AI as catalyst in $42\%$.
+    Newer AI-linked debt is more often requirement and test debt, not only design debt.
+    \item \textbf{Triple debt}~\cite{storey2026tripledebt}.
+    Storey (2026) argues AI may reduce code debt while growing cognitive debt (lost understanding) and intent debt (lost goals).
+    \item \textbf{Baseline for our numbers}~\cite{sutoyo2024satd}.
+    Sutoyo, Avgeriou, and Capiluppi (2024) is the research paper we compare against.
+    Their BiLSTM (+\,AugGPT) model is our finding-SATD baseline, and their BERT (+\,AugGPT) model is our typing-SATD baseline, across comments, issues, commits, and pull requests.
+\end{itemize}
+
+\section{Additional related papers}
+The following works support the same themes but are not central to our experimental comparison:
+\begin{itemize}
+    \item Veracode~\cite{veracode2025genai}: GenAI code-security benchmark; many newer LLMs still fail a large share of security tasks.
+    \item Bouras et al.~\cite{bouras2025hoareprompt}: HoarePrompt---structured NL reasoning improves correctness checks over naive prompting.
+    \item Faros AI~\cite{faros2025ai}: industry analysis of AI adoption, review time, and PR size.
+\end{itemize}
+
+\section{What was still missing}
+Old SATD models work, but they need heavy training and cost a lot.
+It was also unclear whether strong published scores came from the model itself or mainly from special augmented data.
+Meanwhile, AI-era debt is shifting toward test and requirement debt, so typing debt matters as much as finding it.
+Our work tests one lightweight frozen-embedding idea under two training-data recipes and applies it to 458{,}232 real issues.
+
+\chapter{Problem Definition and Scope}
+\label{chapter:problem}
+
+\section{Problem statement}
+In real projects, developers often leave short notes while shipping features:
+``TODO: fix later,'' ``tests are missing,'' or ``docs are outdated.''
+Those notes are Self-Admitted Technical Debt (SATD).
+They appear in code comments, issue tickets, commit messages, and pull requests.
+
+The practical problem is simple.
+No team can read every note by hand once a repository grows.
+Worse, finding debt and typing debt are different jobs.
+``Is this debt?'' decides whether something needs attention.
+``What kind of debt?'' decides who should handle it: a missing test is not the same as outdated documentation.
+
+Strong published detectors use heavy models such as BiLSTM and BERT plus special data augmentation~\cite{sutoyo2024satd}.
+Those systems can work well, but they are costly to train and hard to re-run for every new data mix.
+So our problem is: can a cheaper method---frozen text embeddings plus a light classifier---find and type SATD well enough for practical triage?
+And does the answer stay stable when we change how the training data is prepared?
+
+\section{Why the problem is significant}
+Hidden debt slows everyday engineering work.
+New features take longer, bugs return, and new team members waste time rediscovering old shortcuts.
+AI coding tools raise the stakes further: more code and more text arrive faster, so review and verification become the bottleneck~\cite{singh2025productivity,he2026cursor}.
+
+Typing debt matters in daily planning.
+If a tool only says ``this is debt,'' a team still does not know whether to assign a tester, a docs owner, or a design review.
+Wrong routing wastes sprint time.
+
+Finally, a tool that looks strong only on one paper's augmented dataset can mislead teams.
+If scores depend mainly on the training-data recipe, a model that ``beats the paper'' in one setting may fail on another project's issues.
+That is why we compare two honest data recipes instead of reporting one mixed score.
+
+\section{Research questions}
+\label{sec:rqs}
+Our goal is to compare \textbf{our implementation} (frozen embeddings + XGBoost / logistic regression) with the baseline models from the research paper of Sutoyo, Avgeriou, and Capiluppi~\cite{sutoyo2024satd}.
+We answer four research questions:
+\begin{enumerate}
+    \item \textbf{Q1 (find SATD).}
+ Can our method find SATD as well as the paper's BiLSTM baseline does?
+    \item \textbf{Q2 (type SATD).}
+ Can our method tell the SATD type as well as the paper's BERT baseline does?
+    The types are code/design (C/D), requirement (REQ), test (TES), and documentation (DOC).
+    \item \textbf{Q3 (data change).}
+ Do the answers change between \textbf{balanced rebuild data} and \textbf{paper-style data}?
+    \item \textbf{Q4 (sensitivity).}
+ Which matters more: the embedding model or the classifier head?
+\end{enumerate}
+Q1 and Q2 are direct comparisons against that paper's published baseline models~\cite{sutoyo2024satd}.
+Q3 is why we train on two data recipes instead of one.
+Q4 is why we report both XGBoost and logistic regression on the same embeddings.
+
+\section{In scope}
+This semester's work covers:
+\begin{itemize}
+    \item Four artifacts: code comments, issues, commits, and pull requests.
+    \item Two tasks: identification (find SATD) and categorization (type SATD).
+    \item \textbf{Balanced rebuild data:} 31 sources cleaned and rebuilt, with T5 used to balance label counts.
+    \item \textbf{Paper-style data:} the baseline paper's AugGPT files, with Not-SATD kept as the majority; encoders Qwen3, E5, and BGE-M3.
+    \item Applied classification on 458{,}232 unseen issues using the best balanced-rebuild issue models.
+    \item A Gradio demo for interactive triage with the same issue models.
+\end{itemize}
+
+\chapter{Proposed Methodology}
+\label{chapter:proposed}
+
+The research questions are stated in Chapter~\ref{chapter:problem}.
+The shared method and the two training-data recipes used to answer them are described below.
+
+\section{Our shared steps}
+Our steps are the same every time.
+That is why comparing the two data recipes is fair.
+\begin{enumerate}
+    \item Take the text from a comment, issue, commit message, or pull request.
+    \item Turn the text into numbers with a ready-made embedding model.
+    We keep this encoder frozen; we do not train it.
+    \item Train a small classifier on those numbers.
+    The main classifier is XGBoost; logistic regression is the ablation head.
+    \item Run two prediction stages.
+    First: is the text SATD or not?
+    Second: if it is SATD, what type is it (C/D, REQ, TES, or DOC)?
+\end{enumerate}
+We train a separate model for each artifact type.
+The main metric is macro F1 on a held-out test set.
+
+\begin{figure}[H]
+    \centering
+    \maybeincludegraphics{fig_pipeline_overview.png}
+    \caption{Shared method flow: text to frozen embedding to classifier to identification and categorization.}
+    \label{fig:pipeline_overview}
+\end{figure}
+
+\section{Two training-data recipes}
+We use the same method on two different training-data recipes so we can see whether results follow the model or the data.
+\begin{itemize}
+    \item \textbf{Balanced rebuild data.}
+    We rebuild from 31 source files (about 386{,}000 clean rows).
+    We balance the five labels so each type has a similar share, using T5 paraphrases where needed.
+    \item \textbf{Paper-style data.}
+    We use the paper's four AugGPT files (about 95{,}000 clean rows).
+    Not-SATD stays the majority, which is closer to a natural mix.
+\end{itemize}
+\textbf{Reporting rule.}
+We never mix or average the two recipes into one F1 score.
+Each results table is read inside one recipe only.
+
+\section{Overview of the shared design}
+We keep one lightweight recipe and change only the parts under study: the training-data preparation and, on paper-style data, the embedding brand.
+The shared method is frozen encode $\rightarrow$ light head $\rightarrow$ two-stage prediction, trained per artifact, scored with macro F1.
+
+\section{Training-data recipes in detail}
+Both recipes share the same classifier stack.
+They do not share the same training distribution.
+This is intentional and directly answers Q3.
+
+\begin{table}[H]
+\centering
+\caption{Key differences between balanced rebuild data and paper-style data}
+\label{tab:pipeline_diff}
+\begin{tabular}{@{}p{2.4cm}p{5.5cm}p{5.5cm}@{}}
+\toprule
+\textbf{Point} & \textbf{Balanced rebuild data} & \textbf{Paper-style data} \\
+\midrule
+Data source & 31 SATD sources merged and cleaned ($\approx$386k rows) & Paper AugGPT files ($\approx$95k rows) \\
+Class balance & T5 paraphrases equalize five labels & Four SATD types balanced; Not-SATD stays majority \\
+Split timing & Split after augmentation & Split before extra augmentation \\
+Encoders & Qwen3, E5 & Qwen3, E5, then BGE-M3 \\
+How to read scores & Multi-source rebuild with equalized labels & Closest to the baseline paper's data recipe \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \maybeincludegraphics{fig_pipeline_a_vs_b.png}
+    \caption{Side-by-side view of balanced rebuild data (31 sources + T5 balance) and paper-style data (paper AugGPT files).}
+    \label{fig:pipeline_avsb}
+\end{figure}
+
+As stated above, we never average the two recipes into one F1 score.
+
+\section{Encoders and classifiers}
+We test three frozen encoders:
+\begin{itemize}
+    \item \texttt{Qwen/Qwen3-Embedding-0.6B}
+    \item \texttt{intfloat/e5-large-v2}
+    \item \texttt{BAAI/bge-m3} (paper-style data extension only)
+\end{itemize}
+Classifiers are XGBoost (main) and logistic regression (ablation).
+No BERT or BiLSTM fine-tuning is done in our training notebooks.
+If Q4 is answered clearly, the gap between XGBoost and logistic regression should be larger than the gap between embedding brands on the same data.
+
+\section{Comparison with state-of-the-art baselines}
+The reference models come from Sutoyo, Avgeriou, and Capiluppi~\cite{sutoyo2024satd}.
+Each controlled F1 comparison evaluates whether the frozen-embedding + light-classifier implementation exceeds that paper's baseline on the same task.
+\begin{itemize}
+    \item \textbf{Identification baseline (Q1):} the paper's GloVe + BiLSTM + AugGPT model (find SATD vs Not-SATD).
+    \item \textbf{Categorization baseline (Q2):} the paper's fine-tuned BERT + AugGPT model (type SATD as C/D, REQ, TES, or DOC).
+\end{itemize}
+For commit messages, several comparison rows use supervisor replication values (BiLSTM 0.91 and BERT 0.9804).
+We mark those cases clearly in the results chapter.
+
+Selection criteria used in this project:
+\begin{enumerate}
+    \item Macro F1 on held-out test data.
+    \item Training and deployment cost (frozen encode + light head vs full fine-tuning).
+    \item Stability across the two training-data recipes in Q3.
+    \item Practical usefulness on real unseen issues.
+\end{enumerate}
+
+\chapter{Implementation}
+\label{chapter:impl}
+
+\section{What we built first: from 31 files to trained models}
+Our industry support member shared 31 raw SATD source files.
+We cleaned them from about 820{,}000 rows down to about 386{,}000 usable rows.
+We then split the balanced rebuild data into about 59{,}000 training rows, about 7{,}000 validation rows, and about 7{,}000 test rows.
+On Google Drive we stored raw files, cleaned files, embedding matrices, and saved classifier heads.
+Across both data recipes we trained and compared combinations of Qwen3, E5, and BGE-M3 with XGBoost and logistic regression; XGBoost was best in every recorded pair.
+In total this covers about 80 model combinations when both recipes and the BGE-M3 extension are counted together.
+
+\section{Testing on many real issues}
+After the controlled training work, we took our best balanced-rebuild issue models and ran them on 458{,}232 new issues.
+We scored three text views for every issue: title only, description only, and title + description together.
+
+\section{Project layout}
+The repository is split so each angle stays clear:
+\begin{itemize}
+    \item \texttt{notebooks/full\_pipeline.ipynb}: balanced-rebuild end-to-end training.
+    \item \texttt{navid-experiment/}: paper-style experiments and BGE-M3 extension reports.
+    \item \texttt{musaddiq\_rafi/}: optimized 458k issue inference notebooks and report.
+    \item \texttt{Demo/}: Gradio UI for live classification.
+    \item \texttt{results/}: balanced-rebuild summary CSVs used in this report.
+\end{itemize}
+Large embeddings and trained \texttt{.joblib} heads are stored on Google Drive, not in git.
+Key public links are listed again in Appendix~B.
+
+\section{Tools and environment}
+We used Python with pandas, scikit-learn, XGBoost, PyTorch, Hugging Face Transformers, and joblib.
+Embedding steps used GPU where available.
+Classifier training used CPU-friendly heads.
+The 458k run used Kaggle free tier with two Tesla T4 GPUs.
+The demo uses Gradio locally.
+
+\newpage
+\section{Data sources used in this project}
+\label{sec:data_sources}
+
+\subsection{Balanced rebuild data (official collected sources)}
+The balanced-rebuild path starts from an official project inventory of SATD datasets
+(\texttt{SATD Research - SATD Data Source.csv}).
+That catalogue lists candidate SATD corpora with collection status.
+\textbf{Fifteen} datasets are marked collected (\texttt{Dataset Collected ? = True})
+and form the upstream pool used to build the balanced-rebuild training set.
+After merge, cleaning, and deduplication, those materials become the working
+31 cleaned source files (about 820{,}000 raw rows $\rightarrow$ about 386{,}000 usable rows)
+covering comments, issues, commits, and pull requests.
+
+\begin{table}[H]
+\centering
+\caption{Official collected SATD data sources used as the upstream pool for balanced rebuild (from \texttt{SATD Research - SATD Data Source.csv})}
+\label{tab:data_official_sources}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{@{}p{4.2cm}p{6.2cm}p{4.2cm}@{}}
+\toprule
+\textbf{Data name} & \textbf{Short description / role} & \textbf{Source link / ID} \\
+\midrule
+PENTACET data &
+23M contextual code comments; about 500k SATD comments &
+PENTACET Data \\
+CppSATD &
+C++ SATD comments with code context; $>$531k annotated comments &
+CppSATD Data Source \\
+SATD in Android Apps &
+SATD in 15{,}614 open-source Android apps &
+Android Apps Dataset \\
+SAAD Dataset &
+Self-Admitted Aging Debt comments and features &
+SAAD Dataset \\
+SATD Data MSR 2025 &
+49 project files from the MSR 2025 SATD release &
+SATD DATA MSR 2025 \\
+VulSATD &
+C/C++ functions labeled for SATD and vulnerability &
+VulSATD dataset \\
+Comments or Issues (Zenodo) &
+74k SATD comments and 20k SATD issues from 190 GitHub projects &
+zenodo.org/records/6418088 \\
+SATD in R Packages &
+SATD comments in R package projects &
+zenodo.org/records/4558220 \\
+Maldonado-62k &
+Classic Maldonado-style SATD comment corpus &
+RISElabQueens / Maldonado-62k \\
+OBrien V2 &
+O'Brien SATD annotation set (v2) &
+RISElabQueens / OBrien\_789\_v2 \\
+Sutoyo et al.\ replication &
+Deep learning + AugGPT SATD replication package &
+zenodo.org/records/10521909 \\
+SATD in Test Code &
+Replication package for SATD in test code &
+zenodo.org/records/17944535 \\
+SATD and Security &
+Mixed-methods SATD--security study package &
+zenodo.org/records/10551752 \\
+Who (Self) Admits TD? &
+Study package on who self-admits technical debt &
+zenodo.org/records/3984829 \\
+IMPACT cross-project set &
+Multi-source categorized SATD cross-project test set &
+SATD-IMPACT cross-project CSV \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+Two additional catalogue entries were reviewed but \textbf{not} marked collected
+(TagDebt bot package; GPT sentiment SATD processed sets) and were not used in training.
+
+\begin{table}[H]
+\centering
+\caption{How the collected pool was turned into balanced-rebuild training files}
+\label{tab:data_balanced_process}
+\begin{tabular}{@{}lp{10.2cm}@{}}
+\toprule
+\textbf{Stage} & \textbf{What we produced} \\
+\midrule
+Cleaned source files &
+31 artifact-tagged CSV/XLSX files after cleaning (comments, issues, commits, PRs). \\
+Merged cleaned table &
+\texttt{satd\_with\_artifact\_type.csv} \\
+Class-balanced table &
+\texttt{satd\_balanced.csv} (T5 paraphrases used to equalize five labels). \\
+Train / val / test &
+About 59k / 7k / 7k rows (\texttt{satd\_train.csv}, \texttt{satd\_val.csv}, \texttt{satd\_test.csv}). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Paper-style data (four AugGPT files)}
+For the paper-style recipe we used only the four AugGPT CSVs from Sutoyo et al.~\cite{sutoyo2024satd}
+(about 95{,}700 clean rows after filtering):
+\begin{itemize}
+    \item AugGPT code-comments file
+    \item AugGPT issues file
+    \item AugGPT commit-messages file
+    \item AugGPT pull-requests file
+\end{itemize}
+In this recipe the four SATD subtypes are already equalized per artifact, while Not-SATD stays the majority.
+
+\subsection{Large-scale issue inference data}
+For real-world testing we used an unlabeled issue dump:
+\begin{itemize}
+    \item Input: \texttt{issue\_202608272234.parquet} --- 458{,}232 rows with columns \texttt{ID}, \texttt{Title}, \texttt{Description}.
+    \item Output: \texttt{satd\_classification\_results.parquet} --- the same rows with predicted SATD labels for title, description, and title+description.
+\end{itemize}
+This set has no ground-truth SATD labels; it is used for deployment and triage, not for accuracy scoring.
+
+\subsection{Demo sample}
+The Gradio demo uses a 1{,}000-row slice of the same issue dump (\texttt{issue\_demo\_sample\_1000.parquet}) for fast interactive checks.
+
+\subsection{Supporting keyword lists (prepared, not used in reported models)}
+Eight KeyBERT keyword lists live in \texttt{data/keywords/}
+(four by artifact type and four by debt type).
+They are prepared for a future feature phase and were not used in the reported F1 tables.
+
+\subsection{Where the large files live}
+Raw sources, processed CSVs, embeddings (\texttt{.npy}), and trained heads (\texttt{.joblib}) are stored on the project Google Drive folder linked in Appendix~B.
+The git repository keeps notebooks, docs, small keyword files, and result CSVs.
+
+\section{Balanced-rebuild implementation}
+This path cleans and merges the 31 source files, then balances five labels with a T5 paraphraser.
+After that, it embeds text with Qwen3 and E5 and trains XGBoost and logistic regression for each artifact and task.
+This yields 32 reported balanced-rebuild models.
+Phase 5 and Phase 6 CSVs store the macro F1 values used later in Chapter~\ref{chapter:results}.
+
+\section{Paper-style implementation}
+This path loads the paper AugGPT CSVs, keeps the Not-SATD majority, and splits before extra augmentation.
+The same embedding-plus-head recipe is trained for Qwen3 and E5.
+A later extension repeats the same protocol with BGE-M3.
+Reports in \texttt{navid-experiment/} document both stages.
+
+\section{Large-scale issue inference}
+The V2 inference notebook shards the 458{,}232 issues across two GPUs.
+It uses FP16 weights, a 256-token cap, length-sorted batching, and per-shard Parquet checkpoints.
+These choices keep the run inside free-tier limits while covering 100\% of rows.
+Output columns include title, description, and combined predictions.
+
+\chapter{Results and Discussion}
+\label{chapter:results}
+
+\section{Summary of main results}
+The controlled experiments support three main conclusions.
+\begin{enumerate}
+    \item \textbf{Finding SATD.}
+    Identification is strongest on \textbf{paper-style data}.
+    On \textbf{balanced rebuild data}, scores remain below the BiLSTM baseline on all four artifacts.
+    On paper-style data, the method exceeds BiLSTM on comments and pull requests and remains close on the other artifacts.
+    \item \textbf{Typing SATD.}
+    Categorization is the strongest outcome.
+    The method exceeds the BERT baseline on comments, issues, and pull requests under both data recipes.
+    Commit messages remain difficult.
+    \item \textbf{Large-scale issue run.}
+    On 458k unseen issues, descriptions carry more predicted debt signal than titles, and classifier choice affects combined scores more than small embedding differences.
+\end{enumerate}
+
+\section{Evaluation metric and table conventions}
+All controlled-experiment scores are \textbf{macro F1} on a held-out test set.
+The following conventions apply to Tables~\ref{tab:id_results} and~\ref{tab:cat_results}:
+\begin{enumerate}
+    \item Higher values indicate better performance.
+    \item Balanced-rebuild and paper-style columns must not be averaged into one score.
+    \item A commit baseline marked with $*$ comes from the supervisor replication, not necessarily the published paper row.
+    \item The column \textbf{Balanced rebuild (best)} is the best of Qwen3/E5 with XGBoost on balanced rebuild data.
+    \item Paper-style columns report Qwen3, E5, and BGE-M3 separately, each with XGBoost.
+\end{enumerate}
+
+\section{Finding SATD (identification)}
+\subsection{Baseline definitions}
+\label{sec:baselines}
+The baselines used in this chapter are not models trained in this project.
+They are the published baseline models from Sutoyo, Avgeriou, and Capiluppi~\cite{sutoyo2024satd}, against which this work compares a lower-cost implementation based on frozen embeddings with XGBoost or logistic regression.
+\begin{itemize}
+    \item \textbf{BiLSTM baseline (finding SATD).}
+
+    From that paper: GloVe word vectors plus a BiLSTM classifier, trained with AugGPT-style data augmentation, for SATD vs Not-SATD.
+    This is the reference identification score used in the comparison.
+    \item \textbf{BERT baseline (typing SATD).}
+
+    From that same paper: a fine-tuned BERT model trained with AugGPT-style augmentation to label SATD text as C/D, REQ, TES, or DOC.
+    This is the reference categorization score used in the comparison.
+\end{itemize}
+For commit messages, numbers marked $*$ come from the supervisor replication of that paper's commit baselines (BiLSTM 0.910, BERT 0.9804), not necessarily the paper's printed commit rows.
+
+\subsection{Identification scores}
+Table~\ref{tab:id_results} reports identification macro F1 (SATD vs Not-SATD) by artifact type for Q1.
+
+\begin{table}[H]
+\centering
+\caption{Finding SATD (identification): macro F1 by artifact.
+Higher is better.
+``Balanced rebuild (best)'' is the best of Qwen3/E5 with XGBoost.
+Paper-style columns are XGBoost scores for each embedding.
+Commit baseline marked $*$ uses supervisor replication.}
+\label{tab:id_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Artifact} & \textbf{BiLSTM baseline} & \textbf{Balanced rebuild (best)} & \textbf{Paper-style Qwen3} & \textbf{Paper-style E5} & \textbf{Paper-style BGE} \\
+\midrule
+Code comments & 0.939 & 0.915 & \textbf{0.966} & 0.959 & 0.959 \\
+Issues & 0.878 & 0.798 & 0.866 & 0.863 & 0.853 \\
+Pull requests & 0.862 & 0.792 & 0.864 & \textbf{0.870} & 0.858 \\
+Commits & 0.910* & 0.751 & 0.892 & 0.882 & 0.901 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \maybeincludegraphics{fig_id_comparison.png}
+    \caption{Identification macro F1 across the BiLSTM baseline, balanced rebuild data, and paper-style data.}
+    \label{fig:id_chart}
+\end{figure}
+
+Relative to the BiLSTM baseline in each row, balanced rebuild scores are lower on all four artifacts.
+On paper-style data, comments and pull requests exceed BiLSTM, while issues and commits remain slightly below.
+These results indicate that identification performance depends strongly on how the training data was prepared, not only on which embedding model is selected.
+
+\section{Typing SATD (categorization)}
+Table~\ref{tab:cat_results} reports categorization macro F1 for the four debt types C/D, REQ, TES, and DOC (SATD rows only) by artifact type for Q2, against the BERT baseline in Section~\ref{sec:baselines}.
+
+\begin{table}[H]
+\centering
+\caption{Typing SATD (categorization): macro F1 by artifact.
+Higher is better.
+``Balanced rebuild (best)'' is the best of Qwen3/E5 with XGBoost.
+Paper-style columns are XGBoost scores for each embedding.
+Commit baseline marked $*$ uses supervisor replication.}
+\label{tab:cat_results}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lccccc}
+\toprule
+\textbf{Artifact} & \textbf{BERT baseline} & \textbf{Balanced rebuild (best)} & \textbf{Paper-style Qwen3} & \textbf{Paper-style E5} & \textbf{Paper-style BGE} \\
+\midrule
+Code comments & 0.882 & \textbf{0.904} & 0.947 & 0.958 & 0.956 \\
+Issues & 0.899 & \textbf{0.941} & 0.944 & 0.950 & \textbf{0.956} \\
+Pull requests & 0.876 & \textbf{0.936} & 0.955 & 0.934 & \textbf{0.964} \\
+Commits & 0.980* & 0.959 & 0.964 & 0.949 & 0.960 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \maybeincludegraphics{fig_cat_comparison.png}
+    \caption{Categorization macro F1 across the BERT baseline, balanced rebuild data, and paper-style data.}
+    \label{fig:cat_chart}
+\end{figure}
+
+On both data recipes, comments, issues, and pull requests exceed the BERT baseline.
+Commit messages remain below the high BERT commit baseline.
+Categorization is therefore the most consistent strength of the frozen-embedding approach in this study.
+On paper-style data, BGE-M3 yields the strongest averages and the largest gain on pull requests.
+
+\section{Where the method exceeds the baseline}
+\label{sec:beats_baseline}
+A result is counted as exceeding the baseline only when its macro F1 is \textbf{strictly higher} than the matching baseline in Tables~\ref{tab:id_results} and~\ref{tab:cat_results}.
+The BiLSTM and BERT baselines are those defined in Section~\ref{sec:baselines} from Sutoyo et al.~\cite{sutoyo2024satd}.
+Commit rows marked $*$ use supervisor replication values.
+
+\begin{table}[H]
+\centering
+\caption{Cases where the proposed method exceeds the Sutoyo et al.\ baseline (macro F1).
+The reported score is the best relevant XGBoost result for that case.}
+\label{tab:beats_baseline}
+\begin{tabular}{@{}llp{2.4cm}cc@{}}
+\toprule
+\textbf{Task} & \textbf{Artifact} & \textbf{Our data recipe} & \textbf{Baseline} & \textbf{Our best score} \\
+\midrule
+Find SATD & Code comments & Paper-style & BiLSTM 0.939 & \textbf{0.966} (Qwen3) \\
+Find SATD & Pull requests & Paper-style & BiLSTM 0.862 & \textbf{0.870} (E5) \\
+\midrule
+Type SATD & Code comments & Balanced rebuild & BERT 0.882 & \textbf{0.904} \\
+Type SATD & Issues & Balanced rebuild & BERT 0.899 & \textbf{0.941} \\
+Type SATD & Pull requests & Balanced rebuild & BERT 0.876 & \textbf{0.936} \\
+Type SATD & Code comments & Paper-style & BERT 0.882 & \textbf{0.958} (E5) \\
+Type SATD & Issues & Paper-style & BERT 0.899 & \textbf{0.956} (BGE) \\
+Type SATD & Pull requests & Paper-style & BERT 0.876 & \textbf{0.964} (BGE) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The comparison can be summarized as follows:
+\begin{itemize}
+    \item Categorization exceeds the BERT baseline on comments, issues, and pull requests under both data recipes.
+    \item Identification exceeds the BiLSTM baseline only on paper-style data, and only for comments and pull requests.
+    \item No exceedance is claimed for commit messages against the high commit baselines.
+    \item No identification exceedance is claimed on balanced rebuild data.
+\end{itemize}
+
+\section{Classifier choice vs embedding choice}
+Across recorded pairs, XGBoost outperforms logistic regression.
+On paper-style data, combined averages with XGBoost are close among encoders:
+BGE-M3 about 0.926, Qwen3 about 0.925, and E5 about 0.921.
+With logistic regression the combined level falls to about 0.85.
+The gap between classifier heads is larger than the gap between embedding brands, which addresses Q4: classifier choice has the larger effect.
+
+\section{Large-scale run on 458k issues}
+We applied the balanced-rebuild issue models (Qwen3 + XGBoost) to 458{,}232 unseen issues.
+There is no ground truth for this set, so the output is a triage resource, not an accuracy claim.
+
+\begin{table}[H]
+\centering
+\caption{Predicted SATD rates on 458{,}232 issues under three text views.
+``SATD rate'' is the share of issues predicted as SATD for that text view.}
+\label{tab:458k_rates}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Text view} & \textbf{SATD rate} & \textbf{SATD count} \\
+\midrule
+Title only & 38.2\% & 175{,}213 \\
+Description only & 58.9\% & 269{,}814 \\
+Title + Description & 55.2\% & 252{,}778 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[H]
+    \centering
+    \maybeincludegraphics{fig_458k_satd_rates.png}
+    \caption{Predicted SATD rates for title, description, and combined text on the 458k issue set.}
+    \label{fig:458k_chart}
+\end{figure}
+
+Approximate predicted SATD rates are 38\% for titles, 59\% for descriptions, and 55\% for the combined view.
+Descriptions carry substantially more debt signal than titles alone (about +20 percentage points).
+The combined view sits between the two.
+About 16\% of descriptions were truncated at the 256-token limit, which is a deliberate speed trade-off.
+
+\section{Discussion summary}
+\begin{enumerate}
+    \item Typing SATD is the strongest result and holds under both training-data recipes.
+    \item Finding SATD recovers mainly on paper-style data.
+    \item XGBoost matters more than Qwen3 vs E5 vs BGE-M3.
+    \item Commit messages remain hardest, especially against the very high BERT commit baseline.
+    \item The 458k run shows that the recipe can leave the lab and support triage.
+\end{enumerate}
+
+\chapter{Ethical, Social, and Environmental Considerations}
+\label{chapter:ethics}
+
+\textbf{Ethical aspects.}
+This project works with software engineering text, not private personal health or financial data.
+We treat model outputs as triage help, not as automatic blame or punishment for developers.
+All papers and tools used in this report are cited.
+Training data and models are shared through project Drive links for reproducibility inside the course setting.
+
+\textbf{Social aspects.}
+The social value is practical: teams can see admitted debt earlier and route it to the right kind of fix.
+That can support safer onboarding, clearer review, and better planning when AI tools increase code volume.
+A risk remains: over-trusting predictions without human review.
+Our 458k output is therefore framed as assistance, not as ground truth.
+
+\textbf{Environmental aspects.}
+Frozen embeddings plus light heads avoid repeated full fine-tuning of large sequence models for every experiment.
+That reduces training energy relative to heavy baselines.
+The 458k GPU run still costs energy, so we used free-tier optimizations (FP16, length-sorted batching, token cap) to finish the job with less waste.
+
+\chapter{Challenges and Limitations}
+\label{chapter:limits}
+
+\begin{itemize}
+    \item \textbf{Cleaning took the most time.}
+    Cleaning 31 source files and fixing labels was the largest practical effort in the project.
+    \item \textbf{GPU memory forced truncation.}
+    Long texts were cut to 256 tokens.
+    This affected about 16\% of the long issue descriptions in the large run.
+    \item \textbf{Balanced-rebuild leakage risk.}
+    Because the balanced rebuild path splits after paraphrasing, similar synthetic texts may appear across train and test.
+    \item \textbf{No ground truth on 458k issues.}
+    There is no correct-answer set for the new issues, so those rates are triage evidence only.
+    \item \textbf{BGE training code is not in the repo.}
+    BGE-M3 results are documented, but the training notebook is missing from the repository.
+    \item \textbf{Short commits remain hardest.}
+    Commit messages stay the most difficult artifact, especially against the strong BERT commit baseline.
+\end{itemize}
+
+\chapter{Conclusion and Future Work}
+\label{chapter:conclusion}
+
+\section{What we learned}
+Cheap frozen-embedding models can tell SATD types better than BERT on three of four artifact types.
+Finding SATD depends strongly on the data style.
+We checked both claims on balanced rebuild data and paper-style data, and on 458k real issues, with a working demo.
+
+\begin{itemize}
+    \item Typing SATD is the main contribution of this project.
+    \item Finding SATD is sensitive to the training-data recipe and should not be over-claimed from balanced rebuild data alone.
+    \item Classifier choice matters more than small embedding brand differences.
+\end{itemize}
+
+\section{What is next}
+\textbf{Soon.}
+\begin{itemize}
+    \item Try code models such as CodeBERT.
+    \item Add keyword features as supporting signals.
+    \item Check errors more carefully, including a human sample audit of the 458k outputs.
+    \item Test other model variants on the same 458k issue set.
+\end{itemize}
+
+\textbf{Later.}
+\begin{itemize}
+    \item Study SATD handling inside Agile teams.
+    \item Link SATD labels to fixing time and developer emotion or sentiment signals.
+\end{itemize}
+
+%-------------------------- BACK MATTER --------------------------%
+
+\printbib
+
+\begin{appendices}
+\chapter{Weekly Meeting Summary}
+
+\begin{table}[h!]
+\centering
+\renewcommand{\arraystretch}{1.35}
+\setlength{\tabcolsep}{2pt}
+\footnotesize
+\begin{tabular}{|p{0.55cm}|p{1.35cm}|p{2.55cm}|p{2.55cm}|p{2.55cm}|p{2.15cm}|}
+\hline
+\textbf{No.} & \textbf{Date} & \textbf{Navid Ibrahim} & \textbf{Abdullah Al Musaddiq} & \textbf{Ahnaf Shahriar Pias} & \textbf{Next Plan} \\ \hline
+1 & 12 May 2026 & Paper reading; framed SATD as the core problem & Surveyed SATD vs general TD literature & Summarized candidate problem statements for DP-2 & Lock problem focus on SATD identification and typing \\ \hline
+2 & 20 May 2026 & Inventoried Drive SATD sources; listed text/label columns & Dropped non-text columns; flagged empty / ``TODO:'' / ``FIXME:''-only rows & Started merging cleaned CSVs toward one training file & Finish EDA/cleaning; decide which label set to keep \\ \hline
+3 & 10 Jun 2026 & Planned Sutoyo paper replication (GloVe path) with saved models/configs & Scoped modern-embedding track: Qwen3 / E5-Large + XGBoost / LR as separate projects & Defined minimal cleaning for LLM embeddings (no heavy paper preprocess) & Replicate baseline; run five-way comparison with Accuracy/P/R/F1 \\ \hline
+4 & 8 Jul 2026 & Shortlisted encoders: Qwen3-0.6B, E5, SFR-Embedding-Mistral; noted CodeBERT/CodeT5+/UniXcoder & Mapped artifact texts: commits, PRs, comments, issues, SO answers; GHTorrent PRs & Drafted DAPT workflow: SE corpora $\rightarrow$ Qwen3-SE, then CatBoost/LightGBM heads & Prototype DAPT + light-classifier path on text--label SATD sets \\ \hline
+5 & 3 Aug 2026 & Compared Zhipu/BGE embedding branch vs ChatGLM generative models & Reviewed BGE-large vs E5-large (MTEB rivals; expected $\pm$1\% F1) & Assessed BGE+XGBoost as valid but not a new edge over E5 & Keep BGE as optional third encoder; do not replace Qwen3/E5 core \\ \hline
+6 & 9 Aug 2026 & Rejected GLM-4 / ChatGLM as causal LLM embeddings (hidden-state pooling suboptimal) & Noted English SE text gives no Chinese-bilingual edge for GLM vs Qwen & Confirmed verdict: stick with Qwen3-Embedding + XGBoost (small, strong categorization) & Freeze encoder shortlist; document embedding comparison rationale \\ \hline
+7 & 19 Aug 2026 & Checked external sets: TAWOS, HuggingFace \texttt{satd\_aug}, SATD-IMPACT & Future-work notes: Agile integration; developer emotion; SATD resolve-time signals & Built paper-tracking sheet; framed DP-2 narrative around the WHY of SATD tooling & Finalize pipelines; structured docs of findings; presentation narrative \\ \hline
+8 & 14 Sep 2026 & Experiment narrative for report & Presentation slides; inference docs & Design Project report fill and figures & Final compile, demo check, submission \\ \hline
+\end{tabular}
+
+\caption{Group Contribution and Next Plan Table}
+\end{table}
+
+\chapter{Code and Implementation Artifacts}
+
+\section{Project links}
+\begin{itemize}
+    \item GitHub:
+    \href{https://github.com/A-Piyas-04/SATD-embedding-DP2}{github.com/A-Piyas-04/SATD-embedding-DP2}
+    \item Data and models (Drive):
+    \href{https://drive.google.com/drive/folders/1E-jzrNGE2NyKEsrI8Ud9Phk3gx_8a2dD?usp=sharing}{SATD project Drive folder}
+    \item 458k input issues:
+    \href{https://drive.google.com/file/d/1e9ZiR2VOglBilEEnJIfSWA_UkNudjEym/view?usp=sharing}{issue\_202608272234.parquet}
+    \item 458k classified output:
+    \href{https://drive.google.com/file/d/1BTzQmgwanxi5YdCh4zQUGOf1XT5CR5g-/view?usp=drive_link}{satd\_classification\_results.parquet}
+\end{itemize}
+
+\section{Quantitative Summary: GitHub Metrics}
+Numbers below are taken from GitHub Insights $\rightarrow$ Contributors for
+\href{https://github.com/A-Piyas-04/SATD-embedding-DP2}{SATD-embedding-DP2}
+(accounts: \texttt{A-Piyas-04}, \texttt{musaddiq-rafi}, \texttt{sumeramikoto}).
+
+\begin{table}[h]
+    \centering
+    \caption{Developer Contribution Metrics (GitHub Insights)}
+    \label{tab:metrics}
+    \begin{tabular}{l l c c c}
+        \toprule
+        \textbf{Team Member} & \textbf{GitHub} & \textbf{Commits} & \textbf{Additions} & \textbf{Deletions} \\
+        \midrule
+        Ahnaf Shahriar Pias & \texttt{A-Piyas-04} & 14 & 8{,}331 & 524 \\
+        Abdullah Al Musaddiq & \texttt{musaddiq-rafi} & 11 & 8{,}445 & 217 \\
+        Navid Ibrahim & \texttt{sumeramikoto} & 3 & 8{,}708 & 0 \\
+        \midrule
+        \textbf{Total} & --- & \textbf{28} & \textbf{25{,}484} & \textbf{741} \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+\section{Individual contribution}
+\begin{itemize}
+    \item \textbf{Abdullah Al Musaddiq (220042135).}
+    \begin{enumerate}
+        \item Worked on the initial data cleaning and data processing.
+        \item Wrote the pipeline for testing on real-world data (458k issue inference).
+        \item Read several papers to decide the project direction.
+        \item Presentation planning and slide making.
+        \item Comprehensive documentation of the applied-inference track.
+    \end{enumerate}
+
+    \item \textbf{Ahnaf Shahriar Pias (220042146).}
+    \begin{enumerate}
+        \item Worked on initial data cleaning with the team.
+        \item Wrote the benchmark / balanced-rebuild training pipeline.
+        \item Read several papers to support method and evaluation choices.
+        \item Led Design Project report generation and flowchart making.
+        \item Contributed performance pieces to the V2 optimized issue-classification pipeline (length-sorted batching and dual-GPU shard workflow support), without owning the full applied-inference track.
+    \end{enumerate}
+
+    \item \textbf{Navid Ibrahim (220042101).}
+    \begin{enumerate}
+        \item Read several papers to determine which domain to work on.
+        \item Cleaned the provided dataset and collected datasets from related papers.
+        \item Reworked the initial pipeline to replicate Sutoyo et al.'s paper setup.
+        \item Ran experiments on different datasets (paper-style Qwen3 / E5 / BGE-M3).
+        \item Prepared documentation of the paper-style comparison reports.
+    \end{enumerate}
+\end{itemize}
+
+\section{Feature Ownership and Technical Contribution}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{|>{\centering\arraybackslash}m{3.2cm}|p{11.0cm}|}
+    \hline
+    \textbf{Team Member} & \textbf{Technical Summary} \\
+    \hline
+    Ahnaf Shahriar Pias
+    (220042146)
+    &
+    \textbf{1.} Initial data cleaning with the team.
+    \textbf{2.} Benchmark / balanced-rebuild training pipeline.
+    \textbf{3.} Literature reading for method and evaluation choices.
+    \textbf{4.} Design Project report drafting and flowchart preparation.
+    \textbf{5.} Contributed performance pieces to the V2 optimized issue-classification pipeline (length-sorted batching and dual-GPU shard workflow support).
+    \\
+    \hline
+    Abdullah Al Musaddiq
+    (220042135)
+    &
+    \textbf{1.} Initial data cleaning and processing.
+    \textbf{2.} Real-world testing pipeline on 458k issues.
+    \textbf{3.} Literature reading to set the project direction.
+    \textbf{4.} Presentation planning and slide making.
+    \textbf{5.} Comprehensive documentation of the applied-inference track.
+    \\
+    \hline
+    Navid Ibrahim
+    (220042101)
+    &
+    \textbf{1.} Literature reading to choose the project domain.
+    \textbf{2.} Dataset cleaning and collection from related papers.
+    \textbf{3.} Reworked pipeline to replicate the Sutoyo et al.\ paper setup.
+    \textbf{4.} Experiments on paper-style data (Qwen3, E5, BGE-M3).
+    \textbf{5.} Documentation of the paper-style comparison reports.
+    \\
+    \hline
+\end{tabular}
+\end{center}
+
+\section{Verification: GitHub Screenshot}
+
+\begin{figure}[h]
+    \centering
+    \maybeincludegraphics{fig_github_commits.png}
+    \caption{Screenshot of the GitHub Insights $\rightarrow$ Contributors page, used for the metrics in Table~\ref{tab:metrics}.}
+    \label{fig:commits}
+\end{figure}
+
+\end{appendices}
+
+\end{document}
