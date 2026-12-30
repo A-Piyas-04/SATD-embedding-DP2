@@ -1,0 +1,90 @@
+{
+  "seed": 42,
+  "total_sample_size": 240,
+  "excluded_truncated_implicit_rows": 3,
+  "status": "AWAITING_TWO_INDEPENDENT_HUMAN_RATERS (no human labels generated or fabricated)",
+  "blinding_columns_exposed_to_raters": [
+    "sample_id",
+    "language",
+    "file_is_test",
+    "comment_text"
+  ],
+  "blinding_columns_withheld_in_key": [
+    "stratum",
+    "author_type",
+    "agent",
+    "kind",
+    "implicit_archetype",
+    "repo",
+    "file",
+    "pr_merged",
+    "commit_url",
+    "pr_url"
+  ],
+  "unfiltered_agent_name_mentions_in_comment_text": 2,
+  "strata_counts": {
+    "ai_explicit": 60,
+    "ai_implicit": 60,
+    "human_explicit": 60,
+    "human_implicit": 60
+  },
+  "ai_explicit_by_agent": {
+    "Claude": 10,
+    "Copilot": 33,
+    "Cursor": 7,
+    "Devin": 6,
+    "Jules": 4
+  },
+  "ai_implicit_by_agent": {
+    "Claude": 10,
+    "Copilot": 32,
+    "Cursor": 10,
+    "Devin": 4,
+    "Jules": 4
+  },
+  "ai_implicit_by_archetype": {
+    "Algorithmic/Scope Simplification": 7,
+    "Multi-Pattern": 8,
+    "Placeholder/Stub Logic": 8,
+    "Production-Readiness Gap": 10,
+    "Temporal Deferral": 22,
+    "Unimplemented Feature": 5
+  },
+  "human_explicit_by_language": {
+    "C#": 5,
+    "C/C++": 3,
+    "Config/Shell": 3,
+    "Go": 7,
+    "JS/TS": 18,
+    "JVM": 2,
+    "Other": 4,
+    "Python": 7,
+    "Rust": 11
+  },
+  "human_implicit_by_archetype": {
+    "Algorithmic/Scope Simplification": 3,
+    "Multi-Pattern": 3,
+    "Placeholder/Stub Logic": 12,
+    "Production-Readiness Gap": 7,
+    "Temporal Deferral": 30,
+    "Unimplemented Feature": 5
+  },
+  "file_is_test_by_stratum": {
+    "ai_explicit": {
+      "test": 11,
+      "prod": 49
+    },
+    "ai_implicit": {
+      "test": 11,
+      "prod": 49
+    },
+    "human_explicit": {
+      "test": 6,
+      "prod": 54
+    },
+    "human_implicit": {
+      "test": 20,
+      "prod": 40
+    }
+  }
+}
