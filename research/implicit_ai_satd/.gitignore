@@ -1,0 +1,21 @@
+# Large downloaded/intermediate datasets (reproducible via scripts)
+data/raw/
+data/external/brahmi/
+data/external/sutoyo/
+data/processed/*.parquet
+data/processed/emb_cache/
+human_validation/_ANSWER_KEY_DO_NOT_SHARE.csv
+*.cache/
+__pycache__/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.fls
+paper/*.fdb_latexmk
+
+# Track curated results & derived research CSVs despite root *.csv ignore
+!results/ablation_table.csv
+!data/processed/postmerge_survival.csv
+!data/processed/unseeded_sample.csv

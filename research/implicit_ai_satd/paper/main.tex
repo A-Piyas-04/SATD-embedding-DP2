@@ -1,0 +1,373 @@
+\documentclass[conference]{IEEEtran}
+
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{tabularx}
+\usepackage{hyperref}
+\usepackage{microtype}
+\usepackage{balance}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=black,
+  citecolor=black,
+  urlcolor=blue
+}
+
+\newcommand{\mide}{\textsc{MIDE}}
+\newcommand{\aidev}{\textsc{AIDev}}
+\newcommand{\satdaug}{\textsc{SATDAUG}}
+
+\begin{document}
+
+\title{Hidden in Plain Sight: Implicit Self-Admitted Technical Debt in AI-Agent Code---Prevalence, Reviewer Blindness, Survival, and Marker-Invariant Detection}
+
+\author{
+\IEEEauthorblockN{Musaddiq Rafi\IEEEauthorrefmark{1}, Shahriar Pias\IEEEauthorrefmark{1}, and Navid Ibrahim\IEEEauthorrefmark{1}}
+\IEEEauthorblockA{\IEEEauthorrefmark{1}Department of Computer Science and Engineering, Islamic University of Technology (IUT)\\
+Gazipur, Bangladesh\\
+\textit{Draft Manuscript --- Branch \texttt{rafi-research} (Pending Two-Rater Human Validation Prior to Submission)}}
+}
+
+\maketitle
+
+\begin{abstract}
+Autonomous AI coding agents (GitHub Copilot, Claude Code, Cursor, Devin, and Google Jules) now author tens of thousands of pull requests across open-source repositories. Recent empirical work using classic keyword lexicons concluded that AI agents introduce \emph{less} self-admitted technical debt (SATD) than humans. We show that this conclusion is an artifact of lexical blindness. Across 84,418 cleaned non-merge commits from 4,236 repositories in \aidev{}~v4, AI commits exhibit half the adjusted odds of \emph{explicit} SATD markers such as \texttt{TODO} or \texttt{FIXME} ($\mathrm{aOR}=0.50$, $p=2.0\times 10^{-9}$), but \textbf{2.45$\times$--4.44$\times$ higher odds of \emph{implicit} SATD} expressed through hedging and deferral prose such as \emph{``for now''}, \emph{``simplified version''}, or \emph{``in a real implementation''} (within-PR $\mathrm{OR}=4.44$, production-only $\mathrm{aOR}=2.49$, $p=5.4\times 10^{-11}$). Standard 64-keyword lexicons miss 96.7\% of AI implicit SATD and 53.4\% of all AI SATD; 77.6\% of AI implicit SATD resides in production files (not test mocks) and co-occurs 3.03$\times$ more often with stripped-code shortcuts such as dummy returns and stub bodies ($p=1.6\times 10^{-17}$).
+
+Studying 56,079 AI pull requests and 88,310 human review artifacts reveals \textbf{human reviewer blindness}: implicit-only AI PRs are 47.4\% less likely to receive a human code review ($\mathrm{aOR}=0.53$), incur zero merge delay (vs.\ $+35.9\%$ for explicit-only PRs), and receive 4--5$\times$ fewer debt-specific review flags on production files ($\mathrm{aOR}=0.23$, $p=0.004$). Yet whenever a human \emph{does} comment on the affected file, pre-merge removal surges from 31.7\% to 73.9\% ($\mathrm{aOR}=5.72$, 89\% resolved by the agent). Both pre-merge (Cox $\mathrm{HR}=0.69$) and $\sim$16 months post-merge at live GitHub \texttt{HEAD} ($n=300$), implicit SATD persists significantly longer in surviving files (77.6\% vs.\ 59.4\%, $p=0.018$). Finally, auditing the standard \satdaug{} benchmark across four software artifacts exposes severe \textbf{paraphrase-sibling data leakage} (73--79\% of test SATD rows share a training sibling), inflating frozen-embedding+XGBoost categorization F1 by $+0.30$ to $+0.47$ while revealing near-zero real augmentation gain. To break marker-shortcut dependence, we introduce \textbf{\mide{}} (\emph{Marker-Invariant Debt Extraction}), a dual-branch, Neyman--Pearson FPR-calibrated pipeline trained \emph{zero-shot} on human comments only. At 5.3\% human FPR, \mide{} raises zero-shot markerless AI SATD recall from 16.7\% to 58.3\% on Brahmi et al.\ and from 12.9\%--19.2\% to 56.1\% on \aidev{} ($p<10^{-6}$, McNemar), reaching 0.854 PR-AUC on unseen repositories.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Self-admitted technical debt, AI coding agents, code review, survival analysis, data leakage, shortcut learning, frozen embeddings.
+\end{IEEEkeywords}
+
+% ============================================================================
+\section{Introduction}
+\label{sec:intro}
+
+Self-admitted technical debt (SATD) captures moments where software authors intentionally accept an incomplete, temporary, or suboptimal implementation and acknowledge that compromise in source comments, issues, commits, or pull requests~\cite{potdar2014exploratory,maldonado2017using,li2023automatic}. Because SATD provides an explicit developer-authored signal of maintainability risk, defects, and delayed repayment~\cite{wehaibi2016examining,bavota2016large,zampetti2018was}, over a decade of software engineering research has built automated keyword lexicons~\cite{potdar2014exploratory,xiao2022characterizing}, deep neural detectors~\cite{ren2019neural,guo2021how,li2023automatic}, LLM-augmented classifiers~\cite{sutoyo2024satdaug,sutoyo2024deep,li2026impact}, and code-context detectors~\cite{yonekura2025leveraging} to track debt at scale.
+
+The rapid rise of autonomous AI coding agents---such as GitHub Copilot SWE Agent, Claude Code, Cursor Agent, Devin, and Google Jules~\cite{li2026aidev}---fundamentally changes how code and comments are authored. Early studies on GenAI-linked technical debt show that \texttt{TODO} comments act as generation prompts that reproduce debt~\cite{obrien2024prompt}, developers admit GenAI-induced uncertainty~\cite{almujahid2026gist}, LLM applications accrue prompt and framework debt~\cite{aljohani2025promptdebt}, and agent-authored commits introduce lasting code smells and security flaws~\cite{liu2026debt,rahman2026survive}. Most directly, Brahmi et al.~\cite{brahmi2026characterizing} mined the \aidev{} corpus using a classic 64-keyword SATD lexicon~\cite{xiao2022characterizing} and reported that AI agents generate \emph{fewer} SATD comments than humans per commit (2.40\% vs.\ 4.25\%) and per comment (0.97\% vs.\ 1.60\%).
+
+In this paper, we demonstrate that this reassuring picture is an illusion caused by \textbf{two compounding blind spots}: one in how AI agents express technical debt, and one in how the SATD community evaluates machine learning detectors.
+
+First, AI agents rarely leave terse human-style tags such as \texttt{TODO(alice): hack}. Instead, they narrate shortcuts in polite, explanatory, marker-free prose---for example, \emph{``For now, use the migrated credentials''} or \emph{``In a real implementation, we might need a proper lock.''} We term this phenomenon \textbf{implicit AI-agent SATD}. Because classic keyword filters~\cite{xiao2022characterizing} and human-trained ML classifiers rely heavily on explicit lexical shortcuts~\cite{geirhos2020shortcut}, both miss roughly half of AI-authored debt admissions. Worse still, human code reviewers also rely on visual markers when triaging pull requests~\cite{kashiwa2022empirical}; markerless prose blends into normal documentation, allowing unfinished shortcuts to pass code review without delay and persist in production repositories.
+
+Second, while auditing why human-trained embedding models failed to transfer to markerless AI SATD, we uncovered severe \textbf{paraphrase-sibling data leakage}~\cite{kaufman2012leakage,arp2022dos,kapoor2023leakage} in the widely used \satdaug{} benchmark~\cite{sutoyo2024satdaug,sutoyo2024deep}. Because LLM-generated paraphrases are mixed with originals before random train/test splitting, 73--79\% of SATD test rows share a paraphrase sibling in training. Eliminating this leakage causes frozen-embedding+XGBoost categorization macro-F1 to drop by $0.30$--$0.47$ across all four artifacts and reveals that synthetic paraphrasing provides negligible or negative out-of-domain benefit.
+
+To investigate both phenomena end-to-end and close the detection gap, we conduct a large-scale empirical study and design a lightweight, marker-invariant detection pipeline guided by five research questions:
+\begin{itemize}
+  \item \textbf{RQ1 (Prevalence, Discourse, and Grounding):} How do explicit and implicit SATD differ between AI agents and humans across commits, agents, production vs.\ test files, lexical signatures, and stripped-code shortcuts?
+  \item \textbf{RQ2 (Human Reviewer Blindness):} Do human reviewers overlook implicit AI SATD relative to explicit AI SATD, and does reviewer attention trigger agent remediation?
+  \item \textbf{RQ3 (Pre-Merge and Post-Merge Survival):} How does implicit AI SATD survive within pull requests and $\sim$16 months post-merge at live repository \texttt{HEAD}?
+  \item \textbf{RQ4 (Benchmark Leakage and Transfer Collapse):} How severely does paraphrase-sibling leakage inflate multi-artifact SATD benchmarks, and how badly do human-trained detectors collapse on markerless AI SATD?
+  \item \textbf{RQ5 (Marker-Invariant Detection):} Can a dual-branch, Neyman--Pearson FPR-calibrated pipeline (\mide{}) trained strictly zero-shot on human comments recover implicit AI SATD without false-positive explosion, and how much does stripped-code diff context add?
+\end{itemize}
+
+\textbf{Contributions.} This paper makes five main contributions:
+\begin{enumerate}
+  \item \textbf{Large-Scale Empirical Characterization of Implicit AI SATD (RQ1):} Analyzing 84,418 cleaned commits across 4,236 repositories, we establish an explicit-vs.-implicit prevalence inversion ($\mathrm{aOR}=0.50$ explicit vs.\ $2.45$--$4.44$ implicit), validate it strictly in production files ($\mathrm{aOR}=2.49$) against a linter-suppression negative control ($\mathrm{aOR}=0.88$, n.s.), identify a striking Devin outlier ($\mathrm{aOR}=0.46$), ground implicit comments in 3.03$\times$ higher stripped-code shortcuts, and introduce a six-archetype implicit taxonomy alongside Monroe ``Fightin' Words'' lexical signatures.
+  \item \textbf{Evidence of Reviewer Blindness and Actionability (RQ2):} Analyzing 56,079 AI PRs and 88,310 bot-filtered human review records, we show that implicit-only AI PRs receive 47.4\% fewer human reviews, zero merge delay, and 4--5$\times$ fewer production debt flags---yet reviewer comments on the file boost pre-merge removal from 31.7\% to 73.9\% (89\% fixed by the agent).
+  \item \textbf{In-PR and $\sim$16-Month Post-Merge \texttt{HEAD} Survival Study (RQ3):} We pair PR-level Cox survival with a live GitHub \texttt{HEAD} audit of 300 merged SATD items across 196 repositories, uncovering higher conditional persistence for implicit debt (77.6\% vs.\ 59.4\%, $p=0.018$) alongside bimodal wholesale file deletion (56.3\% vs.\ 36.1\%, $p=0.006$).
+  \item \textbf{Four-Artifact Paraphrase-Leakage Audit (RQ4):} Across comments, issues, commits, and PRs, we quantify how family-grouped evaluation collapses inflated 0.93--0.99 scores to 0.48--0.75 and demonstrates that AugGPT augmentation hurts or yields minimal real generalization gain on unseen human and AI SATD.
+  \item \textbf{\mide{} Pipeline and Reproducible Artifacts (RQ5):} We introduce \emph{Marker-Invariant Debt Extraction} (\mide{}), achieving 2.9$\times$--5.5$\times$ gains in zero-shot implicit AI SATD recall at controlled 3--8\% human FPR (verified out-of-distribution on 4,000 unseeded comments), together with a complete replication package, a 240-item blind two-rater validation kit, and a companion Kaggle GPU benchmark notebook.
+\end{enumerate}
+
+% ============================================================================
+\section{Background and Related Work}
+\label{sec:related}
+
+\textbf{SATD Characterization, Review, and Lifecycle.} Potdar and Shihab~\cite{potdar2014exploratory} introduced SATD by identifying 62 lexical patterns in source comments, and Maldonado et al.~\cite{maldonado2017using} formalized core debt categories (design, requirement, defect, test, documentation). Subsequent studies linked SATD to software quality degradation~\cite{wehaibi2016examining}, tracked its slow repayment across project histories~\cite{bavota2016large,zampetti2018was}, and showed that developer negativity influences prioritization~\cite{cassee2025negativity}. In modern code review, Kashiwa et al.~\cite{kashiwa2022empirical} demonstrated that SATD is frequently introduced and discussed during review, but relied on explicit lexical cues; whether human reviewers notice markerless AI debt remains unstudied.
+
+\textbf{Automated Multi-Artifact SATD Detection.} Detection progressed from CNNs~\cite{ren2019neural} and tag-aware heuristics (MAT)~\cite{guo2021how} to multi-source neural models across comments, commits, PRs, and issues~\cite{li2023automatic}. To combat severe minority-class imbalance, Sutoyo and Capiluppi~\cite{sutoyo2024satdaug,sutoyo2024deep} released \satdaug{} using AugGPT paraphrasing with BiLSTM and fine-tuned BERT, reporting macro-F1 of 0.85--0.94. Recent work explored fine-tuned LLMs~\cite{sheikhaei2024empirical}, multi-source dual-LLM pipelines (IMPACT)~\cite{li2026impact}, and CodeBERT with surrounding code context (CASTI)~\cite{yonekura2025leveraging}. Lightweight frozen embeddings (E5~\cite{wang2022e5}, BGE-M3~\cite{chen2024m3}, Qwen3-Embedding~\cite{zhang2025qwen3}) paired with XGBoost~\cite{chen2016xgboost} offer a low-cost alternative to full fine-tuning~\cite{feng2020codebert}, yet prior evaluations rarely audit paraphrase leakage or cross-domain transfer to AI-authored code.
+
+\textbf{Technical Debt in AI-Assisted and Agentic Code.} With \aidev{}~\cite{li2026aidev} enabling large-scale study of autonomous coding agents, researchers have documented how \texttt{TODO} comments steer Copilot into reproducing debt~\cite{obrien2024prompt}, how developers admit GenAI-induced uncertainty in GIST comments~\cite{almujahid2026gist}, how LLM-consuming apps exhibit prompt and framework debt~\cite{aljohani2025promptdebt}, and how AI commits leave lasting static-analysis smells and code churn~\cite{liu2026debt,rahman2026survive}. Brahmi et al.~\cite{brahmi2026characterizing} provided the first empirical study of AI-agent SATD on \aidev{} using Xiao et al.'s 64-keyword list~\cite{xiao2022characterizing}. Our work directly re-examines and extends~\cite{brahmi2026characterizing} by correcting denominator/merge-commit confounds, revealing the hidden implicit SATD channel missed by keyword filters, studying reviewer blindness and post-merge \texttt{HEAD} survival, and building a marker-invariant detector.
+
+\textbf{Data Leakage and Shortcut Learning in SE ML.} Machine learning benchmarks frequently suffer from train--test leakage~\cite{kaufman2012leakage,arp2022dos,kapoor2023leakage}, near-duplicate inflation in SE datasets~\cite{chakraborty2022deep}, and spurious shortcut reliance~\cite{geirhos2020shortcut}. Our RQ4--RQ5 unify these insights in SATD detection: paraphrase-before-split creates leakage inflation, while explicit \texttt{TODO/FIXME} markers act as shortcuts that collapse recall on implicit AI debt.
+
+% ============================================================================
+\section{Study Design and Methodology}
+\label{sec:method}
+
+\subsection{Corpus Construction and Confound Controls (RQ1)}
+We mine all seven parquet tables of \aidev{}~v4~\cite{li2026aidev} (\texttt{pr\_commit\_details}, \texttt{pr\_commits}, \texttt{pull\_request}, \texttt{repository}, \texttt{pr\_reviews}, \texttt{pr\_review\_comments}, and \texttt{pr\_comments}). Before modeling, we re-analyzed Brahmi et al.'s~\cite{brahmi2026characterizing} public replication tables and identified four methodological confounds: (i) their ``\% of commits'' metric divides SATD comment counts by commits ($1{,}991/46{,}847=4.25\%$) rather than reporting commit prevalence; (ii) the AI-vs.-human direction flips by denominator (AI has lower SATD per commit at 2.40\% vs.\ 4.25\% and per comment at 0.97\% vs.\ 1.60\%, but \emph{higher} SATD per changed file at 0.53\% vs.\ 0.38\%); (iii) merge commits (25\% of human commits vs.\ 0.5\% of AI commits) and vendored/generated paths (6.9\% of Brahmi AI rows vs.\ 0.6\% human) were not systematically excluded; and (iv) 8 of 233 dated removals in their fix-tracking sheet predate debt introduction, with 54.9\% removed within one hour during active PR edits and a single commit accounting for 45 removals.
+
+To eliminate these confounds, our parser streams every unified diff hunk in \texttt{pr\_commit\_details}, extracts only newly added comment blocks (`+` lines) across C-style and hash-style languages, discards merge commits, vendored/generated files (\texttt{node\_modules}, \texttt{vendor}, \texttt{dist}, \texttt{build}, \texttt{*.min.*}, lockfiles, generated protobufs), bulk commits exceeding 10,000 added lines ($n=57$ dropped), and comments moved verbatim from deleted (`-`) lines within the same patch. Authorship is strictly classified into \emph{AI} (known agent bot logins or Claude/Cursor \texttt{Co-Authored-By} trailers) and \emph{Human} (non-bot human commits inside Copilot, Devin, or Jules PRs where the agent commits under its own login, avoiding ambiguous Codex/Cursor developer logins). This yields \textbf{84,418 clean commits} (69,483 AI across Copilot [42,798], Devin [14,841], Cursor [6,241], Claude [5,018], and Jules [585]; 14,935 Human) across \textbf{4,236 repositories} (1,222 paired repositories with both AI and human commits), spanning 9,806~KLOC and 739,474 newly added comment blocks.
+
+\textbf{Four Comment-Level Debt Lexicons and Negative Control.} On every newly added comment block, we evaluate:
+\begin{enumerate}
+  \item \emph{Explicit SATD} (\texttt{RX\_STRICT}): high-precision markers (\texttt{TODO}, \texttt{FIXME}, uppercase \texttt{XXX}, \texttt{hack}, \texttt{workaround}, \texttt{kludge}, \texttt{technical debt}, \texttt{temporary fix/solution}, \texttt{needs refactoring/cleanup}).
+  \item \emph{Implicit SATD} (\texttt{RX\_IMPLICIT}): marker-free deferral phrases with zero \texttt{RX\_STRICT} match (\emph{``for now''}, \emph{``placeholder implementation/for/until/value/logic''}, \emph{``in a real/production/full implementation/app/system''}, \emph{``simplified version/implementation/approach/logic''}, \emph{``not yet implemented/supported''}, \emph{``mock/stub/dummy/basic/naive implementation''}, \emph{``in production, this/you/we/use''}).
+  \item \emph{Broad Deferral} (\texttt{RX\_BROAD}): disjoint hedging phrases outside both lists (\emph{``for simplicity''}, \emph{``in the future''}, \emph{``will be added/replaced''}, \emph{``can be improved/optimized''}, \emph{``hardcoded''}, \emph{``magic number''}, \emph{``revisit later''}), testing whether AI deferral extends beyond our primary implicit lexicon.
+  \item \emph{Linter/Type-Checker Suppression} (Negative Control): pragmas such as \texttt{\# noqa}, \texttt{\# type: ignore}, \texttt{eslint-disable}, \texttt{@ts-ignore}, \texttt{\#[allow(...)]}, and \texttt{nolint}. If AI excess were merely generic comment verbosity, suppressions would rise too.
+\end{enumerate}
+
+\textbf{Stripped-Code Diff Context and Unseeded Control.} For each added comment block, we inspect the next 1--6 added non-comment code lines (with comment text strictly stripped to prevent circularity) and extract four binary code-shortcut indicators: \texttt{ctx\_stub\_body} (\texttt{pass}, \texttt{...}, \texttt{todo!()}, \texttt{unimplemented!()}, \texttt{NotImplementedError}), \texttt{ctx\_dummy\_return} (\texttt{return} followed by \texttt{null}, \texttt{None}, \texttt{true}, \texttt{false}, \texttt{0}, empty string, \texttt{\{\}}, or \texttt{[]}), \texttt{ctx\_mock\_hardcode} (tokens \texttt{mock}, \texttt{fake}, \texttt{dummy}, \texttt{stub}, \texttt{hardcode}, \texttt{localhost}, \texttt{sleep}), and \texttt{ctx\_lint\_suppress}, plus a filepath test-file flag (\texttt{file\_is\_test}). We also draw a reproducible \textbf{4,000-comment unseeded control sample} (\texttt{unseeded\_sample.csv}, seed 42: 2,000 Human + 400 per AI agent) of non-boilerplate comments ($\ge 4$ words) matching \emph{none} of \texttt{RX\_STRICT}, \texttt{RX\_IMPLICIT}, or Xiao et al.'s 64-keyword list~\cite{xiao2022characterizing}.
+
+\textbf{Statistical Estimators.} Because AI commits are larger than human commits (median 25 vs.\ 9 added lines) and cluster by repository, we estimate: (M1) crude and within-repository Mantel--Haenszel odds ratios (ORs), plus within-PR conditional MH ORs across 4,521 mixed-author PRs; (M2) SATD density per KLOC and per comment with 1,000-replicate repository-clustered bootstrap 95\% CIs; (M3) repository-clustered logistic regressions adjusting for $\log(1+\text{added lines})$, $\log(1+\text{files})$, programming language, PR commit position, \texttt{has\_test\_files}, and optionally $\log(1+\text{comments})$; and (M5) repo-level Spearman correlations. All primary hypothesis tests undergo Benjamini--Hochberg FDR adjustment~\cite{benjamini1995controlling}. We also run Monroe et al.'s informative Dirichlet-prior log-odds (``Fightin' Words'') analysis with cross-repository filtering ($\ge 3$ repos) to extract distinctive lexical signatures.
+
+\subsection{Human Reviewer Blindness (RQ2)}
+We join \aidev{}'s \texttt{pr\_reviews}, \texttt{pr\_review\_comments}, and \texttt{pr\_comments} to all 56,079 AI PRs (and verify sensitivity on the 26,878 verified-AI-commit PRs). We systematically strip bot/agent self-reviews and bot comments (removing 35,136 bot reviews, 42,086 bot inline comments, and 71,258 bot PR comments), retaining \textbf{48,680 human reviews}, \textbf{39,630 human inline diff comments}, and \textbf{37,370 human PR comments}. We test three nested hypotheses with repository-clustered regressions adjusting for PR size, file count, commit count, and agent: (i) PR-level review receipt and \texttt{CHANGES\_REQUESTED} rates across \texttt{none}, \texttt{explicit\_only}, \texttt{implicit\_only}, and \texttt{both}; (ii) file-level human inline comments and debt-specific review mentions (excluding generic ``implement'' to separate genuine debt callouts from feature discussion) on mutually exclusive SATD production files; and (iii) whether a human comment on the SATD file triggers pre-merge removal.
+
+\subsection{In-PR and Live Post-Merge \texttt{HEAD} Survival (RQ3)}
+Within pull requests (M4), we track whether each introduced explicit ($n=1{,}993$ AI, $953$ Human) and implicit ($n=2{,}010$ AI, $109$ Human) SATD block with follow-up commits is deleted in a later commit of the same PR, modeling time-to-removal in commit steps via Kaplan--Meier curves and repo-clustered Cox proportional hazards~\cite{cox1972regression}. To measure true \emph{post-merge} persistence, we sample \textbf{300 merged SATD comments} surviving to merge (100 AI explicit, 100 AI implicit, 100 Human [51 explicit, 49 implicit]; max 3 items/repo across 196 repositories; median $\sim$490 days / $\sim$16 months post-merge as of 2026-12-29) and query each repository's live default-branch \texttt{HEAD} via the GitHub REST API. Items are classified as \texttt{SURVIVED} (exact normalized substring or comment-line Jaccard $\ge 0.65$), \texttt{REMOVED\_FILE\_EXISTS}, \texttt{FILE\_DELETED\_OR\_RENAMED}, or \texttt{REPO\_UNAVAILABLE} ($n=8$).
+
+\subsection{Leakage Audit and Marker-Invariant Pipeline (RQ4--RQ5)}
+\textbf{Leakage Audit (RQ4).} On all four \satdaug{} artifacts~\cite{sutoyo2024satdaug} (code comments $n=51{,}799$, issues $n=26{,}939$, commits $n=6{,}025$, PRs $n=5{,}707$), we map each augmented row to its nearest same-class original using character 3--4-gram TF-IDF cosine similarity and merge exact normalized duplicates into disjoint \emph{paraphrase families}. We run 5-fold cross-validation across four split regimes: (1) \texttt{random\_all} (standard leaked split), (2) \texttt{random\_originals} (random split scored on originals), (3) \texttt{grouped\_originals} (\texttt{StratifiedGroupKFold} by family, trained with AugGPT, scored on originals), and (4) \texttt{grouped\_originals\_no\_aug} (family-grouped, trained on originals only), plus 10-fold leave-project-out CV on comments. We evaluate \texttt{TF-IDF+SVM}, \texttt{BGE-small+LR}, \texttt{BGE-small+XGB}, \texttt{MiniLM+XGB}, and (on comments) \texttt{Jina-small+XGB}, reporting Macro-F1 (300-rep group-bootstrap 95\% CI), MCC, PR-AUC, and FPR.
+
+\textbf{Proposed \mide{} Pipeline (RQ5).} Standard classifiers trained on human SATD minimize empirical risk by keying on \texttt{TODO/FIXME} tokens~\cite{geirhos2020shortcut}. \mide{} (\emph{Marker-Invariant Debt Extraction}) breaks this shortcut via three design principles, trained \emph{strictly zero-shot on original human comments} (zero AI training data):
+\begin{enumerate}
+  \item \textbf{Dual-Branch Disjunction:} A standard branch $f_{\mathrm{full}}(x)$ preserves high precision on explicit markers, while a strictly \emph{marker-blind} branch $f_{\mathrm{inv}}(\mathrm{strip}(x))$ receives text with all explicit markers removed by \texttt{MARK\_RX}, forcing semantic recognition of deferral/compromise intent.
+  \item \textbf{Multi-Encoder + Marker-Free Intent Representation:} $f_{\mathrm{inv}}$ concatenates L2-normalized CPU-fast frozen embeddings (\texttt{BAAI/bge-small-en-v1.5}, \texttt{all-MiniLM-L6-v2}, \texttt{jina-embeddings-v2-small-en}) with 16 standardized, \emph{marker-free} linguistic intent features (hedging modals, temporal/deferral cues, simplification/placeholder syntax, contrastive pivots, length/clause structure) passed to L2-regularized logistic regression.
+  \item \textbf{Leak-Free Neyman--Pearson FPR-Budget Calibration:} Using inner family-grouped out-of-fold validation probabilities on human Not-SATD comments, we calibrate separate branch thresholds $(\tau_{\mathrm{full}}, \tau_{\mathrm{inv}})$ under explicit FPR budgets ($\alpha_{\mathrm{full}}, \alpha_{\mathrm{inv}}$) and combine them via noisy-OR / disjunctive firing: $\hat{y} = \mathbb{I}[p_{\mathrm{full}} \ge \tau_{\mathrm{full}} \lor p_{\mathrm{inv}} \ge \tau_{\mathrm{inv}}]$. This yields controllable operating points (3\%, 5\%, 8\% FPR) without sacrificing explicit precision or triggering false-positive floods.
+\end{enumerate}
+We evaluate 41 ablation variants (including counterfactual marker-dropout sweeps $p \in [0, 1]$) simultaneously across (i) leakage-free Sutoyo human comments, (ii) Brahmi et al.\ external AI ($n=567$) and human ($n=1{,}664$) SATD (stratified by marker presence), (iii) \aidev{} explicit and implicit SATD ($n=5{,}715$), (iv) Brahmi 4-class categorization transfer ($n=367$), and (v) repo-grouped stripped-code diff-context fusion against our 4,000 unseeded control comments. Statistical significance vs.\ baselines is assessed via exact paired McNemar tests and paired repo-bootstrap PR-AUC differences.
+
+% ============================================================================
+\section{Empirical Results}
+\label{sec:results}
+
+% ----------------------------------------------------------------------------
+\subsection{RQ1: Explicit--Implicit Inversion, Discourse, and Code Grounding}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig1_prevalence_inversion.pdf}
+  \caption{RQ1 Prevalence Inversion across 84,418 cleaned \aidev{}~v4 commits (4,236 repositories). (a) AI commits write half as much explicit SATD ($\mathrm{aOR}=0.50$) but 2.45$\times$--4.44$\times$ more implicit SATD across adjusted, production-only, and within-PR estimators, while linter suppressions (negative control) show no AI excess ($\mathrm{aOR}=0.88$). (b) Four of five agents elevate implicit SATD 2.68$\times$--3.50$\times$, whereas Devin is a sharp outlier ($\mathrm{aOR}=0.46$).}
+  \label{fig:prevalence}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{RQ1: AI vs.\ Human Commit-Level SATD Rates and Odds Ratios ($n=84{,}418$ commits; 4,236 repos; BH FDR $q$-values)}
+\label{tab:rq1_prevalence}
+\scriptsize
+\setlength{\tabcolsep}{2.4pt}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\textbf{Category / Scope} & \textbf{AI\%} & \textbf{Hu\%} & \textbf{Repo} & \textbf{PR} & \textbf{M3 aOR [95\% CI]} \\
+\midrule
+Explicit (\texttt{strict})     & 1.86 & 2.77 & 0.62 & 0.71 & \textbf{0.50} [0.40, 0.63]$^\ddagger$ \\
+Implicit (\texttt{implicit})   & 2.30 & 0.65 & 3.30 & 4.44 & \textbf{2.45} [1.91, 3.15]$^\ddagger$ \\
+Explicit $\cup$ Implicit       & 3.59 & 3.02 & 1.03 & ---  & 0.82 [0.67, 1.01] \\
+Broad Deferral                 & 5.16 & 2.33 & 2.13 & 2.82 & \textbf{1.52} [1.28, 1.81]$^\ddagger$ \\
+Linter Suppress (Ctrl)         & 2.40 & 2.51 & 0.87 & 0.99 & 0.88 [0.67, 1.14] \\
+\midrule
+\multicolumn{6}{@{}l}{\emph{Production Source Files Only ($n=72{,}759$ commits; 4,169 repos)}} \\
+Prod.\ Explicit                & 1.56 & 2.50 & 0.57 & 0.70 & \textbf{0.46} [0.36, 0.59]$^\ddagger$ \\
+Prod.\ Implicit                & 1.98 & 0.57 & 2.94 & 3.97 & \textbf{2.49} [1.90, 3.27]$^\ddagger$ \\
+\bottomrule
+\multicolumn{6}{@{}l}{\scriptsize $^\ddagger$ BH $q<10^{-5}$. Repo/PR: Mantel--Haenszel OR. M3: size, files, lang, pos, test.}
+\end{tabular}
+\end{table}
+
+\textbf{Prevalence Inversion and Negative Control.} Table~\ref{tab:rq1_prevalence} and Fig.~\ref{fig:prevalence}(a) reveal a stark inversion. AI commits are half as likely as human commits to add explicit SATD ($\mathrm{aOR}=0.50$ [0.40, 0.63], $q=4.0\times 10^{-9}$; density ratio $0.53$/KLOC), replicating the direction of~\cite{brahmi2026characterizing} under clean confound controls. However, AI commits are \textbf{2.45$\times$ more likely} to add \emph{implicit} SATD after controlling for commit size, files, language, PR position, and test files ($\mathrm{aOR}=2.45$ [1.91, 3.15], $q=6.1\times 10^{-12}$), rising to $\mathrm{OR}=3.30$ within the same repository and $\mathrm{OR}=4.44$ [3.31, 5.95] within the \emph{same pull request}. Even after further controlling for comment volume ($\log(1+\text{comments})$), AI implicit odds remain $\mathrm{aOR}=2.11$ [1.63, 2.73] ($p=1.8\times 10^{-8}$), with 2.86$\times$ higher implicit density per KLOC ($0.330$ vs.\ $0.115$). Combining both categories yields $\mathrm{aOR}=0.82$ [0.67, 1.01] ($p=0.060$): \emph{AI agents do not clearly write less SATD overall; they re-encode it into markerless prose.} Crucially, disjoint \emph{Broad Deferral} prose is also elevated in AI commits ($\mathrm{aOR}=1.52$, $q=3.4\times 10^{-6}$), whereas our \emph{Linter Suppression} negative control shows no AI excess ($\mathrm{aOR}=0.88$, $p=0.325$).
+
+\textbf{Not a Test-Mock Artifact.} A natural skepticism is that implicit phrases (\emph{``placeholder''}, \emph{``mock''}) merely reflect AI-generated unit tests. Our data refute this: \textbf{77.59\%} (1,883/2,427) of distinct AI implicit SATD comments (and 77.18\% of raw blocks, higher than AI explicit's 73.75\%) reside in \textbf{production source files}. Restricting Table~\ref{tab:rq1_prevalence} strictly to the 72,759 commits touching non-test production files yields identical estimates: production explicit $\mathrm{aOR}=0.46$ vs.\ production implicit $\mathrm{aOR}=2.49$ [1.90, 3.27] ($p=5.4\times 10^{-11}$; within-PR $\mathrm{OR}=3.97$).
+
+\textbf{Agent Heterogeneity and Discourse Signatures.} Fig.~\ref{fig:prevalence}(b) shows strong agent-level divergence: four of five agents strongly elevate implicit SATD---Jules ($\mathrm{aOR}=3.50$), Cursor ($2.94$), Claude ($2.91$), and Copilot ($2.68$, all $p<10^{-4}$)---whereas \textbf{Devin} is a sharp outlier with low explicit ($0.30$), low implicit ($0.46$), and low broad-deferral ($0.49$) rates. Cross-repository Monroe ``Fightin' Words'' log-odds ($z$-scores, $\ge 3$ repos) confirm distinct agent voices: AI SATD is led by \emph{``for now''} ($z=+5.93$, 616 repos), \emph{``this would''} ($+3.57$), \emph{``in a real''} ($+3.31$), and \emph{``real implementation''} ($+2.74$), whereas human SATD is led by \texttt{todo} ($z=-8.21$) and terse imperatives (\emph{``todo use''} $-2.91$, \emph{``todo check''} $-2.58$). Even after masking out all trigger phrases, AI implicit comments retain explanatory hedging (\emph{``this would''} $+6.60$, \emph{``would need''} $+4.92$, \emph{``we'll just''} $+4.02$). Cursor favors second-person advice (\emph{``you'd''} $+4.38$, 63.6\% implicit), Claude favors production caveats (\emph{``in production''} $+2.97$, 53.0\% implicit), and Copilot favors doc-block framing (\emph{``summary''} $+3.80$, 50.1\% implicit). Structurally, AI implicit comments are significantly longer (median 16 words vs.\ 12 AI explicit and 10 human explicit; Cliff's $\delta=+0.24$, $p=2.4\times 10^{-45}$), carry explanatory/hedging tone in 56.9\% of cases (vs.\ 12.6\% human explicit, $\mathrm{OR}=4.11$ vs.\ AI explicit), and suffer near-total \textbf{governance collapse}: \texttt{TODO(author)} ownership tags drop from 16.2\% (human explicit) to 2.3\% (AI explicit) to \textbf{0.0\%} (AI implicit), while ticket/URL links drop from 6.7\% to 4.8\% to \textbf{0.74\%} (99.3\% untracked).
+
+\textbf{Lexicon Blindness, Archetypes, and Taxonomy Gap.} Across the 5,715 distinct SATD comments in \aidev{}, Xiao et al.'s 64-keyword list~\cite{xiao2022characterizing} captures 98.6\% of human explicit and 91.8\% of AI explicit comments, but only \textbf{3.26\%} (79/2,427) of AI implicit comments---reducing overall AI detection coverage to \textbf{46.6\%} vs.\ 86.4\% for humans. Exclusively categorizing all 2,427 AI implicit comments yields six operational archetypes: \emph{Temporal Deferral} (\emph{``for now''}, 50.8\%), \emph{Production-Readiness Gap} (16.0\%), \emph{Placeholder/Stub Logic} (12.1\%), \emph{Multi-Pattern} (10.8\%, 92.8\% in production files), \emph{Algorithmic/Scope Simplification} (7.1\%), and \emph{Unimplemented Feature} (3.1\%), varying significantly by agent ($\chi^2=62.9$, $p=2.5\times 10^{-6}$) and language ($\chi^2=144.4$, $p=10^{-13}$). Furthermore, auditing Brahmi et al.'s 525 hand-labeled AI SATD comments (Fig.~\ref{fig:taxonomy_diffctx}(a)) confirms that 100\% matched Xiao keywords (missing implicit debt) and \textbf{30.1\%} (158/525) fall outside the classic 4-class Maldonado/Sutoyo taxonomy (\emph{Defect} 7.4\%, \emph{Infrastructure \& Pipeline} 6.9\%, \emph{Compatibility} 6.7\%, \emph{Dependency} 6.5\%, \emph{Security} 1.7\%, \emph{Unclassified} 1.0\%).
+
+\textbf{Stripped-Code Grounding.} Fig.~\ref{fig:taxonomy_diffctx}(b) grounds implicit SATD in actual implementation shortcuts extracted from the 1--6 added code lines immediately following each comment (with comment text removed). In production files, \textbf{12.24\%} [10.93, 13.69] of AI implicit comments ($n=2{,}165$) precede a dummy return (7.44\%), mock/hardcode (3.65\%), or stub body (1.76\%)---a \textbf{3.03$\times$ excess} over unseeded AI comments (4.41\%, Fisher $p=1.6\times 10^{-17}$) and a \textbf{2.13$\times$ excess} over AI explicit comments (6.14\%, $p=5.6\times 10^{-14}$). For example, a merged Cursor production commit adds: \emph{``Update the credentials store would need to be handled by the caller / For now, use the migrated credentials''}, while a merged Copilot commit notes: \emph{``This is a simple way to access the contribution instance / In a real implementation, we might need a...''}.
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig5_taxonomy_and_diffctx.pdf}
+  \caption{Taxonomy gap and code-level grounding. (a) 30.1\% of Brahmi et al.'s 525 hand-labeled AI SATD comments fall outside the classic 4-class taxonomy. (b) In production source files, AI implicit SATD comments precede stripped-code shortcuts (dummy returns, hardcoding, stub bodies) 3.03$\times$ more often than unseeded AI comments ($p=1.6\times 10^{-17}$) and 2.13$\times$ more often than AI explicit SATD ($p=5.6\times 10^{-14}$).}
+  \label{fig:taxonomy_diffctx}
+\end{figure*}
+
+% ----------------------------------------------------------------------------
+\subsection{RQ2: Human Code-Reviewer Blindness and Remediation Lift}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig2_reviewer_and_survival.pdf}
+  \caption{RQ2 \& RQ3 Lifecycle Consequences. (a) Implicit-only AI PRs receive fewer human reviews (32.2\% vs.\ 46.0\%) and 4$\times$ fewer production debt-specific review flags (1.7\% vs.\ 6.6\%), yet reviewer attention lifts pre-merge removal from 31.7\% to 73.9\%. (b) Pre-merge Kaplan--Meier survival shows AI implicit SATD persists longer than AI explicit SATD (Cox $\mathrm{HR}=0.69$). (c) At $\sim$16 months post-merge (\texttt{HEAD}, $n=292$ reachable repos), AI implicit SATD exhibits a bimodal fate: higher file deletion/rename (56\% vs.\ 36\%, $p=0.006$) alongside higher conditional survival in existing files (73.8\% vs.\ 59.7\%; pooled implicit vs.\ explicit 77.6\% vs.\ 59.4\%, $p=0.018$).}
+  \label{fig:reviewer_survival}
+\end{figure*}
+
+\begin{table}[t]
+\centering
+\caption{RQ2: Human Reviewer Blindness Across 56,079 AI PRs (Bot-Filtered; Repo-Clustered Adjusted Odds Ratios)}
+\label{tab:rq2_reviewer}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+\textbf{Metric (Implicit vs.\ Explicit AI)} & \textbf{Imp.} & \textbf{Exp.} & \textbf{aOR [95\% CI] ($p$)} \\
+\midrule
+PR gets $\ge 1$ human review                & 32.2\% & 46.0\% & \textbf{0.53} [0.41, 0.67] ($3\text{e-}7$) \\
+PR gets human inline comment                & 23.0\% & 32.0\% & \textbf{0.62} [0.48, 0.82] ($6\text{e-}4$) \\
+\texttt{CHANGES\_REQ} $|$ reviewed          & 34.9\% & 20.0\% & \textbf{1.88} [1.33, 2.66] ($3\text{e-}4$) \\
+Time-to-merge vs.\ none (OLS)               & $-4.8\%$ & $+35.9\%$ & $-30.0\%$ ($0.0016$) \\
+\midrule
+Prod.\ file debt flag ($n=694$)             & \textbf{1.67\%} & \textbf{6.61\%} & \textbf{0.23} [0.08, 0.62] ($0.004$) \\
+Pre-merge rem.\ (no comment)                & 31.7\% & 42.4\% & \textbf{0.63} [0.47, 0.84] ($0.002$) \\
+Pre-merge rem.\ (comment lift)              & \textbf{73.9\%} & 69.4\% & \textbf{5.72} [3.47, 9.42] ($7\text{e-}12$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:rq2_reviewer} and Fig.~\ref{fig:reviewer_survival}(a) establish a sharp visibility gap during human code review. Across 56,079 AI PRs, controlling for PR lines added, files changed, commit count, and agent, \texttt{implicit\_only} PRs ($n=1{,}219$) are \textbf{47.4\% less likely} than \texttt{explicit\_only} PRs ($n=1{,}306$) to receive a human code review (32.2\% vs.\ 46.0\%, $\mathrm{aOR}=0.526$, $p=3.3\times 10^{-7}$) and 37.7\% less likely to receive human inline comments ($\mathrm{aOR}=0.623$, $p=6.1\times 10^{-4}$). Among merged PRs ($n=37{,}964$), \texttt{explicit\_only} PRs suffer a \textbf{$+$35.9\% longer time-to-merge} than no-SATD PRs (median 19.65h, $p=5.0\times 10^{-4}$), whereas \texttt{implicit\_only} PRs incur \textbf{zero merge delay} ($-4.8\%$, median 9.34h, $p=0.619$), merging 30.0\% faster than \texttt{explicit\_only} PRs ($p=0.0016$). Both \texttt{explicit\_only} ($\mathrm{aOR}=0.77$, $p=0.010$) and \texttt{implicit\_only} ($\mathrm{aOR}=0.63$, $p=2.1\times 10^{-6}$) PRs merge less often overall than no-SATD PRs (75.1\%), and conditional on actually getting reviewed, \texttt{implicit\_only} PRs trigger \texttt{CHANGES\_REQUESTED} more often (34.9\% vs.\ 20.0\%, $\mathrm{aOR}=1.88$, $p=3.4\times 10^{-4}$), suggesting that when reviewers do inspect them deeply, the underlying unfinished code draws rejection.
+
+At the file level, among human-reviewed PRs ($n=694$ mutually exclusive production SATD files), human reviewers comment on implicit and explicit SATD files at similar rates ($\mathrm{aOR}=1.24$, $p=0.347$), yet are \textbf{4--5$\times$ less likely to raise a debt-specific flag} (excluding generic ``implement'') on production implicit AI SATD files: \textbf{1.67\%} (4/240) vs.\ \textbf{6.61\%} (30/454), Fisher $p=0.0029$, $\mathrm{aOR}=0.227$ [0.082, 0.623] ($p=0.0040$; with full PR controls $\mathrm{aOR}=0.185$, $p=0.0035$). Crucially, this blindness is \emph{highly actionable}: without a human file comment, implicit AI SATD is removed pre-merge only 31.7\% of the time (vs.\ 42.4\% explicit, $\mathrm{aOR}=0.625$, $p=0.0015$), but when a human comments on the file, pre-merge removal surges to \textbf{73.9\%} ($\mathrm{aOR}=5.720$, $p=7.1\times 10^{-12}$), with \textbf{89.0\%} (146/164) of those removals executed by the AI agent itself. Simply surfacing implicit debt to reviewers unlocks rapid agent self-remediation.
+
+% ----------------------------------------------------------------------------
+\subsection{RQ3: Pre-Merge and $\sim$16-Month Post-Merge \texttt{HEAD} Survival}
+
+\textbf{Pre-Merge Survival (M4).} Within pull requests (Fig.~\ref{fig:reviewer_survival}(b)), AI agents remove explicit SATD faster than humans (45.1\% vs.\ 28.1\%, Cox $\mathrm{HR}=2.80$ [2.13, 3.70], $p=2.6\times 10^{-13}$), with 26.3\% of AI explicit removals accompanied by newly added SATD in the same commit (rewording). Directly comparing AI implicit ($n=2{,}010$) against AI explicit ($n=1{,}993$), however, reveals that \textbf{AI implicit SATD survives significantly longer pre-merge}: 35.0\% vs.\ 45.1\% removed (log-rank $p=5.9\times 10^{-13}$; repo-clustered Cox $\mathrm{HR}=0.694$ [0.561, 0.858], $p=7.4\times 10^{-4}$; 5-commit survival 62.0\% vs.\ 50.5\%).
+
+\textbf{Post-Merge Survival at Live \texttt{HEAD}.} Across our stratified sample of 300 merged SATD items (292 in reachable repositories across 196 projects; median $\sim$490 days post-merge; Fig.~\ref{fig:reviewer_survival}(c)), we observe a striking \textbf{bimodal fate}:
+\begin{itemize}
+  \item \emph{Conditional on the file still existing at \texttt{HEAD} ($n=163$):} AI implicit SATD survives \textbf{73.81\%} (31/42, CI [58.9, 84.7]; production-only 71.0\%) vs.\ AI explicit \textbf{59.68\%} (37/62, CI [47.3, 71.0]; human explicit 58.8\%, human implicit 84.0\%). Pooling by marker visibility, \textbf{implicit SATD survives at 77.61\% (52/67) vs.\ 59.38\% (57/96) for explicit SATD} ($\mathrm{OR}=2.37$ [1.17, 4.80], Fisher $p=0.0180$; adjusted for author, days, test flag, and stars $\mathrm{aOR}=1.95$, $p=0.093$).
+  \item \emph{Wholesale file deletion/rename:} Across all 292 reachable items, unconditional survival is comparable (32.3\% AI implicit, 38.1\% AI explicit, 41.4\% human, $p>0.23$) because \textbf{56.25\%} (54/96) of merged AI implicit files were later deleted or renamed vs.\ \textbf{36.08\%} (35/97) of AI explicit files ($\mathrm{OR}=2.28$ [1.28, 4.06], Fisher $p=0.0061$) and 40.4\% of human files ($p=0.032$). Thus, once merged, implicit AI debt is rarely repaid cleanly inside a living file: it either vanishes only when the entire file is discarded or reorganized, or persists untouched three-quarters of the time.
+\end{itemize}
+
+% ----------------------------------------------------------------------------
+\subsection{RQ4: Paraphrase-Sibling Leakage and Transfer Collapse}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig3_leakage_collapse.pdf}
+  \caption{RQ4 Four-Artifact Paraphrase Leakage Audit on \satdaug{}~\cite{sutoyo2024satdaug}. Under random splits, 73--79\% of test SATD rows share a paraphrase sibling in training. Enforcing family-grouped splits on original instances collapses categorization Macro-F1 by $-0.30$ to $-0.47$ for frozen BGE-small+XGBoost (a) and $-0.23$ to $-0.44$ for TF-IDF+SVM (b), revealing that AugGPT yields minimal or negative real generalization gain.}
+  \label{fig:leakage}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{RQ4: 4-Artifact Paraphrase Leakage Audit on \satdaug{} (5-Fold CV Macro-F1; MCC in Parentheses for Grouped Originals)}
+\label{tab:rq4_leakage}
+\scriptsize
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}llrrrrrrrr@{}}
+\toprule
+\multirow{2}{*}{\textbf{Artifact}} & \multirow{2}{*}{\textbf{Model}} & \multicolumn{4}{c}{\textbf{Identification (SATD vs.\ Not)}} & \multicolumn{4}{c}{\textbf{Categorization (C/D, REQ, TES, DOC)}} \\
+\cmidrule(lr){3-6} \cmidrule(lr){7-10}
+ & & \textbf{Rand.} & \textbf{Grp+Aug (MCC)} & \textbf{Grp NoAug} & \textbf{$\Delta_{\text{leak}}$} & \textbf{Rand.} & \textbf{Grp+Aug (MCC)} & \textbf{Grp NoAug} & \textbf{$\Delta_{\text{leak}}$} \\
+\midrule
+\multirow{4}{*}{\begin{tabular}[c]{@{}l@{}}\textbf{Comments}\\{\scriptsize (78.9\% leak)}\end{tabular}}
+ & TF-IDF+SVM   & 0.973 & \textbf{0.908} (0.815) & \textbf{0.908} & $-0.066$ & 0.956 & \textbf{0.657} (0.375) & \textbf{0.671} & $-0.299$ \\
+ & BGE-sm+LR    & 0.887 & 0.763 (0.552) & 0.740 & $-0.125$ & 0.856 & 0.538 (0.308) & 0.497 & $-0.318$ \\
+ & BGE-sm+XGB   & 0.938 & 0.780 (0.579) & 0.760 & $-0.158$ & 0.943 & 0.552 (0.315) & 0.521 & \textbf{$-0.391$} \\
+ & Jina-sm+XGB  & 0.958 & 0.859 (0.729) & 0.845 & $-0.099$ & 0.941 & 0.635 (0.386) & 0.593 & $-0.305$ \\
+\midrule
+\multirow{3}{*}{\begin{tabular}[c]{@{}l@{}}\textbf{Issues}\\{\scriptsize (73.5\% leak)}\end{tabular}}
+ & TF-IDF+SVM   & 0.897 & \textbf{0.771} (0.542) & \textbf{0.781} & $-0.126$ & 0.958 & \textbf{0.727} (0.691) & \textbf{0.751} & $-0.231$ \\
+ & BGE-sm+XGB   & 0.851 & 0.655 (0.328) & 0.616 & $-0.197$ & 0.927 & 0.619 (0.563) & 0.626 & \textbf{$-0.307$} \\
+ & MiniLM+XGB   & 0.848 & 0.660 (0.335) & 0.615 & $-0.189$ & 0.927 & 0.628 (0.569) & 0.575 & $-0.299$ \\
+\midrule
+\multirow{3}{*}{\begin{tabular}[c]{@{}l@{}}\textbf{Commits}\\{\scriptsize (75.6\% leak)}\end{tabular}}
+ & TF-IDF+SVM   & 0.922 & \textbf{0.770} (0.551) & \textbf{0.788} & $-0.152$ & 0.989 & \textbf{0.665} (0.623) & \textbf{0.626} & $-0.324$ \\
+ & BGE-sm+XGB   & 0.891 & 0.646 (0.338) & 0.601 & $-0.245$ & 0.964 & 0.537 (0.477) & 0.568 & \textbf{$-0.428$} \\
+ & MiniLM+XGB   & 0.890 & 0.624 (0.308) & 0.567 & $-0.266$ & 0.959 & 0.589 (0.508) & 0.526 & $-0.371$ \\
+\midrule
+\multirow{3}{*}{\begin{tabular}[c]{@{}l@{}}\textbf{PRs}\\{\scriptsize (74.5\% leak)}\end{tabular}}
+ & TF-IDF+SVM   & 0.896 & \textbf{0.735} (0.474) & \textbf{0.751} & $-0.161$ & 0.978 & 0.534 (0.559) & \textbf{0.550} & $-0.444$ \\
+ & BGE-sm+XGB   & 0.882 & 0.634 (0.303) & 0.588 & $-0.247$ & 0.951 & 0.488 (0.456) & 0.496 & \textbf{$-0.464$} \\
+ & MiniLM+XGB   & 0.876 & 0.623 (0.290) & 0.562 & $-0.252$ & 0.955 & 0.480 (0.422) & 0.441 & \textbf{$-0.475$} \\
+\bottomrule
+\multicolumn{10}{@{}l}{\scriptsize Note: \emph{leak \%} denotes share of categorization test rows sharing a paraphrase family in train under random 5-fold split (grouped overlap $=0$).}
+\end{tabular}
+\end{table*}
+
+Table~\ref{tab:rq4_leakage} and Fig.~\ref{fig:leakage} quantify a severe methodological vulnerability in \satdaug{}~\cite{sutoyo2024satdaug,sutoyo2024deep}. Under standard random splits, \textbf{73.5\%--78.9\%} of SATD categorization test rows (and 73.4\%--78.2\% of identification SATD test rows) share a paraphrase sibling in training. When paraphrase families are strictly isolated and scored on original instances:
+\begin{enumerate}
+  \item \textbf{Catastrophic Inflation for Frozen Embeddings + XGBoost:} Categorization Macro-F1 plunges by \textbf{$-0.30$ to $-0.48$} across every artifact---e.g., \texttt{BGE-small+XGB} drops from 0.943 to \textbf{0.552} on comments ($\mathrm{MCC}=0.315$), 0.964 to \textbf{0.537} on commits, and 0.951 to \textbf{0.488} on PRs; \texttt{MiniLM+XGB} plunges $-0.475$ on PRs (0.955$\to$0.480). Cross-project (leave-project-out) comment categorization drops further to 0.457--0.596.
+  \item \textbf{Tree Memorization Explains Prior XGBoost Wins:} Under leaked random splits, \texttt{BGE-small+XGB} beats \texttt{BGE-small+LR} by $+0.087$ on comments (0.943 vs.\ 0.856); once grouped, that advantage nearly vanishes (0.552 vs.\ 0.538), showing nonlinear trees heavily exploited paraphrase-cluster memorization.
+  \item \textbf{AugGPT Yields Near-Zero or Negative Real Gain:} Comparing \texttt{Grp+Aug} vs.\ \texttt{Grp NoAug}, adding AugGPT paraphrases \emph{hurts} \texttt{TF-IDF+SVM} in 7 of 8 task$\times$artifact pairs (e.g., comments cat.\ 0.657 vs.\ 0.671; issues 0.727 vs.\ 0.751) and produces mixed $-0.031$ to $+0.065$ shifts on dense XGBoost---an order of magnitude smaller than the $+0.30$--$+0.47$ leakage artifact. Similarly, on external Brahmi 4-class AI categorization ($n=367$), training on \emph{originals only} across all 4 artifacts beats AugGPT-augmented training for both \texttt{TF-IDF+SVM} (0.703 vs.\ 0.687, $\mathrm{MCC}=0.485$) and \texttt{MIDE-Multi-LR} (0.669 vs.\ 0.657, $\mathrm{MCC}=0.466$).
+\end{enumerate}
+
+% ----------------------------------------------------------------------------
+\subsection{RQ5: Marker-Invariant Debt Extraction (\mide{}) and Diff Context}
+
+\begin{figure*}[t]
+  \centering
+  \includegraphics[width=\textwidth]{figures/fig4_mide_pareto_frontier.pdf}
+  \caption{RQ5 Zero-Shot Identification Performance (trained strictly on human Sutoyo comments; zero AI training data). (a) Pareto frontier of Human Not-SATD FPR vs.\ zero-shot \aidev{} AI Implicit SATD recall: standard baselines cluster below 20\% recall, whereas \mide{}-Dual Tri traces a dominant low-FPR frontier (41.7\%--70.7\% recall at 3.2\%--8.1\% FPR). (b) Across Brahmi markerless AI and \aidev{} implicit AI benchmarks, \mide{} (5\% FPR) achieves 2.9$\times$--4.3$\times$ higher recall than TF-IDF and BGE+XGB while retaining 0.83 Sutoyo Macro-F1.}
+  \label{fig:mide_pareto}
+\end{figure*}
+
+\begin{table*}[t]
+\centering
+\caption{RQ5: Zero-Shot Identification Ablation (Trained Strictly on Human Sutoyo Comments; Zero AI Comments in Training)}
+\label{tab:rq5_mide}
+\scriptsize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+\multirow{2}{*}{\textbf{Model / Operating Point}} & \multicolumn{3}{c}{\textbf{Sutoyo Grouped Human}} & \multicolumn{2}{c}{\textbf{Brahmi AI ($n=567$)}} & \multicolumn{4}{c}{\textbf{\aidev{} Zero-Shot Recall ($n=5{,}715$)}} \\
+\cmidrule(lr){2-4} \cmidrule(lr){5-6} \cmidrule(lr){7-10}
+ & \textbf{Mac-F1} & \textbf{MCC} & \textbf{FPR\%} & \textbf{All\%} & \textbf{No-Mark\%} & \textbf{AI Exp\%} & \textbf{AI Imp\%} & \textbf{Hu Exp\%} & \textbf{AI All\%} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Standard Baselines ($p_{\text{drop}}=0.0$)}} \\
+TF-IDF+SVM (orig.)           & \textbf{0.908} & \textbf{0.815} & 1.50 & 84.3 & 16.7 & \textbf{89.2} & 19.2 & \textbf{88.0} & 53.5 \\
+BGE-small+XGB (orig.)        & 0.754 & 0.551 & 0.65 & 38.8 &  8.3 & 33.4 &  3.9 & 35.2 & 18.3 \\
+BGE-small+XGB (with aug)     & 0.783 & 0.581 & 1.36 & 47.6 & 16.7 & 38.8 & 12.9 & 45.0 & 25.6 \\
+MiniLM+XGB (with aug)        & 0.785 & 0.589 & 1.17 & 52.0 & 15.0 & 48.9 & 12.6 & 53.5 & 30.3 \\
+BGE-small+LR (orig.)         & 0.740 & 0.534 & 10.59 & 89.2 & 66.7 & 86.2 & 52.2 & 88.9 & 68.8 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Counterfactual Marker-Dropout Ablations}} \\
+TF-IDF+SVM ($p=1.0$, aug)    & 0.806 & 0.611 & 3.21 & 51.0 & 56.7 & 40.3 & 53.7 & 38.3 & 47.1 \\
+BGE-small+LR ($p=0.5$, orig.)& 0.683 & 0.460 & 15.86 & 85.9 & 66.7 & 82.8 & 70.8 & 85.1 & 76.7 \\
+MIDE-DualView+Intent (BGE-LR)& 0.729 & 0.527 & 12.07 & 87.3 & \textbf{86.7} & 81.0 & \textbf{83.2} & 81.3 & \textbf{82.1} \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{Proposed \mide{}-Dual Tri-Encoder (Neyman--Pearson FPR-Budget Calibration)}} \\
+\mide{}-Dual Tri (3\% FPR)   & 0.859 & 0.723 & \textbf{3.23} & 78.5 & 40.0 & 73.8 & 41.7 & 79.8 & 57.4 \\
+\mide{}-Dual Tri (5\% FPR)$^\star$ & 0.829 & 0.676 & 5.26 & 85.4 & \textbf{58.3}$^\ddagger$ & 80.1 & \textbf{56.1}$^\ddagger$ & 83.3 & 67.9 \\
+\mide{}-Dual Tri (8\% FPR)   & 0.789 & 0.620 & 8.07 & \textbf{88.9} & \textbf{65.0}$^\ddagger$ & 84.4 & \textbf{70.7}$^\ddagger$ & 86.8 & \textbf{77.4} \\
+\bottomrule
+\multicolumn{10}{@{}l}{\scriptsize $^\star$ Selected balanced operating point. $^\ddagger$ Paired McNemar $p<2\times 10^{-6}$ vs.\ TF-IDF+SVM, BGE+XGB, and MiniLM+XGB on both Brahmi No-Marker and \aidev{} AI Implicit.}
+\end{tabular}
+\end{table*}
+
+\textbf{Zero-Shot Identification Frontier.} Table~\ref{tab:rq5_mide} and Fig.~\ref{fig:mide_pareto} show why standard detectors fail on AI-agent code and how \mide{} closes the gap without touching a single AI training example:
+\begin{itemize}
+  \item \emph{Shortcut Collapse in Baselines:} Standard \texttt{TF-IDF+SVM} achieves 0.908 Macro-F1 on human comments and 89.2\% recall on explicit AI SATD, yet collapses to \textbf{16.7\%} on Brahmi markerless AI SATD ($n=60$) and \textbf{19.2\%} on \aidev{} AI implicit SATD ($n=2{,}427$). Classic frozen embeddings + XGBoost (\texttt{BGE-small+XGB}, \texttt{MiniLM+XGB}) perform even worse on AI implicit SATD (\textbf{3.9\%--12.9\%}).
+  \item \emph{Marker Dropout Mechanism:} Stripping explicit markers during training ($p=1.0$) triples TF-IDF recall on Brahmi markerless AI (16.7\%$\to$56.7\%) and doubles \aidev{} AI implicit recall (19.2\%$\to$53.7\%), but destroys explicit recall (89.2\%$\to$40.3\%) because markers are never seen. Adding our 16 marker-free intent features to dual-view BGE-LR (\texttt{MIDE-DualView+Intent}) boosts Brahmi markerless recall to 86.7\% and \aidev{} implicit recall to 83.2\%, though at 12.1\% human FPR.
+  \item \emph{Dominant \mide{}-Dual Frontier:} Combining an explicit-preserving branch with a strictly marker-blind tri-encoder + intent branch via Neyman--Pearson FPR-budget calibration recovers both channels simultaneously. At the \textbf{5.3\% FPR} balanced operating point, \mide{}-Dual Tri achieves \textbf{0.829} Sutoyo Macro-F1 ($\mathrm{MCC}=0.676$, $\mathrm{PR\text{-}AUC}=0.794$), \textbf{80.1\%} AI explicit recall, \textbf{58.3\%} Brahmi markerless AI recall ($+41.7$~pp vs.\ TF-IDF McNemar $p=1.6\times 10^{-6}$; $+50.0$~pp vs.\ BGE+XGB $p=1.9\times 10^{-9}$), and \textbf{56.1\%} \aidev{} AI implicit recall ($+36.9$~pp vs.\ TF-IDF $p=1.1\times 10^{-199}$; $+52.3$~pp vs.\ BGE+XGB $p<10^{-300}$). At 8.1\% FPR, \mide{} reaches \textbf{65.0\%} Brahmi markerless and \textbf{70.7\%} \aidev{} implicit recall (77.4\% overall AI recall).
+\end{itemize}
+
+\textbf{Out-of-Distribution Unseeded Validation and Diff-Context Fusion.} Running our saved zero-shot \mide{} (5\% FPR) model on the \textbf{4,000 unseeded non-keyword \aidev{} comments} validates two crucial properties: (i) its out-of-distribution flag rate remains tightly calibrated at \textbf{5.0\% on AI} and \textbf{4.5\% on Human} comments ($\mathrm{aOR}=1.14$, $p=0.44$), confirming that the Neyman--Pearson FPR guarantee holds in the wild; and (ii) the unseeded comments it flags are \textbf{3.31$\times$ more likely} to contain unseeded \emph{Broad Deferral} prose (Fisher $p=0.0056$), capturing genuine residual debt such as \emph{``Add a placeholder comment showing what the generated code should look like''}. Finally, under 5-fold repository-grouped CV on \aidev{} (distinguishing all SATD or AI-implicit-only SATD from the 4,000 unseeded comments using strictly zero-shot \mide{} probability channels so raw regex strings are never seen), \mide{} text channels alone achieve \textbf{0.9563 PR-AUC} on all SATD (Recall@5\%FPR $=70.4\%$) and \textbf{0.8540 PR-AUC} on AI implicit SATD alone (0.8607 in production files). While the 5 stripped-code diff features alone carry clear signal (0.6305 PR-AUC all / 0.4318 AI implicit), fusing them linearly atop \mide{} yields only a modest incremental gain ($+0.0031$ PR-AUC on AI implicit, paired repo-bootstrap $p=0.052$; production Recall@5\%FPR $56.8\%\to 57.4\%$). We report this modest lift transparently: lightweight regex code-shortcut features corroborate implicit debt empirically (RQ1), whereas comment semantics drive detection accuracy, leaving richer AST/dataflow representations for future work.
+
+% ============================================================================
+\section{Discussion and Practical Implications}
+\label{sec:discussion}
+
+\textbf{Why Agents ``Hide'' Debt in Polite Prose.} Our lexical and structural findings suggest that instruction-tuned coding agents have been shaped by RLHF and code-style priors to avoid leaving glaring \texttt{TODO/FIXME} banners, while still communicating caveats when completing complex tasks under token or context limits. Devin's low rate across explicit, implicit, and broad-deferral categories ($\mathrm{aOR}=0.30$--$0.49$) indicates that agent scaffolding and system prompting strongly modulate debt-admission style---creating a concrete lever for agent builders.
+
+\textbf{Implications for Code Review and CI Tooling.} Because implicit AI PRs receive half as many human reviews and suffer 4--5$\times$ fewer production debt callouts---yet achieve a 73.9\% pre-merge removal rate (89\% agent-remediated) once flagged---deploying a lightweight, CPU-only \mide{} bot at 3--5\% FPR directly in pull-request CI offers high-leverage debt prevention. Even flagging only comments where \mide{}'s marker-blind branch fires alongside a stripped-code shortcut (\texttt{return null}, \texttt{pass}) gives reviewers a zero-GPU, low-noise signal before unfinished code merges and persists for over a year.
+
+\textbf{Implications for SATD Research.} Future SATD benchmarks must (i) enforce paraphrase-family and repository grouping before splitting, (ii) report MCC, PR-AUC, and FPR alongside Macro-F1, (iii) avoid conflating AugGPT leakage with model superiority, and (iv) expand label schemas beyond the classic four classes to cover the 30.1\% dependency, compatibility, infrastructure, defect, and security debt emitted by coding agents.
+
+% ============================================================================
+\section{Threats to Validity}
+\label{sec:threats}
+
+\textbf{Construct Validity and Human Validation Status.} Our primary \aidev{} counts rely on curated explicit, implicit, and broad-deferral regular expressions. An earlier AI-assisted blind pilot ($n=150$, 25/stratum) estimated high precision for explicit matches (22/25 AI, 24/25 human) and moderate-to-high precision for implicit matches (19/25 AI [95\% CI 57--89\%], 15/25 human), while loose Xiao keywords (e.g., ``fix'', ``implement'') achieved only 3/50 precision and were excluded. \emph{Crucially, AI-assisted pilot labels cannot substitute for human rater agreement.} To maintain strict scientific integrity, we do not claim human-verified precision for our new corpus; instead, we release a complete 240-item stratified blind human-rater kit (\texttt{rater\_sheet\_blind\_v2.xlsx} + \texttt{score\_human\_labels.py}) implementing Cohen's $\kappa$~\cite{cohen1960coefficient}, Gwet's AC1, and Wilson CIs so two independent human raters can validate precision and extended 8-class labels prior to camera-ready submission.
+
+\textbf{Internal Validity.} Human commits in \aidev{}~v4 occur inside Copilot, Devin, and Jules PRs; they enable clean within-PR matching (M1c), but may not represent purely non-AI repositories and could contain undisclosed IDE completions. Task assignment to agents is non-random; our adjusted models control for commit size, files, language, PR position, test files, and repository clustering, establishing strong associations rather than causal proof. In RQ4, \satdaug{} does not publish explicit parent IDs for paraphrases; nearest-original character-gram grouping may occasionally merge unrelated short comments or miss distant paraphrases, though grouped family overlap is strictly zero.
+
+\textbf{External Validity and Compute Scope.} \aidev{}~v4 covers open-source GitHub PRs through late 2025; newer agent generations (e.g., \aidev{}~v5) may shift comment conventions. Our live \texttt{HEAD} audit ($n=300$) provides strong power for pooled marker effects ($p=0.018$) and file deletion ($p=0.006$), while subgroup conditional comparisons remain moderate in sample size. Finally, all ML experiments in this draft ran on 4 CPU cores using ONNX quantized/small encoders (\texttt{BGE-small}, \texttt{MiniLM}, \texttt{Jina-small}); we provide a drop-in Kaggle T4 GPU notebook (\texttt{kaggle\_gpu\_benchmark.ipynb}) to extend Table~\ref{tab:rq4_leakage} and Table~\ref{tab:rq5_mide} with \texttt{Qwen3-Embedding-0.6B}~\cite{zhang2025qwen3}, \texttt{BGE-M3}~\cite{chen2024m3}, and fine-tuned \texttt{CodeBERT}~\cite{feng2020codebert}.
+
+% ============================================================================
+\section{Conclusion}
+\label{sec:conclusion}
+
+AI coding agents have not eliminated self-admitted technical debt; they have changed its dialect. Across 84,418 commits and 56,079 pull requests, we show that agents write half as many explicit \texttt{TODO/FIXME} tags while emitting 2.45$\times$--4.44$\times$ more markerless \emph{implicit} debt admissions---predominantly in production files, grounded 3.03$\times$ more often in code shortcuts, 99.3\% untracked by issue links, 4--5$\times$ less likely to be flagged by human reviewers, and significantly more likely to persist in surviving files 16 months after merge. Simultaneously, our four-artifact audit exposes severe paraphrase-sibling leakage in standard SATD benchmarks ($-0.30$ to $-0.48$ F1 collapse) that masked both the limited benefit of synthetic paraphrasing and the severe marker-shortcut fragility of existing detectors. Our proposed \mide{} pipeline breaks this shortcut zero-shot on human comments alone, tripling to quadrupling implicit AI SATD recall at controlled 3--5\% false-positive rates and offering a practical, CPU-light defense for reviewing agent-authored pull requests.
+
+% ============================================================================
+\section*{Data Availability}
+All mining scripts, statistical analyses, leakage audit code, \mide{} pipeline implementation, publication figure generators, the 240-item blind human-rater package, and the companion Kaggle GPU notebook are organized reproducibly in \texttt{research/implicit\_ai\_satd/} of our project repository.
+
+\balance
+\bibliographystyle{IEEEtran}
+\bibliography{references}
+
+\end{document}

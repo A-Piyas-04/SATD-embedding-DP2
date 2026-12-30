@@ -1,0 +1,581 @@
+sample_id,group,author_type,agent,pr_agent,kind,repo,repo_id,stars,pr_id,sha,file,lang,file_is_test,ctx_any_shortcut,merged_at,days_since_merge,status,match_method,max_jaccard,note,text
+1,ai_explicit,ai,Claude,Claude_Code,explicit,apache/superset,39464018,68658,3456243851,88b1be3cd4ed6ea2348d3ac5329a08ef1556ce5a,superset-frontend/src/pages/RowLevelSecurityList/RowLevelSecurityList.test.tsx,JS/TS,True,False,2025-09-28T18:45:33Z,456.22,REMOVED_FILE_EXISTS,none,0.0,,eslint-disable-next-line no-restricted-globals -- TODO: Migrate from describe blocks
+2,ai_explicit,ai,Cursor,Cursor,explicit,ishaan1013/shadow,1018698329,1377,3236359838,786b5c8578548b7a9f5fc302d30198bccc03568b,apps/frontend/components/demo/terminal.tsx,JS/TS,False,False,2025-07-17T06:41:55Z,529.72,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Send resize event to backend websocket
+3,ai_explicit,ai,Copilot,Copilot,explicit,Azure/azure-sdk-for-net,2928944,5873,3210904150,25ba0dea59ca614e1848db2a5d8f3ad8ceb3bf14,eng/packages/http-client-csharp-mgmt/generator/Azure.Generator.Management/src/Providers/ResourceClientProvider.cs,C#,False,False,2025-08-08T09:23:31Z,507.61,REMOVED_FILE_EXISTS,none,0.1667,,TODO -- we should not need to expose this.
+4,ai_explicit,ai,Copilot,Copilot,explicit,microsoft/vscode-pull-request-github,134777298,2481,3256279457,62c9bc5165a38e94e91ffa6966550f55d7dbbf17,src/@types/vscode.proposed.chatSessionsProvider.d.ts,JS/TS,False,False,2025-07-28T10:05:40Z,518.58,SURVIVED,exact_substring,1.0,,"TODO: Are these the right types to use?
+TODO: link request + response to encourage correct usage?"
+5,ai_explicit,ai,Claude,Claude_Code,explicit,apache/superset,39464018,68658,3456243851,88b1be3cd4ed6ea2348d3ac5329a08ef1556ce5a,superset-frontend/src/components/Chart/ChartErrorMessage.test.tsx,JS/TS,True,False,2025-09-28T18:45:33Z,456.22,REMOVED_FILE_EXISTS,none,0.0,,eslint-disable-next-line no-restricted-globals -- TODO: Migrate from describe blocks
+6,ai_explicit,ai,Copilot,Copilot,explicit,Azure/azure-sdk-for-net,2928944,5873,3210904150,25ba0dea59ca614e1848db2a5d8f3ad8ceb3bf14,eng/packages/http-client-csharp-mgmt/generator/Azure.Generator.Management/src/Visitors/SafeFlattenVisitor.cs,C#,False,False,2025-08-08T09:23:31Z,507.61,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: handle additional parameters properly or should it be nullable?
+7,ai_explicit,ai,Cursor,Cursor,explicit,waldzellai/waldzell-mcp,933680436,178,3306065148,193763120d27e4b9b82d59ecc38b78608eff9287,reynard/packages/forge-contracts/src/examples/parser/contract-tests.ts,JS/TS,False,False,2025-08-09T07:51:25Z,506.67,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: implement fuzz tests; fail on incompatible changes unless major bump
+8,ai_explicit,ai,Claude,Claude_Code,explicit,apache/superset,39464018,68658,3456243851,88b1be3cd4ed6ea2348d3ac5329a08ef1556ce5a,superset-frontend/src/views/CRUD/hooks.test.tsx,JS/TS,True,False,2025-09-28T18:45:33Z,456.22,REMOVED_FILE_EXISTS,none,0.0909,,eslint-disable-next-line no-restricted-globals -- TODO: Migrate from describe blocks
+9,ai_explicit,ai,Copilot,Copilot,explicit,dotnet/efcore,16157746,14436,3388756418,744c2c3070773895f33ad1d1b3af9a082f0e2771,src/EFCore.Sqlite.Core/Metadata/Conventions/SqliteStoreGenerationConvention.cs,C#,False,False,2025-09-18T18:55:46Z,466.21,REMOVED_FILE_EXISTS,none,0.0476,,"For now, just log using existing composite key validation mechanism
+TODO: Add proper conflict warning infrastructure later"
+10,ai_explicit,ai,Copilot,Copilot,explicit,microsoft/vscode-pull-request-github,134777298,2481,3454240022,cacdfa62b5a4955edc8b0881b4a50cb1daad49b5,src/@types/vscode.proposed.chatSessionsProvider.d.ts,JS/TS,False,False,2025-09-29T09:23:38Z,455.61,SURVIVED,exact_substring,1.0,,"Event that the provider can fire to signal that the current (original) chat session should be replaced with a new (modified) chat session.
+The UI can use this information to gracefully migrate the user to the new session."
+11,ai_explicit,ai,Copilot,Copilot,explicit,frostwire/frostwire,45490972,562,3497547283,d1ae94e575a584d95261267fdb21133288fb78ef,common/src/test/java/com/frostwire/util/StringUtilsTest.java,JVM,True,False,2025-10-09T04:23:58Z,445.82,SURVIVED,exact_substring,1.0,,Test control characters (should be removed)
+12,ai_explicit,ai,Copilot,Copilot,explicit,Azure/azure-sdk-for-net,2928944,5873,3210904150,25ba0dea59ca614e1848db2a5d8f3ad8ceb3bf14,eng/packages/http-client-csharp-mgmt/generator/Azure.Generator.Management/src/Providers/ResourceCollectionClientProvider.cs,C#,False,False,2025-08-08T09:23:31Z,507.61,REMOVED_FILE_EXISTS,none,0.1944,,"TODO -- this expression currently is incorrect. Maybe we need to leave an API in OutputLibrary for us to query the parent resource, because when construct the collection, we do not know it yet."
+13,ai_explicit,ai,Copilot,Copilot,explicit,clduab11/gemini-flow,1030558707,164,3412671459,2a54dfc7fece8edb67378c1d9fad15a564f5f692,.github/workflows/quality-assurance.yml,Config/Shell,False,False,2025-09-13T10:39:13Z,471.56,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Technical debt contribution (25 points)
+14,ai_explicit,ai,Copilot,Copilot,explicit,maplibre/maplibre-tile-spec,543991708,317,3373671864,e9ad215dcd76e4c79ef52663d081813b9d02d4bf,java/src/main/java/org/maplibre/mlt/cli/Encode.java,JVM,False,False,2025-09-04T17:29:41Z,480.27,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: why doesn't GZIPInputStream work here?
+decompressInputStream = new GZIPInputStream(srcStream);"
+15,ai_explicit,ai,Copilot,Copilot,explicit,easystats/report,166796014,708,3392443634,7ac0486f28966a7a9275d96e274e31ca773aac03,.github/ISSUE_TEMPLATE/copilot-issue.yml,Config/Shell,False,False,2025-09-08T04:15:59Z,476.82,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,XXX
+16,ai_explicit,ai,Copilot,Copilot,explicit,JeffreySu/WeiXinMPSDK,7560589,8747,3363483801,74cc347dd8c37720a8092db7b900ad17c5d9dad1,Samples/All/net10-mvc/Senparc.Weixin.Sample.Net10/Controllers/Weixin/MP/WeixinController_OldPost.cs,C#,False,False,2025-10-24T11:22:37Z,430.53,SURVIVED,exact_substring,1.0,,TODO:交给Service处理具体信息
+17,ai_explicit,ai,Copilot,Copilot,explicit,SkBlaz/py3plex,93527013,172,3522549980,75fd424ae1eaad60dca6e53cdf5b53f4619cdb9b,docs/_static/doctools.js,JS/TS,False,True,2025-10-16T17:07:42Z,438.29,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"workaround a firefox stupidity
+see: https://bugzilla.mozilla.org/show_bug.cgi?id=645075"
+18,ai_explicit,ai,Claude,Claude_Code,explicit,v2er-app/iOS,434910025,246,3529935273,279bfc471f50e1871b610a7a1409b1dac117d1dd,V2er/View/FeedDetail/NewsContentView.swift,Other,False,False,2025-10-22T15:16:24Z,432.36,REPO_UNAVAILABLE,none,0.0,repo_http_404,"TODO: Use proper navigation to TagDetailPage
+For now, open in Safari"
+19,ai_explicit,ai,Copilot,Copilot,explicit,clduab11/gemini-flow,1030558707,164,3437284432,d47fa219b122f3857a09cb10cc29f8543d6cdfe8,src/core/dgm/fitness-function.ts,JS/TS,False,False,2025-09-21T02:01:42Z,463.92,SURVIVED,exact_substring,1.0,,Technical debt score
+20,ai_explicit,ai,Cursor,Cursor,explicit,ucbepic/docetl,826111692,3017,3203387779,0ecf2eb77b4f67d2eb8066f36fc9ac1e2b20eb1d,tests/test_pandas_accessors.py,Python,True,False,2025-07-04T18:59:24Z,542.21,SURVIVED,exact_substring,1.0,,Delimiter should be removed from chunks
+21,ai_explicit,ai,Copilot,Copilot,explicit,Gerome-Elassaad/CodingIT,976033730,120,3225120137,854e7d45254b9264f416e7c2c4abbe83b8b2f64a,app/api/files/route.ts,JS/TS,False,False,2025-07-12T10:18:19Z,534.57,REMOVED_FILE_EXISTS,none,0.1579,,"TODO: In a real implementation, fetch the actual file tree from the project storage
+This could integrate with GitHub repos or project-specific file storage"
+22,ai_explicit,ai,Devin,Devin,explicit,stack-auth/stack-auth,764642350,6372,2879676348,ec3d81f4abfa6e265a8be3e0b0e4b453794dd20a,packages/template/src/lib/stack-app/apps/implementations/server-app-impl.ts,JS/TS,False,False,2025-03-04T00:50:07Z,664.97,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO this code is duplicated from the client app; fix that
+23,ai_explicit,ai,Claude,Claude_Code,explicit,agent-era/devteam,1045156713,237,3362110424,9ae4eeb5bb79c296eb0338d6aebdc7af3aa002a9,src/App.tsx,JS/TS,False,False,2025-08-28T08:09:48Z,487.66,REMOVED_FILE_EXISTS,none,0.375,,TODO: Load branch list and show branch picker
+24,ai_explicit,ai,Copilot,Copilot,explicit,spaciousejar/learn-git-with-me,860985598,279,3298662173,7307894e83c5b6926a4c08b46fa055966a58d6eb,public/workbox-7144475a.js,JS/TS,False,False,2025-08-07T03:12:24Z,508.87,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"We want to check if Express-style wildcards are in the pathname only.
+TODO: Remove this log message in v4."
+25,ai_explicit,ai,Copilot,Copilot,explicit,mlflow/mlflow,136202695,22667,3444940797,f35204d31c10e05c3c12600aca7f4d69cf709c2d,.github/workflows/master.yml,Config/Shell,False,False,2025-09-29T04:58:14Z,455.79,REMOVED_FILE_EXISTS,none,0.1268,,"TODO: Remove this step once support for pydantic v1 is dropped
+- name: Run gateway tests with pydantic v1
+run: |
+source .venv/bin/activate
+pip install 'pydantic<2.0'
+pytest --splits=${{ matrix.splits }} --group=${{ matrix.group }} tests/gateway"
+26,ai_explicit,ai,Devin,Devin,explicit,AgentOps-AI/agentops,679017521,4989,3339244098,ec5acb1e4f78c53745f74810733cca9d1876b62b,app/api/tests/v4/test_meterics_duoroute.py,Python,True,False,2025-08-20T19:16:03Z,495.2,SURVIVED,exact_substring,1.0,,FIXME: Remove test skip after https://github.com/AgentOps-AI/agentops/issues/820
+27,ai_explicit,ai,Cursor,Cursor,explicit,jdx/mise,586920414,20821,3225238655,58ed12930a4029b709d219bf066b98d53198a079,crates/vfox/Cargo.toml,Config/Shell,False,False,2025-07-12T11:54:21Z,534.5,SURVIVED,exact_substring,1.0,,TODO: replace with xx
+28,ai_explicit,ai,Cursor,Cursor,explicit,latitude-dev/latitude-llm,821360765,3513,3143424792,ef3967acd56c7f7e5975cfe3e9e6bb20c4ea2393,apps/web/src/components/evaluations/llm/Custom.tsx,JS/TS,False,False,2025-06-16T13:41:31Z,560.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,FIXME: Do not use useEffect to set local state. Move this to an event handler.
+29,ai_explicit,ai,Claude,Claude_Code,explicit,tphakala/birdnet-go,707764474,627,3286233291,408738b76a3ed3933cc56fe6d66e0b6ed449c4df,frontend/src/lib/desktop/features/settings/components/SettingsButton.test.ts,JS/TS,True,False,2025-08-03T08:26:17Z,512.65,SURVIVED,exact_substring,1.0,,Spinner should be removed
+30,ai_explicit,ai,Copilot,Copilot,explicit,NorthernMan54/rtl_433_ESP,336125410,619,3381784176,5b921a3d533c7af682aa013f072e2435dc98b1e6,src/rtl_433/devices/homelead_hg9901.c,C/C++,False,False,2025-09-05T01:57:20Z,479.92,SURVIVED,exact_substring,1.0,,"FIXME: DEBUG, remove this once account_event() is fixed"
+31,ai_explicit,ai,Copilot,Copilot,explicit,Azure/azure-rest-api-specs,39093389,2951,3323964984,31e4dbfe291909b47518c3e5573b85ecd647ff3f,eng/tools/spec-gen-sdk-runner/test/fixtures/specification/service1/data-plane/widget/tspconfig.yaml,Config/Shell,True,False,2025-08-26T23:07:34Z,489.04,REMOVED_FILE_EXISTS,none,0.0,,"TODO: Does anything need this set, if it's not used in output-file?"
+32,ai_explicit,ai,Claude,Claude_Code,explicit,yoshiko-pg/difit,1010618519,1518,3250746691,c11653d1b781b9ecf3dffaf9faad19e4a21ce0d0,src/server/file-watcher.test.ts,JS/TS,True,False,2025-07-27T10:28:52Z,519.56,SURVIVED,exact_substring,1.0,,"// mockResponse1 should be removed, but this is tested indirectly
+// by checking that only one client receives broadcasts
+});
+});"
+33,ai_explicit,ai,Copilot,Copilot,explicit,salihcantekin/Space,1049982591,148,3405724955,f554f9c4b1e6083f8490d95a79130201f02e0e37,dotnet-install.sh,Config/Shell,False,False,2025-09-11T15:20:16Z,473.36,SURVIVED,exact_substring,1.0,,TODO: Consider making it work with any number of paths. For now:
+34,ai_explicit,ai,Copilot,Copilot,explicit,jlucaso1/whatsapp-rust,1011570102,206,3223852648,b1c82ca47076aa3523e1ec6e68c913ae358cb647,src/store/memory.rs,Rust,False,False,2025-07-11T22:13:27Z,535.07,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Temporarily simplified memory store to get build working
+TODO: Re-implement full trait compatibility"
+35,ai_explicit,ai,Devin,Devin,explicit,GlareDB/glaredb,496817075,976,2960585799,3057b68b78ca6d15ab24c709f9229b3f72f5964a,crates/glaredb_core/src/functions/scalar/builtin/numeric/trunc.rs,Rust,False,False,2025-03-31T14:54:16Z,637.38,SURVIVED,exact_substring,1.0,,TODO: Implement `trunc` for decimals
+36,ai_explicit,ai,Devin,Devin,explicit,antiwork/gumroad,959682770,7312,3232802201,5e3727bc633be54ee451699b804238198fad1a4d,app/sidekiq/post_to_individual_ping_endpoint_worker.rb,Other,False,False,2025-07-18T13:30:37Z,528.44,REMOVED_FILE_EXISTS,none,0.2075,,"Only send notifications for seller.notification_endpoint failures, not resource subscriptions
+TODO: We can configure notifications for resource subscription URLs too when we have a UI to edit/delete resource subscription URLs"
+37,ai_explicit,ai,Copilot,Copilot,explicit,microsoft/finops-toolkit,587965862,456,3084897200,af5cec613fa911379e58a5908874dd119c961de7,src/powershell/Private/Invoke-Rest.ps1,Config/Shell,False,False,2025-05-31T01:36:05Z,576.93,SURVIVED,exact_substring,1.0,,"TODO: Remove after Az PowerShell 13.0
+Temporarily suppress warnings for Get-AzAccessToken"
+38,ai_explicit,ai,Copilot,Copilot,explicit,microsoft/typescript-go,860100131,22593,3454727275,93d640aff87e2b09020a38e0bc7495a0f14f32a9,internal/transformers/declarations/transform.go,Go,False,False,2025-09-26T02:32:15Z,458.89,SURVIVED,jaccard,0.75,,"!!! TODO: JSDoc comment support
+if (hasJSDocNodes(updated) && hasJSDocNodes(original)) {
+updated.jsDoc = original.jsDoc;
+}
+return setCommentRange(updated, getCommentRange(original));"
+39,ai_explicit,ai,Copilot,Copilot,explicit,benwbrum/fromthepage,509028,176,3380303400,808b213f99afbf23f7f883372dea2e387b3d1d13,spec/requests/transcribe_controller_spec.rb,Other,True,False,2025-10-09T21:50:59Z,445.09,SURVIVED,exact_substring,1.0,,"This branch will go through the rest of the save_transcription logic
+TODO: Add tests for said branch"
+40,ai_explicit,ai,Cursor,Cursor,explicit,rustfs/rustfs,722597620,10432,3444759572,f1349ec9fdb3b7d44858e18ab9bb87e7f08defe6,.github/workflows/docker.yml,Config/Shell,False,False,2025-09-23T11:39:00Z,461.51,REMOVED_FILE_EXISTS,none,0.0,,"TODO: 临时修改 - 当前允许 alpha 版本也创建 latest 标签
+等版本稳定后，需要移除下面这行，恢复原有逻辑（只有稳定版本才创建 latest）"
+41,ai_explicit,ai,Claude,Claude_Code,explicit,EC-CUBE/ec-cube,27249479,778,3361813733,f30ef65be008d20ff45e5732c60ab04ad409beae,tests/Eccube/Tests/Web/Admin/Order/EditControllerTest.php,Other,True,False,2025-09-17T09:00:34Z,467.62,SURVIVED,exact_substring,1.0,,XXX SQLite の場合、小数点以下の '.00' が省略されるため、bcadd() で正規化して比較する
+42,ai_explicit,ai,Cursor,Cursor,explicit,waldzellai/waldzell-mcp,933680436,178,3306065148,193763120d27e4b9b82d59ecc38b78608eff9287,reynard/packages/forge-exec/src/executor.ts,JS/TS,False,False,2025-08-09T07:51:25Z,506.67,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: enforce step budget, backpressure tokens, cancellation propagation"
+43,ai_explicit,ai,Cursor,Cursor,explicit,latitude-dev/latitude-llm,821360765,3513,3143424792,ef3967acd56c7f7e5975cfe3e9e6bb20c4ea2393,apps/web/src/components/evaluations/rule/SemanticSimilarity.tsx,JS/TS,False,False,2025-06-16T13:41:31Z,560.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Do not set state in useEffects. Move this to an event handler.
+44,ai_explicit,ai,Claude,Claude_Code,explicit,oven-sh/bun,357728969,81784,3425644252,b5ac82ab9263c8f0a47d1a31ce596879c9fcf88d,test/harness.ts,JS/TS,True,False,2025-09-19T11:20:58Z,465.53,SURVIVED,exact_substring,1.0,,TODO: investigate why Docker tests are not working on Linux arm64
+45,ai_explicit,ai,Claude,Claude_Code,explicit,FinAegis/core-banking-prototype-laravel,842589907,135,3374692485,3caf3554a75ae9d06845c1ddef2101ef4061b1ca,app/Domain/Compliance/Repositories/ComplianceAlertRepository.php,Other,False,True,2025-09-16T07:15:16Z,468.7,SURVIVED,exact_substring,1.0,,"Check if the aggregate actually exists (has events)
+This is a workaround since Spatie always returns an aggregate instance"
+46,ai_explicit,ai,Claude,Claude_Code,explicit,jdx/mise,586920414,20821,3391830657,ce3b92b0ffcfc357f0422ff96921870cc4096faf,src/backend/mod.rs,Rust,False,False,2025-09-07T18:07:52Z,477.24,SURVIVED,exact_substring,1.0,,"TODO: Implement checksum fetching
+TODO: Implement size fetching via HEAD request"
+47,ai_explicit,ai,Claude,OpenAI_Codex,explicit,wandb/catnip,1017023911,136,3339187778,98d89c5b44df07f778566be5c9f57a4942acfdbb,src/routes/workspace.new.tsx,JS/TS,False,False,2025-08-25T20:17:31Z,490.15,REPO_UNAVAILABLE,none,0.0,repo_http_404,TODO: Implement workspace creation API call
+48,ai_explicit,ai,Copilot,Copilot,explicit,microsoft/Olive,201991558,2164,3125458401,ac9fac01ddcab81df820c2db017cd7597dc47d0b,olive/passes/pytorch/selective_mixed_precision.py,Python,False,False,2025-06-12T22:32:49Z,564.06,REMOVED_FILE_EXISTS,none,0.2,,TODO(jambayk): add other heuristic/algorithms
+49,ai_explicit,ai,Copilot,Copilot,explicit,dotnet/android,55075302,2069,3344537915,73b62bc1b9b3533f729197f2e0b004ebd1a8a80e,src/Xamarin.Android.Build.Tasks/Utilities/MarshalMethodsClassifier.cs,C#,False,False,2025-08-22T12:14:04Z,493.49,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"<summary>
+Validates that a method is suitable for use with the [UnmanagedCallersOnly] attribute.
+This attribute has strict requirements for method signatures and parameters that must be met
+for marshal methods to work correctly.
+</summary>
+<param name=""method"">The method to validate.</param>
+<param name=""needsBlittableWorkaround"">
+When this method returns true, indicates whether the method requires a blittable workaround
+due to non-blittable parameter or return types.
+</param>
+<returns>
+true if the method can be used with [UnmanagedCallersOnly] (possibly with workarounds);
+false if it has inco"
+50,ai_explicit,ai,Devin,Devin,explicit,buffdb/buffdb,752037937,297,3250089415,730a0b73481db32fc2ef51e14c2949e620545d56,src/lib.rs,Rust,False,False,2025-07-22T00:01:32Z,525.0,REMOVED_FILE_EXISTS,none,0.1111,,pub mod json_store; // Temporarily disabled - needs refactoring
+51,ai_explicit,ai,Claude,Claude_Code,explicit,TracecatHQ/tracecat,763923484,3304,3260236912,1655a552a9984fa14678c95037272be0c94f7769,frontend/src/components/chat/chat-interface.tsx,JS/TS,False,False,2025-07-24T20:12:02Z,522.16,REMOVED_FILE_EXISTS,none,0.125,,TODO: Add error handling state
+52,ai_explicit,ai,Devin,Devin,explicit,goat-sdk/goat,894659403,899,2811843657,169a6bb87db1d9f2e5d2aadae0aa8736a7d75efe,typescript/examples/vercel-ai/solana/index.ts,JS/TS,False,False,2025-01-27T02:48:43Z,700.88,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Enable market data access
+TODO(alfonso-paella) Should we document the PumpFun plugin capabilities?
+What operations are supported? Are there any specific requirements?"
+53,ai_explicit,ai,Devin,Devin,explicit,antiwork/flexile,955904085,760,3290362791,05a323592a0cf0672e8c04a52219ed5187176b2f,backend/app/controllers/api/v1/signup_controller.rb,Other,False,False,2025-08-04T20:19:17Z,511.15,REPO_UNAVAILABLE,none,0.0,repo_http_404,"TODO: Run basic validation when creating temp user
+Skip validations for temp user"
+54,ai_explicit,ai,Cursor,Cursor,explicit,mattpocock/total-typescript-monorepo,797216527,325,3191693958,b870ae86cd22e09e98760e9968e993fdded85c6e,packages/ffmpeg/src/queue/queue.ts,JS/TS,False,False,2025-07-01T09:50:36Z,545.59,REMOVED_FILE_EXISTS,none,0.1,,TODO: Implement transcript analysis logic
+55,ai_explicit,ai,Devin,Devin,explicit,cloudflare/workers-sdk,426659329,3530,3284121625,1716b1120b48d70d26a7f3cb852f2ae88ce9d1f9,packages/wrangler/src/environment-variables/factory.ts,JS/TS,False,False,2025-08-01T16:29:43Z,514.31,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Local database connection strings for Hyperdrive development. The * should be replaced with the Hyperdrive binding name in the Worker.
+56,ai_explicit,ai,Claude,Claude_Code,explicit,tphakala/birdnet-go,707764474,627,3273233066,ada248529a96725d3ea78cac5cf45e742b55b035,internal/analysis/processor/test_helpers.go,Go,False,False,2025-07-29T13:49:45Z,517.42,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Move to a shared test utilities package to reduce duplication
+57,ai_explicit,ai,Copilot,Copilot,explicit,jlucaso1/whatsapp-rust,1011570102,206,3224651622,50bc3055fc0eac19ad7ffe646379265875fbad1c,whatsapp-core/src/client.rs,Rust,False,False,2025-07-12T04:44:27Z,534.8,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: Implement core message preparation logic
+This would include:
+- Message encryption
+- Binary protocol encoding
+But without any network operations"
+58,ai_explicit,ai,Claude,Claude_Code,explicit,Symph0nia/CyberEdge,778940930,573,3431393739,4797bbe17f78b6680a20ed15053595d8f8c5f014,backend/pkg/service/scan_service_optimized.go,Go,False,False,2025-09-18T18:00:18Z,466.25,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: 这里应该在DAO中添加UpdateVulnerabilityStatus方法
+暂时返回未实现错误"
+59,ai_explicit,ai,Copilot,Copilot,explicit,GreptimeTeam/greptimedb,480217156,5596,3217210590,0836201e579376dcc06b4d658d37e0703c448ad8,src/common/meta/src/ddl/create_flow/metadata.rs,Rust,False,False,2025-07-10T02:50:39Z,536.88,SURVIVED,exact_substring,1.0,,"TODO(weny, ruihang): We don't support the partitions. It's always be 1, now."
+60,ai_explicit,ai,Claude,Claude_Code,explicit,OpenAgentsInc/openagents,715683924,294,3258270000,d6b2bfbd7c7779885d5f1ff329089de11ad99f98,openagents-tauri/src/App.tsx,JS/TS,False,False,2025-07-24T03:22:42Z,522.86,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Provide session data to child components through a context or prop drilling
+For now, we'll use a global object (this should be replaced with proper state management)"
+61,ai_explicit,ai,Claude,Claude_Code,explicit,OpenAgentsInc/openagents,715683924,294,3266316354,02118bd638d1d7eeaf787ebe949f12650987e9c2,apps/desktop/src-tauri/src/lib.rs,Rust,False,False,2025-07-27T02:18:26Z,519.9,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Add SDK historical data loading from Convex
+62,ai_explicit,ai,Claude,Claude_Code,explicit,TracecatHQ/tracecat,763923484,3304,3260236912,1655a552a9984fa14678c95037272be0c94f7769,frontend/src/components/chat/chat-interface.tsx,JS/TS,False,False,2025-07-24T20:12:02Z,522.16,REMOVED_FILE_EXISTS,none,0.1,,TODO: Make this dynamic
+63,ai_explicit,ai,Cursor,Cursor,explicit,waldzellai/waldzell-mcp,933680436,178,3306065148,193763120d27e4b9b82d59ecc38b78608eff9287,reynard/packages/forge-eval/src/suites/chaos.ts,JS/TS,False,False,2025-08-09T07:51:25Z,506.67,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: wrap tool layer with chaos injectors: timeouts, 429/500, jitter, drops"
+64,ai_explicit,ai,Copilot,Copilot,explicit,JeffreySu/WeiXinMPSDK,7560589,8747,3363483801,74cc347dd8c37720a8092db7b900ad17c5d9dad1,Samples/All/net10-mvc/Senparc.Weixin.Sample.Net10/Controllers/Weixin/TenPay/TenPayApiV3Controller.cs,C#,False,False,2025-10-24T11:22:37Z,430.53,SURVIVED,exact_substring,1.0,,"<summary>
+trade_no 和 transaction_id 对照表
+TODO：可以放入缓存，设置有效时间
+</summary>"
+65,ai_explicit,ai,Copilot,Copilot,explicit,celestiaorg/celestia-app,327696712,400,3316184672,775d8426c442fb72d5c580df2c67eaca0b33e9c7,.github/workflows/test-nightly.yml,Config/Shell,False,False,2025-08-18T09:48:51Z,497.59,REMOVED_FILE_EXISTS,none,0.0714,,TODO: add slack notification on failure
+66,ai_explicit,ai,Cursor,Cursor,explicit,TanStack/db,946895816,3216,3175041273,8a445d2daccfbe08ad97cd3beb89a2c8c1830340,packages/db-collections/tests/local-storage.test.ts,JS/TS,True,False,2025-07-03T12:44:10Z,543.47,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Delete the todo - this automatically creates a transaction and calls onDelete
+67,ai_explicit,ai,Copilot,Copilot,explicit,FritzAndFriends/TagzApp,665124832,128,3406828634,290dde8a1fdcf80f20530c68d5dd5eb9b5ce0d6f,dotnet-install.sh,Config/Shell,False,False,2025-09-11T15:41:22Z,473.35,SURVIVED,exact_substring,1.0,,TODO: Consider making it work with any number of paths. For now:
+68,ai_explicit,ai,Copilot,Copilot,explicit,clduab11/gemini-flow,1030558707,164,3412592215,21972e7a226109e654b3b8a3ec54b75710687e21,.github/workflows/quality-checks.yml,Config/Shell,False,False,2025-09-13T05:35:55Z,471.77,SURVIVED,exact_substring,1.0,,Check for TODO/FIXME comments
+69,ai_explicit,ai,Claude,Claude_Code,explicit,FinAegis/core-banking-prototype-laravel,842589907,135,3351253758,d8c8199321f2e70d7dc34012750b38fb3583bc4f,tests/Security/Authentication/AuthenticationSecurityTest.php,Other,True,False,2025-08-25T16:27:48Z,490.31,REMOVED_FILE_EXISTS,none,0.4286,,"For now, we just check that the endpoint is accessible
+TODO: Fix token expiration enforcement"
+70,ai_explicit,ai,Copilot,Copilot,explicit,Brooooooklyn/simple-git,469437290,179,3328029846,1ed07d9520b38771f51e2dce31823c84eab29e36,src/repo.rs,Rust,False,False,2025-08-18T05:21:42Z,497.78,SURVIVED,exact_substring,1.0,,TODO: Add rename detection support using git2::DiffFindOptions for full `git log --follow` semantics
+71,ai_explicit,ai,Claude,Claude_Code,explicit,web-infra-dev/midscene,832452447,10529,3508483118,1419cddc0d2f7c778c80dd1d7240ac9d4e4c3956,packages/web-integration/tests/unit-test/task-cache.test.ts,JS/TS,True,False,2025-10-14T15:25:37Z,440.36,SURVIVED,exact_substring,1.0,,"Old unused should be removed, new should be kept"
+72,ai_explicit,ai,Claude,Claude_Code,explicit,freenet/freenet-core,386644013,2453,3478834388,b4a2043df5896602c71431ff2c083d08bb425e0f,crates/core/tests/ubertest.rs,Rust,True,False,2025-10-03T15:58:39Z,451.33,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: This needs to query actual peer connection state
+For now, we'll use a heuristic based on time and log inspection
+In a full implementation, we'd:
+1. Query each peer's WebSocket API for connection state
+2. Parse connection_manager info
+3. Verify peer-to-peer connections exist (not just gateway)"
+73,ai_explicit,ai,Claude,Claude_Code,explicit,dyoshikawa/rulesync,1004340390,418,3368640385,5ee535fea1caf218ffc7fdba5c16353e3d86831d,src/cli/commands/generate.ts,JS/TS,False,False,2025-08-30T02:06:57Z,485.91,REMOVED_FILE_EXISTS,none,0.0769,,TODO: Implement MCP configuration generation
+74,ai_explicit,ai,Copilot,Copilot,explicit,BrighterCommand/Brighter,1223855,2314,3176217773,8ed4ba1ad8a01cd1e34ef300e8415b1ab8391c19,dotnet-install.sh,Config/Shell,False,False,2025-06-27T07:43:07Z,549.68,SURVIVED,exact_substring,1.0,,TODO: Consider making it work with any number of paths. For now:
+75,ai_explicit,ai,Claude,Claude_Code,explicit,freenet/freenet-core,386644013,2453,3478834388,b4a2043df5896602c71431ff2c083d08bb425e0f,crates/core/tests/ubertest.rs,Rust,True,False,2025-10-03T15:58:39Z,451.33,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: Implement riverctl room creation
+Command would be something like:
+riverctl --ws-url $peer0_ws room create ""Test Room"""
+76,ai_explicit,ai,Copilot,Copilot,explicit,githubnext/gh-aw,1036865607,196,3389358170,98aae04408f0f70bdb7ac70cbe7f1a7f7c25aab1,pkg/workflow/multiline_test.go,Go,True,False,2025-09-06T16:04:59Z,478.33,REMOVED_FILE_EXISTS,none,0.0,,"We'll use reflection or type assertion to call the method
+This is a bit hacky but necessary for testing the engines directly"
+77,ai_explicit,ai,Claude,Claude_Code,explicit,OpenAgentsInc/openagents,715683924,294,3165060364,8765b1c0ba40667a8e8e653564a643802658d0ce,packages/nostr/src/nips/nip04.ts,JS/TS,False,True,2025-06-21T12:53:43Z,555.46,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: Implement proper event signing with senderPrivkey
+For now, create a placeholder event"
+78,ai_explicit,ai,Copilot,Copilot,explicit,skyf0l/RsaCracker,281464593,129,3544945381,a9455e88e6454c838a0278bccd097013524c5a10,src/attack/non_coprime_exp.rs,Rust,False,False,2025-10-23T15:35:22Z,431.35,REMOVED_FILE_EXISTS,none,0.2632,,"TODO: Implement Adleman-Manders-Miller algorithm for r-th roots in GF(p)
+This would compute: list(rth_roots(GF(p), cp, e))
+For now, returns empty when e^(tp+1) divides p-1"
+79,ai_explicit,ai,Copilot,Copilot,explicit,Azure/azure-sdk-for-cpp,233147271,189,3542412819,2673baa67e8da0de7d1a0d18bb632c8b06033a40,sdk/core/azure-core/test/ut/base64_test.cpp,C/C++,True,False,2025-10-23T18:38:04Z,431.22,SURVIVED,exact_substring,1.0,,"Base64 for these bytes would contain '+' and '/', which should be replaced in Base64Url"
+80,ai_explicit,ai,Copilot,Copilot,explicit,Azure/azure-rest-api-specs,39093389,2951,3323964984,31e4dbfe291909b47518c3e5573b85ecd647ff3f,eng/tools/spec-gen-sdk-runner/test/fixtures/specification/service1/resource-manager/Microsoft.Service1/WidgetManagement/tspconfig.yaml,Config/Shell,True,False,2025-08-26T23:07:34Z,489.04,REMOVED_FILE_EXISTS,none,0.0,,"TODO: Does anything need this set, if it's not used in output-file?  Currently required by TSV."
+81,ai_explicit,ai,Copilot,Copilot,explicit,githubnext/gh-aw,1036865607,196,3522226906,df0885ccf335b813042f3933fbddd60f552e1332,pkg/workflow/copilot_engine_test.go,Go,True,False,2025-10-16T17:08:21Z,438.29,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Should contain --add-dir / for edit tool (workaround for GitHub/copilot-cli#67)
+Check specifically for ""--add-dir / "" or ""--add-dir /'"" to avoid matching ""--add-dir /tmp/gh-aw/"""
+82,ai_explicit,ai,Claude,Claude_Code,explicit,vicentereig/dspy.rb,949032964,108,3405593041,ad0964f2e6b621e67f515e6c42c2f97e312d0839,lib/dspy/benchmark_types.rb,Other,False,False,2025-09-14T14:58:47Z,470.38,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Main signature for todo list management
+83,ai_explicit,ai,Claude,Claude_Code,explicit,tphakala/birdnet-go,707764474,627,3349815560,535b4230d7944a1bd9eb9779f7bded9c75d91453,internal/analysis/processor/new_species_tracker_cache_test.go,Go,True,False,2025-08-25T16:54:07Z,490.3,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Should be removed
+Should be kept
+Should be removed"
+84,ai_explicit,ai,Copilot,Copilot,explicit,thomhurst/TUnit,747691207,3507,3287469475,641f2b99d81b7b7bf91aa0942e74bb8bb73d082a,dotnet-install.sh,Config/Shell,False,False,2025-08-03T20:51:45Z,512.13,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Consider making it work with any number of paths. For now:
+85,ai_explicit,ai,Copilot,Copilot,explicit,PaddlePaddle/FastDeploy,507861208,3541,3535248944,babc6ad4bae91bf4ed1183c004be597252d99730,tests/operators/test_speculate_limit_thinking_content_length.py,Python,True,False,2025-10-21T10:55:57Z,433.54,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Token at step 8 (== max 8) should be replaced with line_break_id
+line_break_id"
+86,ai_explicit,ai,Copilot,Copilot,explicit,Albeoris/Memoria,57002284,539,3128638603,eb267c312bf8d2ecfe53226e8cb201edf1dca98f,Memoria.Launcher/Launcher/Mod.cs,C#,False,False,2025-06-08T19:50:08Z,568.17,SURVIVED,exact_line,1.0,,"TODO
+TODO"
+87,ai_explicit,ai,Copilot,Copilot,explicit,GreptimeTeam/greptimedb,480217156,5596,3217210590,0836201e579376dcc06b4d658d37e0703c448ad8,src/flow/src/adapter.rs,Rust,False,False,2025-07-10T02:50:39Z,536.88,REMOVED_FILE_EXISTS,none,0.0526,,TODO(discord9): consider remove buggy auto create by schema
+88,ai_explicit,ai,Claude,Claude_Code,explicit,ruvnet/claude-flow,995029641,9318,3543223445,e683a92853eb13bc17d523c9015f55717d018532,tests/test-agentic-flow-workaround.mjs,JS/TS,True,False,2025-10-25T19:41:53Z,429.18,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Workaround test for agentic-flow v1.7.1 features
+89,ai_explicit,ai,Copilot,Copilot,explicit,activerecord-hackery/ransack,1548802,5832,3449571988,e13a58d69003b4b4f8fca23008597060f6f19eb0,spec/ransack/search_spec.rb,Other,True,False,2025-09-24T19:21:05Z,460.19,SURVIVED,exact_substring,1.0,,The workaround from the issue should still work
+90,ai_explicit,ai,Copilot,Copilot,explicit,stipsan/ioredis-mock,60733133,373,3457444750,37013a69eb2a26b235380fca7b39ef9d3d5f30e6,test/integration/ping-disconnect-health-check.js,JS/TS,True,False,2025-09-26T14:27:14Z,458.4,SURVIVED,exact_substring,1.0,,@TODO: These tests work differently in E2E vs mock environments due to real Redis connection behavior
+91,ai_explicit,ai,Copilot,Copilot,explicit,jstime/jstime,287680996,324,3540672917,27fea4ef91e4749c1095f790add4707f532e8b4c,core/src/builtins/polyfills/date_locale.js,JS/TS,False,False,2025-10-22T15:48:09Z,432.34,SURVIVED,exact_substring,1.0,,"TODO: Remove this polyfill once V8's ICU implementation is fixed or when we can
+provide complete ICU data that doesn't crash or hang. The native V8 implementation
+should be preferred once it works correctly with proper ICU data."
+92,ai_explicit,ai,Copilot,Copilot,explicit,elsa-workflows/elsa-core,151148482,7409,3088414107,ece680e0e0138a5dac23744f564d80acd71f31e5,dotnet-install.sh,Config/Shell,False,False,2025-05-24T21:01:41Z,583.12,SURVIVED,exact_substring,1.0,,TODO: Consider making it work with any number of paths. For now:
+93,ai_explicit,ai,Copilot,Copilot,explicit,jlucaso1/whatsapp-rust,1011570102,206,3223852648,36eda5813a15c3816f2205b0df89ab732769ceae,whatsapp-core/src/store/traits.rs,Rust,False,False,2025-07-11T22:13:27Z,535.07,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: AppStateStore trait needs to be updated once appstate module is included in core
+#[async_trait]
+pub trait AppStateStore: Send + Sync {
+async fn get_app_state_version(&self, name: &str) -> Result<crate::appstate::hash::HashState>;
+async fn set_app_state_version(
+&self,
+name: &str,
+state: crate::appstate::hash::HashState,
+) -> Result<()>;
+}"
+94,ai_explicit,ai,Copilot,Copilot,explicit,JeffreySu/WeiXinMPSDK,7560589,8747,3363483801,74cc347dd8c37720a8092db7b900ad17c5d9dad1,Samples/All/net10-mvc/Senparc.Weixin.Sample.Net10/Controllers/Weixin/Open/OpenOAuthController.cs,C#,False,False,2025-10-24T11:22:37Z,430.53,SURVIVED,exact_substring,1.0,,"TODO:储存oauthResult.authorization_info
+var authInfoResult = Open.ComponentAPIs.ComponentApi.GetAuthorizerInfo(component_access_token, component_AppId,
+oauthResult.authorization_info.authorizer_appid);"
+95,ai_explicit,ai,Claude,Claude_Code,explicit,agent-era/devteam,1045156713,237,3362110424,9ae4eeb5bb79c296eb0338d6aebdc7af3aa002a9,src/App.tsx,JS/TS,False,True,2025-08-28T08:09:48Z,487.66,SURVIVED,exact_substring,1.0,,TODO: Refresh branch list
+96,ai_explicit,ai,Copilot,Copilot,explicit,514-labs/moosestack,668493044,463,3339413598,ea5a7096f99209fc073ccb90b0a1cccc3e83fd38,apps/framework-cli/src/framework/data_model/model.rs,Rust,False,False,2025-09-10T20:52:48Z,474.13,SURVIVED,exact_substring,1.0,,TODO: Parse table_settings from data model config
+97,ai_explicit,ai,Copilot,Copilot,explicit,skyf0l/RsaCracker,281464593,129,3544945381,a9455e88e6454c838a0278bccd097013524c5a10,src/attack/non_coprime_exp.rs,Rust,False,False,2025-10-23T15:35:22Z,431.35,REMOVED_FILE_EXISTS,none,0.2703,,"TODO: Implement Adleman-Manders-Miller algorithm for r-th roots in GF(q)
+This would compute: list(rth_roots(GF(q), cq, e))
+For now, returns empty when e^(tq+1) divides q-1"
+98,ai_explicit,ai,Claude,Claude_Code,explicit,EC-CUBE/ec-cube,27249479,778,3361813733,f30ef65be008d20ff45e5732c60ab04ad409beae,tests/Eccube/Tests/Repository/OrderRepositoryTest.php,Other,True,False,2025-09-17T09:00:34Z,467.62,SURVIVED,exact_substring,1.0,,XXX SQLite の場合、小数点以下の '.00' が省略されるため、bcadd() で正規化して比較する
+99,ai_explicit,ai,Copilot,Copilot,explicit,GreptimeTeam/greptimedb,480217156,5596,3217210590,0836201e579376dcc06b4d658d37e0703c448ad8,src/catalog/src/system_schema/pg_catalog/pg_class.rs,Rust,False,False,2025-07-10T02:50:39Z,536.88,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO(J0HN50N133): `relowner` is always the [`DUMMY_OWNER_ID`] because we don't have users.
+100,ai_explicit,ai,Copilot,Copilot,explicit,dotnet/razor,159564733,575,3508155836,2751d2b2dbb1ba039a554ee673f9efd9e43a4d0d,src/Razor/src/Microsoft.CodeAnalysis.Razor.Workspaces/Completion/CompletionContextHelper.cs,C#,False,False,2025-10-16T23:30:00Z,438.02,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"<summary>
+Determines if the absolute index is within an attribute name completion context.
+</summary>
+<param name=""selectedAttributeName"">The currently selected or partially typed attribute name.</param>
+<param name=""selectedAttributeNameLocation"">The location of the selected attribute name.</param>
+<param name=""prefixLocation"">The location of the attribute prefix (e.g., ""@"" for directive attributes).</param>
+<param name=""absoluteIndex"">The cursor position in the document.</param>
+<returns>True if the context is appropriate for attribute name completion, false otherwise.</returns>
+<remarks>
+To"
+101,ai_implicit,ai,Claude,Claude_Code,implicit,toolprint/hypertool-mcp,1019203263,122,3287555260,4648ddf53b66572eba349ecadf2ff1c9f745d1f0,src/db/file/NullConfigSourceRepository.ts,JS/TS,False,True,2025-08-03T22:00:15Z,512.08,SURVIVED,exact_substring,1.0,,"Stub implementation that returns empty results
+ConfigSources are only needed for NeDB to track imports"
+102,ai_implicit,ai,Copilot,Copilot,implicit,HeroIsUseless/bondma,945371636,150,3344302261,d389748e5fc2c2004c4ed2456ba3e194447e9271,packages/web/components/views/projectView/ProjectImagesTab.tsx,JS/TS,False,False,2025-08-22T07:46:15Z,493.68,REPO_UNAVAILABLE,none,0.0,repo_http_404,"setIsLoading(true);
+try {
+// For this demo, we'll create a simple file path
+// In a real implementation, you'd upload to a file storage service
+const path = `/images/${nowEnvironment.id}/${file.name}`;"
+103,ai_implicit,ai,Copilot,Copilot,implicit,bodo-run/yek,915358848,2356,3445073242,bc3e2fd5f95f29fc304ff824e91f03849a022b14,tests/tree_config_test.rs,Rust,True,False,2025-09-23T14:58:09Z,461.38,SURVIVED,exact_substring,1.0,,"NOTE: Due to current limitations with clap-config-file, the tree_only option
+may not work correctly from config files. This is a known issue.
+For now, we'll just verify the command runs without error."
+104,ai_implicit,ai,Claude,Claude_Code,implicit,Shelf-nu/shelf.nu,600113513,2267,3188865855,441e9385dce5e8b33d43b0dbfe9d8647a984726f,app/utils/permissions/use-barcode-permissions.ts,JS/TS,False,False,2025-07-16T12:10:28Z,530.49,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Whether the user can use barcode features
+For now this is the same as barcodesEnabled, but can be extended
+with tier checks, user role checks, etc."
+105,ai_implicit,ai,Copilot,Copilot,implicit,dotnet/aspire,696529789,4948,3530703196,7c0b33aa673726ee7ec00071678b03c8a1b89ed9,tests/Aspire.Cli.Tests/DotNetSdkInstallerTests.cs,C#,True,False,2025-10-22T15:47:02Z,432.34,REMOVED_FILE_EXISTS,none,0.3333,,"For now, we just verify the method signature exists and doesn't throw
+ArgumentNullException or similar for valid inputs"
+106,ai_implicit,ai,Copilot,Copilot,implicit,deepmodeling/dpdata,181013071,226,3341346233,46ae5828c9485b29be24fe603dad20a82086e260,dpdata/lammps/lmp.py,Python,False,True,2025-08-25T12:59:16Z,490.46,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Could be dipole or sphere style
+For now, default to dipole if we have enough columns"
+107,ai_implicit,ai,Copilot,Copilot,implicit,crawlab-team/artipub,204125089,3160,3484833213,11be7d67247997d7200f5ab7da83e7cd73b12579,src/lib/ai-workflow-generator.ts,JS/TS,False,False,2025-10-06T19:22:36Z,448.19,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Note: steps generation is handled by template for now
+const steps = this.generateStepMethods(spec.steps, spec.selectors);"
+108,ai_implicit,ai,Claude,Claude_Code,implicit,coleam00/Archon,929121414,13023,3389913430,b1be4f082a5686a7ea76be835169d947b1649869,python/src/server/services/knowledge/knowledge_summary_service.py,Python,False,False,2025-09-12T13:45:18Z,472.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, use individual queries but optimize later with raw SQL"
+109,ai_implicit,ai,Copilot,Copilot,implicit,microsoft/vscode-copilot-chat,999686447,8778,3399781290,7f761b3610017f45368e868ce6eb506e4793e14b,src/extension/agents/opencode/node/opencodeAgentManager.ts,JS/TS,False,True,2025-09-09T22:00:18Z,475.08,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Dangerous tools always require explicit confirmation
+In a real implementation, this would show a VS Code confirmation dialog"
+110,ai_implicit,ai,Claude,Claude_Code,implicit,FinAegis/core-banking-prototype-laravel,842589907,135,3160495699,cd00d0e970a4fc85d5f7c8b01970385e87956b41,app/Domain/Governance/Workflows/UpdateBasketCompositionWorkflow.php,Other,False,False,2025-06-19T21:06:56Z,557.12,REMOVED_FILE_EXISTS,none,0.2727,,"For now, return the default composition
+In production, this would calculate weighted averages from votes"
+111,ai_implicit,ai,Copilot,Copilot,implicit,githubnext/gh-aw,1036865607,196,3427909376,2798d9c61bcf4b055bbac59906c6e7d7a224838f,pkg/cli/mcp_registry.go,Go,False,False,2025-09-17T23:08:22Z,467.04,SURVIVED,exact_substring,1.0,,"Use name as key, and create a placeholder value for secrets"
+112,ai_implicit,ai,Claude,Claude_Code,implicit,steveklabnik/rue,996507585,278,3332623566,9b3d92d14edbf027e1f1b260b9eff5b9bd1cf348,crates/rue-codegen/src/linker/tests.rs,Rust,False,False,2025-08-19T02:33:20Z,496.89,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For testing purposes, we'll create a simple ELF file structure
+This is a simplified version that would be generated by an assembler"
+113,ai_implicit,ai,Copilot,Copilot,implicit,microsoft/react-native-windows,48009214,17049,3317101304,4b8e7e957be4d118aac989344d275508167b78f4,packages/@react-native-windows/cli/src/e2etest/createRnwApp080Preview2.test.ts,JS/TS,True,False,2025-08-26T06:52:30Z,489.71,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"This test validates that the specified version exists in npm
+In a real environment, this would use npm show to check the version"
+114,ai_implicit,ai,Cursor,Cursor,implicit,deepnoodle-ai/risor,561389689,836,3274692592,dd785d95e4f7bc912afb33eec470146f5de987ed,cmd/risor-lsp/configuration.go,Go,False,False,2025-07-29T20:42:26Z,517.14,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we'll use default settings
+In a full implementation, you'd parse params.Settings to extract configuration"
+115,ai_implicit,ai,Copilot,Copilot,implicit,intellectronica/ruler,986861312,1935,3349843158,9cb46f50b3dd71421904def46bdd8f2b734d5827,src/agents/IAgent.ts,JS/TS,False,False,2025-08-24T20:29:04Z,491.15,SURVIVED,exact_substring,1.0,,"Returns whether this agent supports MCP STDIO servers.
+Defaults to false if not implemented."
+116,ai_implicit,ai,Cursor,Cursor,implicit,epicweb-dev/epicshop,593184777,226,3225967826,de80fd28dd437a769a182fe704f2624e788845f1,packages/workshop-app/app/components/update-repo.tsx,JS/TS,False,False,2025-07-13T02:24:10Z,533.9,SURVIVED,exact_substring,1.0,,"No-op for now, could call a dismiss endpoint if needed"
+117,ai_implicit,ai,Claude,Claude_Code,implicit,llama-farm/llamafarm,1017038703,564,3280787592,78223a466fc95f0a88c03af47750877a95d582a7,prompts/prompts/models/strategy.py,Python,False,False,2025-07-31T20:08:32Z,515.16,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, fall back to rule-based selection"
+118,ai_implicit,ai,Copilot,Copilot,implicit,GMPrakhar/MAUI-Designer,833525364,159,3338668054,5c54be3035bd2b53b5cf3d99f1dcd41260c38631,src/app/integration-tests/maui-designer.integration.spec.ts,JS/TS,True,False,2025-08-20T16:19:59Z,495.32,SURVIVED,exact_substring,1.0,,"Note: In a real integration test, we would check the hierarchy panel DOM
+but for now we verify the service state is correct"
+119,ai_implicit,ai,Copilot,Copilot,implicit,streamich/memfs,37490572,1967,3281787185,7e60a4a6d23ef08861d5c69df0146c8008019b83,src/fsa/CoreFileSystemWritableFileStream.ts,JS/TS,False,False,2025-07-31T23:14:38Z,515.03,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For Blob, we would need to read it asynchronously
+This is a simplified implementation"
+120,ai_implicit,ai,Copilot,Copilot,implicit,dsccommunity/SqlServerDsc,34022262,382,3347770916,cc00e283cb43bcfdb6a0562a924ddbf7bd68a690,tests/Unit/Public/Test-SqlDscDatabase.Tests.ps1,Config/Shell,True,True,2025-08-29T19:17:52Z,486.2,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Mock implementation
+121,ai_implicit,ai,Copilot,Copilot,implicit,microsoft/vscode-copilot-chat,999686447,8778,3400145790,5fe9bbc5b9c42aaad575cf5d1c04016b6f91ca3e,src/extension/agents/opencode/node/test/opencodeIntegration.spec.ts,JS/TS,True,False,2025-09-09T22:56:45Z,475.04,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Mock implementation for integration testing
+122,ai_implicit,ai,Copilot,Copilot,implicit,crawlab-team/artipub,204125089,3160,3484833213,11be7d67247997d7200f5ab7da83e7cd73b12579,src/lib/ai-workflow-generator.ts,JS/TS,False,True,2025-10-06T19:22:36Z,448.19,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"This would generate specific methods based on workflow steps
+For now, we use a template approach"
+123,ai_implicit,ai,Cursor,Cursor,implicit,inboundemail/inbound,989702246,127,3246573695,7c4cbfb7bb791d0015bde37fe4831c72caea9687,@inboundemail/sdk/sdk.test.ts,JS/TS,True,False,2025-07-20T18:31:44Z,526.23,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we'll use a placeholder ID - in real tests this would be set up properly"
+124,ai_implicit,ai,Copilot,Copilot,implicit,crawlab-team/artipub,204125089,3160,3484833213,c0f5ab77fa609dbb368a436052d6846eb9c8fb63,src/lib/spec-discovery-examples.ts,JS/TS,False,False,2025-10-06T19:22:36Z,448.19,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"In a real application, present UI for review
+For this example, auto-approve after review"
+125,ai_implicit,ai,Claude,Claude_Code,implicit,llama-farm/llamafarm,1017038703,564,3280787592,78223a466fc95f0a88c03af47750877a95d582a7,prompts/prompts/core/strategy_engine.py,Python,False,False,2025-07-31T20:08:32Z,515.16,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"This would use trained models for template selection
+For now, fallback to context-aware selection"
+126,ai_implicit,ai,Claude,Claude_Code,implicit,UfoMiao/zcf,1028832403,3039,3397004383,cb6542721c45f9ec4d749efdec067619510e47a0,tests/utils/ccr/config-existing.test.ts,JS/TS,True,True,2025-09-09T07:40:47Z,475.68,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Setup mock implementation that simulates proxy config failure
+127,ai_implicit,ai,Copilot,Copilot,implicit,hahwul/jwt-hack,276693223,941,3365765609,194b5be796d9a1f0d12aef2bfd5cfff4821a82b8,src/cmd/mcp.rs,Rust,False,False,2025-08-29T08:21:40Z,486.65,REMOVED_FILE_EXISTS,none,0.1333,,"For MCP mode, we'll use a simplified approach without file I/O
+since we can't reliably access wordlist files"
+128,ai_implicit,ai,Claude,Claude_Code,implicit,FradSer/mcp-server-apple-reminders,932892820,121,3387437172,def52f76106c20273d4ebd43d9f574b64688e6b0,src/utils/appleScriptBuilders.ts,JS/TS,False,False,2025-09-10T14:07:45Z,474.41,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"We need to handle this case by reading current body and combining it
+For now, we'll use a simpler approach with the URL helper"
+129,ai_implicit,ai,Claude,Claude_Code,implicit,ruvnet/agentic-flow,851311691,157,3542457235,2e9fb40ab03d76550ce0e541716559582638c54f,agentic-flow/src/agentdb/controllers/CausalMemoryGraph.ts,JS/TS,False,False,2025-10-22T21:39:41Z,432.1,SURVIVED,exact_substring,1.0,,"Find memories correlated with both treatment and outcome
+This is a simplified version - production would use proper statistical tests"
+130,ai_implicit,ai,Claude,Claude_Code,implicit,ruvnet/agentic-flow,851311691,157,3542457235,4fde40ae59d4cbc36147fc3fade34585fa014155,agentic-flow/src/agentdb/controllers/NightlyLearner.ts,JS/TS,False,False,2025-10-22T21:39:41Z,432.1,SURVIVED,exact_substring,1.0,,"Simplified confidence calculation
+In production, use proper statistical methods (bootstrap, etc.)"
+131,ai_implicit,ai,Claude,Claude_Code,implicit,1mcp-app/agent,949456378,248,3387755273,db2a0c53664a9c0cd0d8b70f1b0e2714b605737d,test/e2e/commands/preset/preset-interactive.test.ts,JS/TS,True,False,2025-09-12T13:35:30Z,472.43,SURVIVED,exact_substring,1.0,,"This test would require setting up corrupted data, which is complex in e2e
+For now, just test that the command doesn't crash with no args"
+132,ai_implicit,ai,Copilot,Copilot,implicit,streamich/memfs,37490572,1967,3264227062,316db18a834435384a454965c8a6a05022c18284,src/node/FileHandle.ts,JS/TS,False,False,2025-07-25T22:19:01Z,521.07,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Return a unique async ID for this file handle
+In a real implementation, this would be provided by the underlying system"
+133,ai_implicit,ai,Claude,Claude_Code,implicit,fastn-stack/fastn,287751070,487,3407188642,f11c488e19c0e4174e3ba7dda3f8a4c927e3ba67,ftd/src/ftd2021/ui.rs,Rust,False,False,2025-09-11T17:02:58Z,473.29,SURVIVED,exact_substring,1.0,,Simplified implementation that handles Box<Common> properly
+134,ai_implicit,ai,Copilot,Copilot,implicit,dotnet/sdk,63984307,2995,3115409265,c599a92c6099b72c6c314b5ca7540605d1e0938a,eng/pipelines/templates/jobs/sdk-job-matrix.yml,Config/Shell,False,False,2025-06-06T01:36:05Z,570.93,REMOVED_FILE_EXISTS,none,0.28,,"Skipping all container-based testing for now.
+See: https://github.com/dotnet/sdk/issues/40935"
+135,ai_implicit,ai,Copilot,Copilot,implicit,OpenMS/OpenMS,15763403,533,3370033462,73d3083dc0f71c7c1d0b73a1d4477038c0f28dc4,src/openms/source/FORMAT/QuantmsIO.cpp,C/C++,False,False,2025-09-05T12:30:09Z,479.48,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Protein accessions (comma-separated string for now)
+136,ai_implicit,ai,Copilot,Copilot,implicit,homebridge/homebridge,27388642,25015,3363420688,d36945c67a138e197e8609c3d9829fa4b88a2790,src/matterService.ts,JS/TS,False,False,2025-08-31T01:15:03Z,484.95,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Create placeholder Matter server
+In production, this would be a real Matter.js ServerNode"
+137,ai_implicit,ai,Cursor,Cursor,implicit,AJaySi/ALwrity,701627142,590,3388060067,c83343633a1600255d0ecea43bb610d760f64ec4,backend/routers/stability_admin.py,Python,False,False,2025-09-23T07:08:27Z,461.7,SURVIVED,exact_substring,1.0,,"In a real implementation, this would query actual usage data"
+138,ai_implicit,ai,Cursor,Cursor,implicit,omerbenamram/evtx,178617867,815,3315942343,573572e8f99b43c3d0eb0be8b86219758e5160af,src/json_output.rs,Rust,False,False,2025-08-13T21:00:15Z,502.12,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Stage A: insert placeholder for name, capture old value and keys"
+139,ai_implicit,ai,Copilot,Copilot,implicit,adamfowlerit/msportals.io,307594809,299,3393158681,bec4243fa8df26d7ded930751e9b920283e793a6,assets/js/portals-data.js,JS/TS,False,False,2025-09-08T08:44:16Z,476.64,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,This will be populated by build process or manually for now
+140,ai_implicit,ai,Claude,Claude_Code,implicit,dyoshikawa/rulesync,1004340390,418,3360536629,be67d3a020470bb09e784be920dd9ea7c8f9dba2,src/ignore/codexcli-ignore.test.ts,JS/TS,True,False,2025-08-29T13:10:16Z,486.45,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"// Empty patterns are valid for Codex CLI since .codexignore is not yet implemented
+expect(codexcliIgnore.getPatterns()).toEqual([]);
+});"
+141,ai_implicit,ai,Copilot,Copilot,implicit,GMPrakhar/MAUI-Designer,833525364,159,3329623875,caa7ed73e60ceb750fd44844a0f5e922beb8068f,angular-designer/src/app/services/drag-drop.ts,JS/TS,False,True,2025-08-19T09:29:45Z,496.6,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"This is a simplified implementation - in practice you'd need to store
+element references or use a more sophisticated mapping"
+142,ai_implicit,ai,Claude,Claude_Code,implicit,dyoshikawa/rulesync,1004340390,418,3351737005,eec79fd5816cfce668e74e2f0f173ec9345efcf4,src/parsers/ignore/opencode.ts,JS/TS,False,True,2025-08-25T13:20:54Z,490.44,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"OpenCode might have ignore patterns in different places
+This is a placeholder implementation - adjust based on actual OpenCode config structure"
+143,ai_implicit,ai,Copilot,Copilot,implicit,microsoft/typescript-go,860100131,22593,3193831732,0e79c6cb4832c0949ed9e1fb7e00e56f30423194,internal/ls/hover_test.go,Go,True,False,2025-07-08T20:49:26Z,538.13,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Without embedding, we'd need to read all of the lib files out from disk into the MapFS.
+Just skip this for now."
+144,ai_implicit,ai,Claude,Claude_Code,implicit,probelabs/probe,943383028,395,3399612037,ee5752cf92744ec8348bb61649442d1f51331344,npm/src/agent/acp/server.js,JS/TS,False,False,2025-09-10T15:53:10Z,474.34,SURVIVED,exact_substring,1.0,,"Handle notifications here if needed
+For now, just log them"
+145,ai_implicit,ai,Copilot,Copilot,implicit,mandarons/icloudpy,450727871,246,3542904724,439182dd273c12142970aacb7fa425c93e160494,tests/__init__.py,Python,True,False,2025-10-23T03:04:52Z,431.87,SURVIVED,exact_substring,1.0,,"Return subalbum response (empty for now, can be enhanced later)"
+146,ai_implicit,ai,Copilot,Copilot,implicit,514-labs/moosestack,668493044,463,3075417840,1d2e390fb35a8fcdd28514b31aa4f6b59f8a1e66,apps/framework-cli/src/framework/core/plan.rs,Rust,False,False,2025-05-21T01:53:40Z,586.92,SURVIVED,exact_substring,1.0,,We only handle table changes for now
+147,ai_implicit,ai,Copilot,Copilot,implicit,jeroenterheerdt/HAsmartirrigation,263179176,457,3226779561,ad6d335354e119382dedd4558d600b8ddc905995,custom_components/smart_irrigation/frontend/src/views/zones/view-zones.ts,JS/TS,False,False,2025-07-13T21:08:03Z,533.12,REMOVED_FILE_EXISTS,none,0.2,,"Toggle weather data display by updating the zone's weather visibility state
+For now, we'll use a simple approach to show the weather data"
+148,ai_implicit,ai,Copilot,Copilot,implicit,HeroIsUseless/bondma,945371636,150,3345557435,6815f4a620f019c4d6d4b5822aade3d48b94c71d,packages/web/components/views/projectView/NewMergeDialog.tsx,JS/TS,False,False,2025-08-23T01:41:42Z,492.93,REPO_UNAVAILABLE,none,0.0,repo_http_404,"In a real app, you'd load team members from the API
+For now, we'll use a placeholder"
+149,ai_implicit,ai,Copilot,Copilot,implicit,documentdb/documentdb,920805662,2815,3099658013,c25852583223076e886e7e17afc5d451707d0e2d,.github/workflows/build_packages.yml,Config/Shell,False,False,2025-06-18T07:49:04Z,558.67,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Generate a temporary signing key for demo purposes
+In production, use proper key management with secure key storage"
+150,ai_implicit,ai,Copilot,Copilot,implicit,codeceptjs/CodeceptJS,46641250,4191,3348279447,bb93036dae14f96f7060e168abaa0cae79ffa385,lib/test-server.js,JS/TS,False,False,2025-08-23T17:20:22Z,492.28,SURVIVED,exact_substring,1.0,,File upload endpoint (basic implementation)
+151,ai_implicit,ai,Cursor,Cursor,implicit,readlite/readlite-plugin,596464580,506,3421299908,a24232f307aab2d60758d48d91d9ac29d207552a,src/context/AppContext.tsx,JS/TS,False,True,2025-09-16T09:29:45Z,468.6,REPO_UNAVAILABLE,none,0.0,repo_http_404,"This would be replaced with actual article extraction logic
+For now, just simulate loading"
+152,ai_implicit,ai,Claude,Claude_Code,implicit,UfoMiao/zcf,1028832403,3039,3397004383,cb6542721c45f9ec4d749efdec067619510e47a0,tests/utils/ccr/config-existing.test.ts,JS/TS,True,False,2025-09-09T07:40:47Z,475.68,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Setup mock implementation that handles ExitPromptError
+153,ai_implicit,ai,Cursor,Cursor,implicit,inboundemail/inbound,989702246,127,3246573695,7c4cbfb7bb791d0015bde37fe4831c72caea9687,@inboundemail/sdk/sdk.test.ts,JS/TS,True,False,2025-07-20T18:31:44Z,526.23,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"In a real implementation, we'd add idempotency key support to the SDK"
+154,ai_implicit,ai,Jules,Google_Jules,implicit,neerazz/FAANG,193811440,1857,3508294787,c82cf1c7a09a96f9245cfbd341a1c778865551e0,Algorithms/binarysearch/FirstBadVersion.java,JVM,False,False,2025-10-13T03:06:13Z,441.87,SURVIVED,exact_substring,1.0,,"class VersionControl {
+boolean isBadVersion(int version) {
+// Mock implementation
+return version >= 4; // Assuming 4 is the first bad version"
+155,ai_implicit,ai,Copilot,Copilot,implicit,Azure/awesome-azd,540012802,223,3445398789,6263348f095bd2d18dbbfedb0b12ffb830e65e47,website/test/author_filter.test.ts,JS/TS,True,False,2025-09-30T01:11:59Z,454.95,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Mock implementation of the filterUsers function to test author filtering
+156,ai_implicit,ai,Claude,Claude_Code,implicit,tokuhirom/dcv,1029735622,192,3308066093,99d8a8c525cc36c45172d6cf3ac5c0121b336df0,internal/ui/view_top.go,Go,False,False,2025-08-10T23:23:03Z,505.03,SURVIVED,exact_substring,1.0,,"If we have container stats, distribute CPU/Memory proportionally
+This is a simplified approach - in reality, we'd need per-process stats"
+157,ai_implicit,ai,Copilot,Copilot,implicit,Vector35/debugger,376022846,269,3382070960,ab3929d3b9866cf3fc2fbff00f566db6cfa8384a,core/adapters/dbgengttdadapter.cpp,C/C++,False,True,2025-09-09T06:18:00Z,475.74,REMOVED_FILE_EXISTS,none,0.0625,,"If we can't get intrinsic value, try to convert object to string representation
+This is a simplified approach - real implementation might need more sophisticated handling"
+158,ai_implicit,ai,Copilot,Copilot,implicit,microsoft/vscode-copilot-chat,999686447,8778,3399781290,dd1349571bc34896c0863d1eff722a5c2c2100d2,src/extension/agents/opencode/node/test/opencodeSessionService.spec.ts,JS/TS,True,False,2025-09-09T22:00:18Z,475.08,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Mock implementation - do nothing
+159,ai_implicit,ai,Copilot,Copilot,implicit,webgptorg/promptbook,697356168,134,3193368433,c92f9a875a2b7a31308d1435d14c1392a1cd0ac4,src/remote-server/startRemoteServer.ts,JS/TS,False,False,2025-07-01T18:54:55Z,545.21,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we provide a framework that the implementer can extend"
+160,ai_implicit,ai,Cursor,Cursor,implicit,0xfurai/peekaping,994983023,676,3230537798,9cc0fbfc73d90c5f049ae7f4b56bb249479b2463,apps/server/src/modules/healthcheck/executor/mongodb.go,Go,False,False,2025-07-15T03:04:31Z,531.87,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"evaluateJsonPath provides basic JSON path evaluation
+This is a simplified implementation - for production use, consider using a proper JSONPath library"
+161,ai_implicit,ai,Copilot,Copilot,implicit,microsoft/wassette,1020008528,722,3326823333,f7192401aed1cafabcc5a2e74b4a7eca7aaef974,crates/wassette/src/policy_internal.rs,Rust,False,False,2025-08-25T20:47:52Z,490.13,SURVIVED,exact_substring,1.0,,"If resources has no limits and no requests, we could remove the entire resources section
+but for now we keep it for forward compatibility"
+162,ai_implicit,ai,Copilot,Copilot,implicit,LF-Decentralized-Trust-labs/gitmesh,1026302654,120,3415367911,721236b4c0ae5eaa46bfe403561dfe1e436acaae,backend/utils/github_utils.py,Python,False,False,2025-09-15T06:38:31Z,469.72,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we'll implement a simple TTL-based approach where we clear all cache
+This ensures no stale data but might reduce cache efficiency
+A more sophisticated approach would maintain a URL->key mapping"
+163,ai_implicit,ai,Copilot,Copilot,implicit,OpenMS/OpenMS,15763403,533,3370033462,73d3083dc0f71c7c1d0b73a1d4477038c0f28dc4,src/openms/source/FORMAT/QuantmsIO.cpp,C/C++,False,False,2025-09-05T12:30:09Z,479.48,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"additional_scores - null for now
+mp_accessions - using mp_accessions_array would need list type"
+164,ai_implicit,ai,Copilot,Copilot,implicit,mvdicarlo/postybirb,119847449,349,3075530757,cd8bf82239195261ea59e41168f6b6f7e720d46c,apps/client-server/src/app/websites/implementations/pillowfort/models/pillowfort-account-data.ts,JS/TS,False,False,2025-05-20T11:45:31Z,587.51,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,No specific account data needed for now
+165,ai_implicit,ai,Cursor,Cursor,implicit,deepnoodle-ai/risor,561389689,836,3274692592,dd785d95e4f7bc912afb33eec470146f5de987ed,cmd/risor-lsp/hover.go,Go,False,True,2025-07-29T20:42:26Z,517.14,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we don't traverse into expressions within statements
+This could be enhanced later to find functions assigned to variables"
+166,ai_implicit,ai,Claude,Claude_Code,implicit,jdx/hk,922514152,495,3480946997,eff80ce9ba10214b300fd952f97c9f05dfd6f3c4,src/cli/migrate/pre_commit.rs,Rust,False,False,2025-10-05T11:02:37Z,449.54,REMOVED_FILE_EXISTS,none,0.1429,,"For now, handle the first dependency (most common case)
+Format: package==version or package>=version, etc."
+167,ai_implicit,ai,Claude,Claude_Code,implicit,UfoMiao/zcf,1028832403,3039,3396237727,c528d39ab7794619f26ad987f6843cce4930ba96,tests/unit/utils/installation-manager.test.ts,JS/TS,True,False,2025-09-09T06:19:31Z,475.74,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Simple mock implementation that returns the key
+168,ai_implicit,ai,Claude,Claude_Code,implicit,steveklabnik/rue,996507585,278,3332623566,9b3d92d14edbf027e1f1b260b9eff5b9bd1cf348,crates/rue-codegen/src/linker/tests.rs,Rust,False,False,2025-08-19T02:33:20Z,496.89,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Add a relocation for the call instruction
+Note: The exact API for adding relocations in the object crate may vary
+For now, we'll skip adding relocations in the test object creation
+Real tests would use actual assembled .o files"
+169,ai_implicit,ai,Claude,Claude_Code,implicit,laughingman7743/PyAthena,91921249,484,3283514862,23614fe5aeb5cb18734075b3a0f165aa1d59f120,tests/pyathena/test_converter.py,Python,True,False,2025-08-02T13:45:35Z,513.43,REMOVED_FILE_EXISTS,none,0.1591,,"With the new continue logic, these may return partial results instead of None
+Check if they return None (strict safety) or partial results (lenient approach)
+Temporary debug
+For now, allow either None or dict results"
+170,ai_implicit,ai,Copilot,Copilot,implicit,rustfs/rustfs,722597620,10432,3405724189,fc1564d229f905a91a5b2637f0ec7d9db9f69768,rustfs/src/server/console_test.rs,Rust,True,False,2025-09-13T06:48:14Z,471.72,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Test that console health check can be called
+This test would need a running server to be comprehensive
+For now, we test configuration and startup behavior"
+171,ai_implicit,ai,Copilot,Copilot,implicit,HeroIsUseless/bondma,945371636,150,3344302261,d389748e5fc2c2004c4ed2456ba3e194447e9271,packages/web/components/views/projectView/ProjectImagesTab.tsx,JS/TS,False,False,2025-08-22T07:46:15Z,493.68,REPO_UNAVAILABLE,none,0.0,repo_http_404,"For now, show a placeholder since actual image files aren't uploaded"
+172,ai_implicit,ai,Claude,Claude_Code,implicit,llama-farm/llamafarm,1017038703,564,3275662699,fb2aa7fac7185de10be474e8991b4a8a1f721fde,rag/api.py,Python,False,False,2025-07-30T22:12:59Z,516.07,SURVIVED,exact_substring,1.0,,"This is a simplified version - in a real implementation,
+you might want to fetch documents by ID or sequence"
+173,ai_implicit,ai,Claude,Claude_Code,implicit,doobidoo/mcp-memory-service,908539519,800,3460357417,8df6bdf8796b6b28e4d537466c71c5db30020e05,claude-hooks/utilities/tiered-conversation-monitor.js,JS/TS,False,False,2025-09-27T19:26:21Z,457.19,SURVIVED,exact_substring,1.0,,"This would integrate with more sophisticated NLP if available
+For now, enhance the fast analysis with deeper processing"
+174,ai_implicit,ai,Copilot,Copilot,implicit,zapier/zapier-platform,190495155,441,3351085412,9a9db1819172532c3a0976df015990b14c028df4,packages/cli/src/tests/utils/appendEnv.js,JS/TS,True,False,2025-09-02T07:58:23Z,482.67,SURVIVED,exact_substring,1.0,,"Test the actual appendEnv function indirectly through a simplified version
+that matches the logic we implemented in invoke.js"
+175,ai_implicit,ai,Claude,Claude_Code,implicit,datalayer/jupyter-mcp-server,931366703,728,3538281625,30a22fa1f9a0b2d25430ad8ced4932d15f585f72,tests/test_rtc_mode.py,Python,True,False,2025-10-23T00:46:39Z,431.97,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we'll verify by doing a simple operation"
+176,ai_implicit,ai,Copilot,Copilot,implicit,Voxelum/x-minecraft-launcher,95660324,1176,3483415419,3d5d18ac81f79f6a72f76ab6612e9b1937bd4f2c,xmcl-keystone-ui/src/components/SaveMapRenderer.vue,JS/TS,False,False,2025-10-06T05:53:37Z,448.75,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, we'll create a sample structure to demonstrate
+the rendering capabilities"
+177,ai_implicit,ai,Claude,Claude_Code,implicit,ruvnet/claude-flow,995029641,9318,3458178793,ed68026edfa854fe7776d90abf825f695afc8fca,docs/experimental/computational_verification.py,Python,False,False,2025-09-26T15:52:27Z,458.34,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"This would be a full statistical analysis
+For now, return a placeholder
+GUE prediction"
+178,ai_implicit,ai,Copilot,Copilot,implicit,bmander/graphserver,122162,122,3265259944,ea73394d88dc964fedb0679c85af5d96d359143f,python/src/graphserver/providers/transit/gtfs_parser.py,Python,False,True,2025-07-26T20:01:13Z,520.17,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For simplicity, assume all services are active
+In a real implementation, you would check calendar.txt and calendar_dates.txt"
+179,ai_implicit,ai,Devin,Devin,implicit,disler/single-file-agents,933823024,409,2925357207,29f44c1197af20587a63beded8738a19520384de,codebase-architectures/atomic-composable-architecture/modules/validation.py,Python,False,False,2025-03-17T16:24:06Z,651.32,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Simple regex for email validation
+In a real application, consider using a more comprehensive validation"
+180,ai_implicit,ai,Copilot,Copilot,implicit,SkBlaz/py3plex,93527013,172,3518946840,6d9c5e05a9e67caf01e6a9965e911f80a56b32a4,py3plex/utils.py,Python,False,False,2025-10-16T03:58:26Z,438.83,SURVIVED,exact_substring,1.0,,"Additional validation logic can be added here
+This is a placeholder for future validation enhancements"
+181,ai_implicit,ai,Copilot,Copilot,implicit,machinewrapped/llm-subtrans,617799085,511,3328599408,490d78c19eb1c4ebef9993aa96e7588098dda51e,PySubtitle/demo_architecture.py,Python,False,False,2025-08-18T19:08:51Z,497.2,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Mock implementation - in reality this would parse VTT format
+182,ai_implicit,ai,Cursor,Cursor,implicit,ishaan1013/shadow,1018698329,1377,3236359838,786b5c8578548b7a9f5fc302d30198bccc03568b,apps/frontend/components/demo/terminal.tsx,JS/TS,False,False,2025-07-17T06:41:55Z,529.72,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Echo input for now (remove when backend is connected)
+183,ai_implicit,ai,Copilot,Copilot,implicit,deepmodeling/dpgen,191752255,363,3378332087,7c5856b164caeb275c0d67076b1e1cd679f6c7d3,tests/generator/test_lammps.py,Python,True,False,2025-09-05T00:58:21Z,479.96,SURVIVED,exact_substring,1.0,,"Since validation now happens in arginfo, we would need to test this differently
+For now, test that incomplete D3 config still allows basic operation
+Incomplete but with enable=False"
+184,ai_implicit,ai,Copilot,Copilot,implicit,LF-Decentralized-Trust-labs/gitmesh,1026302654,120,3415367911,721236b4c0ae5eaa46bfe403561dfe1e436acaae,backend/utils/github_utils.py,Python,False,True,2025-09-15T06:38:31Z,469.72,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Since keys are MD5 hashes, we need to check against stored URLs
+This is a simplified approach - in production you might want to store URL->key mapping"
+185,ai_implicit,ai,Copilot,Copilot,implicit,OpenMS/OpenMS,15763403,533,3370033462,73d3083dc0f71c7c1d0b73a1d4477038c0f28dc4,src/openms/source/FORMAT/QuantmsIO.cpp,C/C++,False,False,2025-09-05T12:30:09Z,479.48,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"mz_array - null for now
+intensity_array - null for now"
+186,ai_implicit,ai,Claude,Claude_Code,implicit,INCATools/ontology-access-kit,475072415,154,2908771855,60941f2eb8167bf04108a5454811fae96a8ca605,tests/test_implementations/test_ols.py,Python,True,True,2025-03-11T22:21:15Z,657.07,SURVIVED,exact_substring,1.0,,Skip this test for now
+187,ai_implicit,ai,Copilot,Copilot,implicit,intellectronica/ruler,986861312,1935,3352072520,cce0175c3f4cc78fede0bd92422810d2d78a5a46,tests/unit/core/agent-selection.test.ts,JS/TS,True,False,2025-08-25T15:01:49Z,490.37,SURVIVED,exact_substring,1.0,,Mock implementation
+188,ai_implicit,ai,Copilot,Copilot,implicit,SkBlaz/py3plex,93527013,172,3529515149,04d6b8a7d9b9f43864e3d3a3689dbfad027c891d,.github/workflows/benchmarks.yml,Config/Shell,False,False,2025-10-19T05:52:42Z,435.76,SURVIVED,exact_substring,1.0,,"In production, this would update a badge endpoint"
+189,ai_implicit,ai,Copilot,Copilot,implicit,Z3Prover/z3,32944298,11471,3516923567,6958bf2f01d3348023067b2c3530ce622c31fcb5,src/smt/theory_finite_set.cpp,C/C++,False,False,2025-10-15T12:55:08Z,439.46,REMOVED_FILE_EXISTS,none,0.4286,,"Disequalities could trigger extensionality axioms
+For now, we rely on the final_check to handle this"
+190,ai_implicit,ai,Copilot,Copilot,implicit,unoplatform/uno,132453438,9668,3376260503,57594503b870a2b46837fe2708a1c7b3ca66d04b,src/SamplesApp/UITests.Shared/Windows_UI_Xaml_Controls/TextBlockControl/TextBlock_ClipboardMethods.xaml.cs,C#,False,False,2025-09-09T13:45:47Z,475.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, just move focus away to clear selection
+There's no public method to clear selection on TextBlock"
+191,ai_implicit,ai,Copilot,Copilot,implicit,workadventure/workadventure,252724819,5045,3388016513,ea9d3efa52b0ea93e066cabfd7795eb58d0cbcae,play/tests/front/Utils/PathfindingManager.test.ts,JS/TS,True,False,2025-09-06T07:31:42Z,478.69,SURVIVED,exact_substring,1.0,,"Reset the mock implementation
+Return instance ID"
+192,ai_implicit,ai,Claude,Claude_Code,implicit,ludo-technologies/pyscn,1033244511,886,3328911280,27d7f79a557607350dfb145559e558e3804d2950,service/dead_code_service.go,Go,False,False,2025-08-19T14:09:11Z,496.41,REMOVED_FILE_EXISTS,none,0.1538,,"Skip the main module CFG for now, focus on functions"
+193,ai_implicit,ai,Claude,Claude_Code,implicit,vfarcic/dot-ai,1009892378,151,3294217450,3905148836d240760ecdb0199b42ae87c149c34a,src/tools/organizational-data.ts,JS/TS,False,False,2025-08-05T19:44:58Z,510.18,REMOVED_FILE_EXISTS,none,0.3,,Handle dependencies operations (placeholder for PRD #49)
+194,ai_implicit,ai,Copilot,Copilot,implicit,kesha-antonov/react-native-background-downloader,758378781,135,3373114463,5d0a4395c67afa1cb81e801d9f19fa6f52344e48,__tests__/androidMethodExport.test.js,JS/TS,True,False,2025-09-01T17:52:48Z,483.25,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Note: This test would need to run in a Java environment to actually test reflection
+For now, we document the expected behavior and test the JavaScript interface"
+195,ai_implicit,ai,Copilot,Copilot,implicit,jamdotdev/jam-dev-utilities,825888299,390,3257340836,81f9b5159b440ec2793036c8865ee6fb4b5802a5,components/utils/webp-converter.utils.ts,JS/TS,False,False,2025-07-25T14:08:19Z,521.41,SURVIVED,exact_substring,1.0,,"Note: @squoosh/lib requires Node.js environment.
+For browser compatibility, we'll use a Canvas-based fallback for demonstration.
+In production, this would need server-side integration with @squoosh/lib."
+196,ai_implicit,ai,Claude,Claude_Code,implicit,coleam00/Archon,929121414,13023,3389913430,b1be4f082a5686a7ea76be835169d947b1649869,python/src/server/services/knowledge/knowledge_summary_service.py,Python,False,False,2025-09-12T13:45:18Z,472.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Always active for now
+197,ai_implicit,ai,Cursor,Cursor,implicit,AJaySi/ALwrity,701627142,590,3388060067,c83343633a1600255d0ecea43bb610d760f64ec4,backend/middleware/stability_middleware.py,Python,False,False,2025-09-23T07:08:27Z,461.7,SURVIVED,exact_substring,1.0,,Only cache JSON responses for now
+198,ai_implicit,ai,Copilot,Copilot,implicit,ericschmar/moribito,1041519299,256,3346147849,e39c44143f525d0d6439b10c540748b7cd159c6d,internal/updater/updater.go,Go,False,False,2025-08-22T17:42:07Z,493.26,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Simple string comparison for now - works for semantic versioning
+In a production environment, you'd want to use a proper semver library"
+199,ai_implicit,ai,Cursor,Cursor,implicit,caesar0301/http-sniffer,6952546,191,3217705114,b0d1af058affb7567b581d07a1d73fddfb0889e9,src/main.c,C/C++,False,False,2025-07-10T04:33:34Z,536.81,SURVIVED,exact_substring,1.0,,Initialize logging (using printf for now)
+200,ai_implicit,ai,Claude,Claude_Code,implicit,toolprint/hypertool-mcp,1019203263,122,3287555260,dc03780d99405211bf22503dbc1869bdd96efd55,src/config-manager/index.ts,JS/TS,False,False,2025-08-03T22:00:15Z,512.08,SURVIVED,exact_substring,1.0,,Skip websocket servers as they're not supported yet
+201,human,human,Human,Copilot,implicit,swingerman/ha-dual-smart-thermostat,294037465,192,3288609146,43d8ffed81e890e2da9ce78fdedc3e64379499d4,tests/presets/test_preset_form_organization.py,Python,True,False,2025-09-16T20:02:57Z,468.16,SURVIVED,exact_substring,1.0,,Current implementation ignores heat/cool flag for now; no preset fields
+202,human,human,Human,Copilot,implicit,tu2-atmanand/Task-Board,851500276,243,3488085786,461054bb8b77f41ad6c650f263a607a5cef74abc,src/components/BoardFilters/ViewTaskFilter.ts,JS/TS,False,False,2025-10-10T02:40:07Z,444.89,REMOVED_FILE_EXISTS,none,0.1304,,"--- Interfaces (from focus.md and example HTML) ---
+(Using 'any' for property types for now, will refine based on focus.md property list)"
+203,human,human,Human,Copilot,implicit,expressobits/inventory-system,576719801,643,3285426353,4fb703e8bef4d35f29875a4da36ffb50eacb3458,src/editor/base/custom_properties_editor.cpp,C/C++,False,False,2025-08-05T22:03:03Z,510.08,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Note: In production, you'd get these icons from EditorInterface"
+204,human,human,Human,Copilot,implicit,JioTV-Go/jiotv_go,682418985,578,3285926751,70318777c9c9c20844c4e0d88370f9974f99c3f8,pkg/television/testhelpers.go,Go,False,True,2025-08-02T18:08:07Z,513.24,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"This would contain the actual HTTP request logic, but simplified for testing
+In a real implementation, we'd refactor the Live method to use this helper"
+205,human,human,Human,Copilot,implicit,aztfmod/terraform-provider-azurecaf,248703055,183,3171113463,50a4686e3b11103462d38d4e2fbd511c58d1ca0d,e2e/framework/framework.go,Go,False,False,2025-07-01T09:26:43Z,545.61,SURVIVED,exact_substring,1.0,,"For dev_overrides testing, we'll skip detailed output validation for now
+since we're running terraform directly rather than through terraform-exec
+The main goal is to verify the provider loads and plans successfully"
+206,human,human,Human,Copilot,implicit,AArnott/Nerdbank.MessagePack,879168187,123,3282570405,a0fe278ddf4daa4e4e1854aa6dccc126dd26f55a,src/Nerdbank.MessagePack.SignalR/MessagePackHubProtocol.Reader.cs,C#,False,True,2025-08-03T17:26:03Z,512.27,SURVIVED,exact_substring,1.0,,"GetReturnType throws if invocationId not found, this can be caused by the server canceling a client-result but the client still sending a result
+For now let's ignore the failure and skip parsing the result, server will log that the result wasn't expected anymore and ignore the message
+In the future we may want a CompletionBindingFailureMessage that we can flow to the dispatcher for handling"
+207,human,human,Human,Copilot,implicit,JioTV-Go/jiotv_go,682418985,578,3285926751,ce30e08a82148be7322f5fc6de1339ac98be4d0a,cmd/epg_test.go,Go,True,True,2025-08-02T18:08:07Z,513.24,SURVIVED,exact_substring,1.0,,"This test is more of an integration test as it depends on external APIs.
+A senior developer might mock the epg.GenXMLGz function to isolate the test.
+For now, we will test the file creation and deletion part."
+208,human,human,Human,Copilot,implicit,swingerman/ha-dual-smart-thermostat,294037465,192,3430431723,66d0be97d6332125a06af371245caefed34b8afd,tests/e2e/playwright.config.ts,JS/TS,True,False,2025-09-26T10:12:37Z,458.57,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Use prepared auth state for Home Assistant - disabled for now
+storageState: 'tests/auth/storageState.json'"
+209,human,human,Human,Copilot,implicit,gitbutlerapp/gitbutler,595662105,16924,3532254632,c6559250d9378a1e11f867d3b08f04c0c389ce00,crates/but-graph/tests/graph/init/with_workspace.rs,Rust,True,False,2025-10-22T15:09:14Z,432.37,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"The stack-id could still be found, even though `A` is wrongly marked as outside the workspace.
+Note that the segments are incorrectly assigned to A, which is related to it using the metadata
+and relying on it to be valid. Acceptable for now, what matters is as long as the stack-id is associated."
+210,human,human,Human,Copilot,implicit,deepmodeling/deepmd-kit,114006193,1776,3387102189,012e556c105ae50aafadba2561520887e276b05b,deepmd/tf/model/model.py,Python,False,False,2025-09-18T16:01:04Z,466.33,SURVIVED,exact_substring,1.0,,"spin is not supported yet; also, it's incompatible with dpmodel"
+211,human,human,Human,Copilot,implicit,shader-slang/slang,93882897,4660,3404509944,30297cd1456efc7d2d9f3d7faa0103158f50f0ef,tools/test-server/test-server-main.cpp,C/C++,False,False,2025-09-29T05:27:22Z,455.77,REMOVED_FILE_EXISTS,none,0.1429,,Ignore unknown arguments for now
+212,human,human,Human,Copilot,implicit,aavetis/PRarena,988545158,293,3119031442,224d3dd8f2f1c22cd268323260a67c252a340e4d,collect_data.py,Python,False,False,2025-06-05T20:01:32Z,571.17,SURVIVED,exact_substring,1.0,,"The HTML will be updated by JavaScript automatically when chart-data.json loads
+This is a placeholder for any additional HTML updates needed"
+213,human,human,Human,Copilot,implicit,chaiNNer-org/chaiNNer,404144554,5390,3529541237,11d90f54fe977fbf1b4840176e112b019abd2b5d,backend/src/server.py,Python,False,False,2025-10-23T00:12:51Z,431.99,SURVIVED,exact_substring,1.0,,"Logger will be initialized when AppContext is created
+For now, use a fallback logger"
+214,human,human,Human,Copilot,implicit,JioTV-Go/jiotv_go,682418985,578,3285926751,70318777c9c9c20844c4e0d88370f9974f99c3f8,pkg/utils/testutils.go,Go,False,False,2025-08-02T18:08:07Z,513.24,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Depending on the error, we might still proceed if critical info like refreshToken is available
+For now, we'll attempt to proceed if creds is not nil, or return if it is."
+215,human,human,Human,Copilot,implicit,dotnet/maui,262395224,23019,3337554717,6d1010957d36761ba7572d3166d5d729d04f762e,eng/pipelines/device-tests.yml,Config/Shell,False,False,2025-08-22T11:51:01Z,493.51,SURVIVED,jaccard,0.8462,,Ignore for now API25 and API28 since the runs's are not stable
+216,human,human,Human,Copilot,implicit,Cosmian/kms,639096103,228,3348457992,e0124546d63141c3233188a5e41788471b2521d1,crate/kmip/src/kmip_1_4/kmip_operations.rs,Rust,False,False,2025-09-01T09:07:48Z,483.62,SURVIVED,exact_substring,1.0,,"The Unique Identifier of the Managed
+Cryptographic Object that is the key to
+use for the signature operation. If
+omitted, then the ID Placeholder value
+SHALL be used by the server as the
+Unique Identifier"
+217,human,human,Human,Copilot,implicit,manusa/electronim,229296794,239,3368694271,9aafab83c77f92ff5f7f13f74bb554829dffe41c,src/components/button.mjs,JS/TS,False,False,2025-09-01T05:59:30Z,483.75,SURVIVED,exact_substring,1.0,,Not implemented yet
+218,human,human,Human,Copilot,implicit,expressobits/inventory-system,576719801,643,3285426353,4fb703e8bef4d35f29875a4da36ffb50eacb3458,src/editor/craft_station_types_editor.cpp,C/C++,False,False,2025-08-05T22:03:03Z,510.08,SURVIVED,exact_substring,1.0,,Note: In production this would get the actual theme icon
+219,human,human,Human,Copilot,implicit,SwitchbackTech/compass,697487642,198,3443158503,65be3c148592f6920121f0daf73bf43e673617e9,packages/web/src/views/Forms/ActionsMenu/ActionsMenu.test.tsx,JS/TS,True,False,2025-09-23T16:44:14Z,461.3,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Mock implementation that handles our dense array mapping
+220,human,human,Human,Copilot,implicit,clerk/javascript,438331492,1593,3423879434,4c3be886156bfd0e79285710501b0b63cc737b67,packages/clerk-js/src/ui/utils/vitest/mockHelpers.ts,JS/TS,False,False,2025-09-19T13:39:42Z,465.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Removing vi.Mock type for now, relying on inference"
+221,human,human,Human,Copilot,implicit,SwitchbackTech/compass,697487642,198,3388394754,0797de53613be7a071bf7df32aa59a6cd1b20fa0,packages/web/src/components/Onboarding/steps/SetReminder.tsx,JS/TS,False,True,2025-09-07T02:24:05Z,477.9,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Set initial placeholder value in localStorage on mount
+222,human,human,Human,Copilot,implicit,tu2-atmanand/Task-Board,851500276,243,3488085786,461054bb8b77f41ad6c650f263a607a5cef74abc,src/components/BoardFilters/ViewTaskFilter.ts,JS/TS,False,False,2025-10-10T02:40:07Z,444.89,SURVIVED,exact_substring,1.0,,"If input is hidden, value should be undefined as per toggleValueInputVisibility
+This part might need re-evaluation of logic if filterData.value should be set here.
+For now, assuming toggleValueInputVisibility handles setting filterData.value correctly."
+223,human,human,Human,Copilot,implicit,swingerman/ha-dual-smart-thermostat,294037465,192,3430431723,559d47cf182b03aead4e5117e85c88fbba4978d7,tests/e2e/playwright/setup.ts,JS/TS,True,True,2025-09-26T10:12:37Z,458.57,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Skip features configuration (use defaults)
+This step typically has checkboxes for optional features
+For now, we'll just use the default values"
+224,human,human,Human,Devin,implicit,faros-ai/airbyte-connectors,392768635,122,3071234740,613e3d7e1738a30cff8ba935a107a8bb79bfa89f,sources/gitlab-source/src/index.ts,JS/TS,False,True,2025-05-20T15:56:29Z,587.34,REPO_UNAVAILABLE,none,0.0,repo_http_404,Not needed yet for the basic implementation
+225,human,human,Human,Copilot,implicit,glu-lang/glu,819382673,105,3226760222,47ddec00bab76f893b7ecd4f5a99d3f06e64a330,lib/Sema/ConversionVisitor.cpp,C/C++,False,False,2025-07-14T11:47:56Z,532.51,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, only allow compatible pointee types (including type
+variables)"
+226,human,human,Human,Copilot,implicit,Cosmian/kms,639096103,228,3348457992,e0124546d63141c3233188a5e41788471b2521d1,crate/server/src/core/operations/signature_verify.rs,Rust,False,False,2025-09-01T09:07:48Z,483.62,REMOVED_FILE_EXISTS,none,0.1111,,Data recovery not implemented yet
+227,human,human,Human,Copilot,implicit,mixcore/mix.core,144754986,871,3370007098,b67da371a9723ca69c0ad09504b85f249624d129,src/platform/mix.database/EntityConfigurations/Converters/EncryptedStringConverter.cs,C#,False,False,2025-09-03T06:56:34Z,481.71,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"<summary>
+A basic string encryption converter for Entity Framework Core.
+Note: This is a simplified implementation. In production, use a proper key management system.
+</summary>"
+228,human,human,Human,Copilot,implicit,microsoft/vscode,41881900,177930,3183823976,ccb8fd63a09d95a20f111f3078ddd4810ef10071,src/vs/workbench/contrib/chat/electron-browser/tools/fetchPageTool.ts,JS/TS,False,False,2025-06-29T17:37:07Z,547.27,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For binary files, return a message indicating they're not supported
+We do this for now until the tools that leverage this internal tool can support binary content"
+229,human,human,Human,Copilot,implicit,PrairieLearn/PrairieLearn,20046997,408,3507853858,3e57873d5201c3d28345fc34b2d0ab2cd396e333,apps/prairielearn/src/lib/workspace.ts,JS/TS,False,False,2025-10-22T22:12:35Z,432.07,SURVIVED,exact_substring,1.0,,"Validate mode if provided. We're open to supporting other modes in the future,
+but for now we're keeping things simple and consistent with the file permissions
+that we'd get from reading Git-tracked files off disk, as Git doesn't track
+permission bits other than the executable bit."
+230,human,human,Human,Copilot,implicit,expressobits/inventory-system,576719801,643,3285426353,4fb703e8bef4d35f29875a4da36ffb50eacb3458,src/editor/item_categories_editor.cpp,C/C++,False,False,2025-08-05T22:03:03Z,510.08,SURVIVED,exact_substring,1.0,,Note: In production this would get the actual theme icon
+231,human,human,Human,Google_Jules,implicit,nyx-space/nyx,115235540,382,3241773424,525ec09ea7763b983ac8eb9ab09999e3e93edc31,src/tools/lambert/izzo.rs,Rust,False,False,2025-07-21T02:16:51Z,525.9,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Always assume prograde for now
+232,human,human,Human,Devin,implicit,onlook-dev/onlook,820087727,23002,3067228631,1169ed7e07b8870c7cf2a7a2719b6c4e55ac9926,apps/web/client/src/app/project/[id]/_components/top-bar/index.tsx,JS/TS,False,False,2025-05-16T20:02:40Z,591.16,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Hide version history for now
+<TooltipContent side=""bottom"">"
+233,human,human,Human,Copilot,implicit,NVIDIA/cccl,296416761,1987,3342212189,22656c18c9206050f4edbf3ab1d2a6ff7d1b53f0,python/cuda_cccl/tests/parallel/examples/scan/ema_example.py,Python,True,False,2025-09-05T00:09:38Z,479.99,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Closed form solution could be computed using inclusive_scan,
+except naive implementation suffers from underflow/overflow
+problem for long sequences."
+234,human,human,Human,Copilot,implicit,dotnet/maui,262395224,23019,3189891999,50b9fd02e4d2d39bf9e96af489864aaf2149336e,src/Controls/src/Core/SafeAreaElement.cs,C#,False,True,2025-07-28T14:01:30Z,518.42,SURVIVED,exact_substring,1.0,,"Always pad so content doesn't go under the keyboard
+For now, treat this as obeying safe area"
+235,human,human,Human,Copilot,implicit,SwitchbackTech/compass,697487642,198,3443158503,65be3c148592f6920121f0daf73bf43e673617e9,packages/web/src/views/Forms/ActionsMenu/ActionsMenu.test.tsx,JS/TS,True,False,2025-09-23T16:44:14Z,461.3,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"In a real implementation, this would show the menu
+Since we're mocking FloatingUI, we can't test the actual menu rendering
+but we can test that the trigger has the correct attributes"
+236,human,human,Human,Copilot,implicit,tu2-atmanand/Task-Board,851500276,243,3488085786,461054bb8b77f41ad6c650f263a607a5cef74abc,src/components/BoardFilters/ViewTaskFilter.ts,JS/TS,False,False,2025-10-10T02:40:07Z,444.89,SURVIVED,exact_substring,1.0,,Drag Handle - kept as custom SVG for now
+237,human,human,Human,Devin,implicit,liam-hq/liam,839216423,4374,3152681524,29a50322e8450670072a8db4bcd0aa79aa63f7a8,frontend/internal-packages/agent/src/chat/workflow/nodes/validateSchemaNode.ts,JS/TS,False,False,2025-06-18T08:40:37Z,558.64,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, pass through the state unchanged (assuming validation passes)
+Future implementation will execute DML and validate results"
+238,human,human,Human,Copilot,implicit,gitbutlerapp/gitbutler,595662105,16924,3386128177,41ae11f80b2efe203d75a1740ec9aaf81740a69c,apps/desktop/cypress/e2e/support/mock/backend.ts,JS/TS,False,False,2025-09-05T12:44:25Z,479.47,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Do nothing for now
+239,human,human,Human,Copilot,implicit,dotnet/maui,262395224,23019,3189891999,50b9fd02e4d2d39bf9e96af489864aaf2149336e,src/Controls/src/Core/SafeAreaElement.cs,C#,False,True,2025-07-28T14:01:30Z,518.42,SURVIVED,exact_substring,1.0,,"Content flows under keyboard but stays out of top and bottom bars and notch
+For now, treat this as obeying safe area (can be enhanced later for keyboard-specific behavior)"
+240,human,human,Human,Copilot,implicit,mixcore/mix.core,144754986,871,3370007098,b67da371a9723ca69c0ad09504b85f249624d129,src/platform/mix.database/EntityConfigurations/Converters/EncryptedStringConverter.cs,C#,False,False,2025-09-03T06:56:34Z,481.71,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, return a simple base64 decoding as a placeholder
+In production, this should use proper decryption"
+241,human,human,Human,Devin,implicit,dcSpark/shinkai-local-ai-agents,685141528,379,2974666353,a55658fed2247cc549c1862a496ba50012260890,apps/shinkai-desktop/src-tauri/src/commands/mcp_clients_install.rs,Rust,False,False,2025-04-08T04:11:01Z,629.83,SURVIVED,exact_substring,1.0,,"Convert the error to the expected type if needed, or handle appropriately.
+For now, let's proceed, but ideally, the error types might need alignment.
+We map the error here just to satisfy the type checker if kill_claude_process returns its own error.
+If kill_process_by_name logs but doesn't return Result, this map_err might be simpler."
+242,human,human,Human,Copilot,implicit,github-copilot-resources/copilot-metrics-viewer,732798198,551,3216781302,75105b997ea7c8912bf2f1885e2939ab2244eac0,server/api/seats.ts,JS/TS,False,True,2025-08-09T05:57:02Z,506.75,REMOVED_FILE_EXISTS,none,0.2857,,"Fetch all members of a team (org team scope) handling GitHub API pagination.
+For now this is limited to organization team scopes. Enterprise team member
+listing requires resolving the parent organization; that enhancement can be
+added later if needed."
+243,human,human,Human,Copilot,implicit,chaiNNer-org/chaiNNer,404144554,5390,3529541237,11d90f54fe977fbf1b4840176e112b019abd2b5d,backend/src/server_host.py,Python,False,False,2025-10-23T00:12:51Z,431.99,SURVIVED,exact_substring,1.0,,"Logger will be initialized when AppContext is created
+For now, use a fallback logger"
+244,human,human,Human,Devin,implicit,liam-hq/liam,839216423,4374,3013906937,7b6468f58757b676c76e04b9c5d5d64f092a70f0,frontend/apps/app/features/migrations/pages/MigrationsListPage/MigrationsListPage.tsx,JS/TS,False,False,2025-04-25T08:13:43Z,612.66,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Note: In a real implementation, we would use the branchOrCommit parameter to filter migrations"
+245,human,human,Human,Copilot,implicit,mixcore/mix.core,144754986,871,3370007098,b67da371a9723ca69c0ad09504b85f249624d129,src/platform/mix.database/EntityConfigurations/Converters/EncryptedStringConverter.cs,C#,False,False,2025-09-03T06:56:34Z,481.71,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"For now, return a simple base64 encoding as a placeholder
+In production, this should use proper encryption"
+246,human,human,Human,Copilot,implicit,codeceptjs/CodeceptJS,46641250,4191,3349526306,95f455ea78e9908ad4108cb0c404950fa3b21b03,lib/plugin/htmlReporter.js,JS/TS,False,False,2025-08-26T10:36:49Z,489.56,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,Keep original artifacts for now
+247,human,human,Human,Devin,implicit,liam-hq/liam,839216423,4374,3013906937,7b6468f58757b676c76e04b9c5d5d64f092a70f0,frontend/apps/app/features/migrations/pages/MigrationsListPage/MigrationsListPage.tsx,JS/TS,False,False,2025-04-25T08:13:43Z,612.66,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Get PRs related to the repository and fetch migrations related to those PRs
+Note: We're not filtering by branch here as the database doesn't store branch information directly
+In a real implementation, we would need to fetch PRs associated with the specific branch"
+248,human,human,Human,Copilot,implicit,zfit/zfit,126311570,195,3192728541,ada161aedba5df5ad99a37ba4f3db2001de70fef,tests/cli/test_plotting_extended.py,Python,True,False,2025-07-08T18:29:48Z,538.23,SURVIVED,exact_substring,1.0,,"For now, just verify we can access the components without plotting them individually
+Individual component plotting without data has initialization issues"
+249,human,human,Human,Devin,implicit,pdfme/pdfme,398753576,3713,3177500762,4a2c0511cd9f6a3856c346292bbb8fb91049490d,packages/pdf-lib/__tests__/api/PDFDocument.spec.ts,JS/TS,True,False,2025-06-26T09:30:05Z,550.6,SURVIVED,exact_substring,1.0,,"Had to remove this file due to DMCA complaint, so commented this line out
+along with the 2 tests that depend on it. Would be nice to find a new file
+that we could drop in here, but the tests are for non-critical functionality,
+so this solution is okay for now.
+const oldEncryptedPdfBytes2 = fs.readFileSync('pdf_specification.pdf');"
+250,human,human,Human,Devin,explicit,stack-auth/stack-auth,764642350,6372,2941522531,30106d2ef8a41de22b95ab637b021570b9b1dc16,apps/e2e/tests/backend/endpoints/api/v1/project-permissions.test.ts,JS/TS,True,False,2025-04-04T01:41:32Z,633.93,SURVIVED,exact_substring,1.0,,TODO: P2002 postgres codes should automatically be converted into duplicate key error
+251,human,human,Human,Copilot,explicit,s3s-project/s3s,584824712,216,3285890880,45e46e6cf98130d6bef01e509112cf87cb369eac,crates/s3s-e2e/src/basic.rs,Rust,False,False,2025-08-02T16:34:40Z,513.31,SURVIVED,exact_substring,1.0,,"FIXME: s3s-fs does not return correct content type
+// Check content type if supported
+if let Some(content_type) = head_resp.content_type() {
+assert_eq!(content_type, ""text/plain"");
+}"
+252,human,human,Human,Copilot,explicit,semaphoreui/semaphore,23267883,12701,3377350314,0f1daf2e6740043b17f2c8fb1f684b87bfd1ae0f,services/tasks/LocalJob.go,Go,False,False,2025-09-21T16:17:37Z,463.32,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: is this the correct place to do?
+253,human,human,Human,Copilot,explicit,Josverl/micropython-stubs,304969957,256,3528645424,ad9cb2b8dc58f92937f10b7992ea16c063d52dca,tools/board_compare/frontend/main.py,Python,False,False,2025-10-20T21:55:46Z,434.09,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"FIXME: Why does in not work ?
+is_deprecated =str(module['name']) in U_MODULES"
+254,human,human,Human,Devin,explicit,airbytehq/airbyte,283046497,19888,2952984765,cceb3a05acb772bb3b8639b1ceb5b32dba23d171,airbyte-integrations/connectors/source-box-data-extract/source_box_data_extract/source.py,Python,False,False,2025-03-27T14:17:14Z,641.4,REMOVED_FILE_EXISTS,none,0.1273,,"def request_params(
+self, stream_state: Mapping[str, Any], stream_slice: Mapping[str, any] = None, next_page_token: Mapping[str, Any] = None
+) -> MutableMapping[str, Any]:
+""""""
+TODO: Override this method to define any query parameters to be set. Remove this method if you don't need to define request params.
+Usually contains common params e.g. pagination size etc.
+""""""
+return {}"
+255,human,human,Human,Copilot,explicit,microsoft/testfx,65080725,951,3267135504,68d8dd8115fab01d8962be447a19f0f34fa93ceb,src/Analyzers/MSTest.Analyzers/AssertThrowsShouldContainSingleStatementAnalyzer.cs,C#,False,False,2025-07-30T10:53:31Z,516.55,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"Skip implicit return/labeled operations.
+Implicit returns don't represent user code.
+Implicit labeled operations seem to be created for lambdas only under VB. But we don't do a language check.
+TODO: Should we bail-out for any implicit operation?"
+256,human,human,Human,Copilot,explicit,gui-cs/Terminal.Gui,113807330,10381,3549742226,f873e14634d658a84e019f75fb5ba5527fedbf1a,Terminal.Gui/App/ApplicationImpl.cs,C#,False,False,2025-10-25T14:48:26Z,429.38,REMOVED_FILE_EXISTS,none,0.1429,,TODO: Create an IViewHierarchy that encapsulates Top and TopLevels and LayoutAndDraw
+257,human,human,Human,Devin,explicit,Cap-go/capgo,442321089,169,2909061542,8b501c67918d5b496d6261bc1a85a0d6a6356344,vitest.config.ts,JS/TS,False,False,2025-03-12T21:52:20Z,656.09,REMOVED_FILE_EXISTS,none,0.2,,"environment: 'node', // TODO: switch to bun to see if warning remove"
+258,human,human,Human,Copilot,explicit,gitbutlerapp/gitbutler,595662105,16924,3386133986,8af192d5cdd6cc6d3efe0288b8e4d6aa9b2e2a30,crates/gitbutler-repo/src/hooks.rs,Rust,False,False,2025-09-05T13:22:24Z,479.44,SURVIVED,exact_key_substring,1.0,,"TODO: double-check this with what should happen according to Git; contribute to `git2-hooks` possibly.
+Since git2-hooks doesn't support pre-push yet, we implement it ourselves
+following the same pattern as the existing hooks
+Use `oid` and `remote_tracking_branch` to deduce the refspec information. Note that this isn't general, but should
+work for us."
+259,human,human,Human,Copilot,explicit,clerk/javascript,438331492,1593,3423879434,b955119c68f0ff6a72f7129992e966a0dd3b7b97,packages/clerk-js/src/ui/components/OrganizationProfile/__tests__/OrganizationGeneralPage.spec.tsx,JS/TS,True,False,2025-09-19T13:39:42Z,465.43,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: investigate why this test is failing in vitest
+260,human,human,Human,Copilot,explicit,codeceptjs/CodeceptJS,46641250,4191,3337699469,8f3c12bf61889a954dde65ce724d2c89785502d8,test/helper/webapi.js,JS/TS,True,False,2025-08-21T08:52:49Z,494.63,REMOVED_FILE_EXISTS,none,0.0909,,TODO Chrome popup causes problems with TestCafe
+261,human,human,Human,Devin,explicit,airbytehq/airbyte,283046497,19888,2952984765,843efec8ef5d1ce038f536d9d9aa61dd872da67f,airbyte-integrations/connectors/source-box-file-text/integration_tests/acceptance.py,Python,False,False,2025-03-27T14:17:14Z,641.4,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: setup test dependencies if needed. otherwise remove the TODO comments
+262,human,human,Human,Devin,explicit,different-ai/zero-finance,883825890,130,2767891481,1304dd3af924bbc4a9ceec189b5685d7309b46f6,packages/request-invoice-web/.next/server/chunks/[turbopack]_runtime.js,JS/TS,False,False,2025-01-03T19:15:32Z,724.2,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO(alexkirsz) This can happen when a client-side module tries to load
+an external module we don't provide a shim for (e.g. querystring, url).
+For now, we fail semi-silently, but in the future this should be a
+compilation error."
+263,human,human,Human,Copilot,explicit,masslight/ottehr,694347760,241,3361288846,1de6501c577ae8b58e060fb0cea0e4679483428e,apps/ehr/src/features/external-labs/components/details/FinalCardView.tsx,JS/TS,False,False,2025-09-10T15:31:16Z,474.35,SURVIVED,exact_substring,1.0,,"todo later, this function is pretty much duplicated from /external-labs/pages/UnsolicitedResultsMatch.tsx
+we should deduplicate"
+264,human,human,Human,Copilot,explicit,DaveSkender/Stock.Indicators,230706417,1135,3501384104,aba39ba547db2aaf0ce48ae57b92fb92973c0a36,tests/indicators/_common/StreamHub/StreamHub.CacheMgmt.Tests.cs,C#,True,False,2025-10-11T23:50:38Z,443.01,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: double-check that this floating point issue is a problem.
+Double has 15-17 points of precision (13 decimal places for hundreds values)
+https://learn.microsoft.com/dotnet/api/system.double"
+265,human,human,Human,Copilot,explicit,NVIDIA/cuda-python,381173759,3014,3339191764,6325eb811f3d710bd482cef27feb89408f2a861b,.github/workflows/test-wheel-windows.yml,Config/Shell,False,False,2025-08-21T01:13:21Z,494.95,REMOVED_FILE_EXISTS,none,0.0588,,TODO: use setup-proxy-cache once we have self-hosted Windows runners
+266,human,human,Human,Copilot,explicit,ProvableHQ/snarkVM,247216177,1142,3387679193,933c5a115f444ee95858e25d032643416b230815,.cargo/audit.toml,Config/Shell,False,False,2025-09-16T17:01:47Z,468.29,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO find a suitable replacement for fxhash.
+267,human,human,Human,Copilot,explicit,masslight/ottehr,694347760,241,3361282589,673ee62db0b9f9a2e46dadf232e8134944493d04,apps/ehr/src/features/css-module/components/generic-notes-list/hooks/useChartDataCacheKey.ts,JS/TS,False,False,2025-09-11T08:21:41Z,473.65,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,todo: check
+268,human,human,Human,Copilot,explicit,manusa/electronim,229296794,239,3368694271,0311ffb7f092df1a5c1a36f80dae738be561a68b,src/main/__tests__/global-listeners.test.js,JS/TS,True,False,2025-09-01T05:59:30Z,483.75,SURVIVED,exact_substring,1.0,,"eslint-disable-next-line no-warning-comments
+TODO: We'll need a blackbox test
+When"
+269,human,human,Human,Copilot,explicit,bikeshaving/crank,206439707,2744,3219254404,828435122e9036a477332a7c83131c2ca00ef3b7,test/rearranging.tsx,JS/TS,True,False,2025-07-10T22:03:24Z,536.08,REMOVED_FILE_EXISTS,none,0.0,,TODO: unskip or delete this test
+270,human,human,Human,Copilot,explicit,FluidSynth/fluidsynth,95304991,2189,3466177693,dfcce35b041c36fb6d6dc74f4a4b9eb2dbeea25f,src/synth/fluid_chan.c,C/C++,False,False,2025-10-04T09:50:04Z,450.59,SURVIVED,exact_key_substring,1.0,,"Apply a similar scaling hack as SpessaSynth to fix Descent Game08, it's unclear why exactly
+https://github.com/spessasus/spessasynth_core/blob/0b2d44f48065d3d6bbca24a1d40223b1255dab00/src/synthesizer/audio_engine/engine_methods/portamento_time.ts#L84-L86"
+271,human,human,Human,Copilot,explicit,Redth/ZXing.Net.Maui,393389928,533,3498096070,2cf26c956bc8cb33c55590a50ceaf43eff9fc2e2,ZXing.Net.MAUI/CameraViewHandler.cs,C#,False,False,2025-10-20T08:00:29Z,434.67,SURVIVED,exact_substring,1.0,,"TODO: duplicated in CameraBarcodeReaderViewHandler, we should fix that"
+272,human,human,Human,Copilot,explicit,ydb-platform/ydb,456549280,4604,3282524523,35831cd5032d91ad60df0e889510b63e73bff492,ydb/library/actors/http/http_proxy_outgoing.cpp,C/C++,False,False,2025-08-04T05:09:17Z,511.79,SURVIVED,exact_substring,1.0,,TODO(xenoxeno): reply with error on data chunk
+273,human,human,Human,Devin,explicit,different-ai/zero-finance,883825890,130,2767891481,1304dd3af924bbc4a9ceec189b5685d7309b46f6,packages/request-invoice-web/.next/server/chunks/ssr/[turbopack]_runtime.js,JS/TS,False,False,2025-01-03T19:15:32Z,724.2,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: Use vm.runInThisContext once our minimal supported Node.js version includes https://github.com/nodejs/node/pull/52153
+eslint-disable-next-line no-eval -- Can't use vm.runInThisContext due to https://github.com/nodejs/node/issues/52102"
+274,human,human,Human,Copilot,explicit,ltwlf/json-diff-ts,224980941,158,3291898551,89dccc61759688665f3406ea4dec746fefd08a8e,tests/jsonDiff.test.ts,JS/TS,True,False,2025-08-08T08:28:42Z,507.65,SURVIVED,exact_substring,1.0,,banana should be removed and blueberry added
+275,human,human,Human,Devin,explicit,OneKeyHQ/app-monorepo,430749584,2074,2886897797,f986d986e6e6a8675c6bcf0a285b9d5cba8269e8,packages/kit/src/components/ChangeHistoryDialog/ChangeHistoryDialog.tsx,JS/TS,False,False,2025-03-04T14:14:02Z,664.41,REMOVED_FILE_EXISTS,none,0.0,,TODO scrollable
+276,human,human,Human,Copilot,explicit,manusa/electronim,229296794,239,3374325806,75202765838ff35b7e852c24d77a03a2b3076726,src/base-window/keyboard-shortcuts.js,JS/TS,False,False,2025-09-29T07:56:55Z,455.67,SURVIVED,exact_substring,1.0,,"eslint-disable-next-line no-warning-comments
+TODO: For legacy reasons cmd+1-9 needs to be supported when key is not set in macOS"
+277,human,human,Human,Copilot,explicit,dotnet/aspire,696529789,4948,3168487570,1b8c61df184d9b2680caf514f317b0f1a641367d,src/Aspire.Cli/Commands/BaseCommand.cs,C#,False,False,2025-07-01T06:57:57Z,545.71,REMOVED_FILE_EXISTS,none,0.1176,,TODO: SDK install goes here in the future.
+278,human,human,Human,Devin,explicit,different-ai/zero-finance,883825890,130,2767891481,1304dd3af924bbc4a9ceec189b5685d7309b46f6,packages/request-invoice-web/.next/server/chunks/ssr/[turbopack]_runtime.js,JS/TS,False,False,2025-01-03T19:15:32Z,724.2,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO(alexkirsz) This can happen when a client-side module tries to load
+an external module we don't provide a shim for (e.g. querystring, url).
+For now, we fail semi-silently, but in the future this should be a
+compilation error."
+279,human,human,Human,Copilot,explicit,oxc-project/tsgolint,1019340578,750,3312277722,8030323765963ab60ac7ba8cf662b9ca61152efb,.golangci.yml,Config/Shell,False,False,2025-08-15T05:38:57Z,500.76,REMOVED_FILE_EXISTS,none,0.5,,- musttag # TODO
+280,human,human,Human,Devin,explicit,pdfme/pdfme,398753576,3713,3177500762,4a2c0511cd9f6a3856c346292bbb8fb91049490d,packages/pdf-lib/__tests__/api/form/PDFForm.spec.ts,JS/TS,True,False,2025-06-26T09:30:05Z,550.6,SURVIVED,exact_substring,1.0,,"TODO: Add method to remove APs and use `NeedsAppearances`? How would this
+work with RadioGroups? Just set the APs to `null`but keep the keys?"
+281,human,human,Human,Copilot,explicit,vitejs/vite-plugin-react,573411360,920,3491523737,e80ef8ea18ed0684fffebd3da1c8dba2632929c8,packages/plugin-rsc/src/transforms/cjs.ts,JS/TS,False,False,2025-10-08T00:45:19Z,446.97,SURVIVED,exact_substring,1.0,,"TODO:
+replacing require(""xxx"") into import(""xxx"") affects Vite's resolution."
+282,human,human,Human,Copilot,explicit,gui-cs/Terminal.Gui,113807330,10381,3549742226,3d4d2e5222cca45782ef6f44ca28617719560651,Terminal.Gui/App/Application.Initialization.cs,C#,False,False,2025-10-25T14:48:26Z,429.38,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: Add to IApplication
+<summary>Gets of list of <see cref=""IConsoleDriver""/> types and type names that are available.</summary>
+<returns></returns>"
+283,human,human,Human,Devin,explicit,theopenco/llmgateway,965250949,591,3100264490,24cb56165431d5c7f0cd1c9c883bc8aed008ae73,packages/db/src/schema.ts,JS/TS,False,False,2025-05-29T16:57:00Z,578.29,REMOVED_FILE_EXISTS,none,0.0,,TODO adapt
+284,human,human,Human,Devin,explicit,airbytehq/airbyte,283046497,19888,2952984765,cceb3a05acb772bb3b8639b1ceb5b32dba23d171,airbyte-integrations/connectors/source-box-data-extract/source_box_data_extract/source.py,Python,False,False,2025-03-27T14:17:14Z,641.4,REMOVED_FILE_EXISTS,none,0.1579,,"def stream_slices(self, stream_state: Mapping[str, Any] = None, **kwargs) -> Iterable[Optional[Mapping[str, any]]]:
+""""""
+TODO: Optionally override this method to define this stream's slices. If slicing is not needed, delete this method."
+285,human,human,Human,Google_Jules,explicit,Growstuff/growstuff,5337437,452,3400159792,9c452ee53ece1afa54e91e8d48bd53c841149e0d,app/resources/api/v1/crop_resource.rb,Other,False,False,2025-09-10T10:20:07Z,474.57,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Re-evaluate this later
+286,human,human,Human,Copilot,explicit,masslight/ottehr,694347760,241,3361288846,1de6501c577ae8b58e060fb0cea0e4679483428e,apps/ehr/src/features/external-labs/pages/UnsolicitedResultsReview.tsx,JS/TS,False,False,2025-09-10T15:31:16Z,474.35,SURVIVED,exact_substring,1.0,,todo somehow this needs to select the lab tab
+287,human,human,Human,Copilot,explicit,opencast/opencast,115198687,461,3429070059,e7d49248208e24de9a2b387600cb4f65692ec2c0,modules/editor-service/src/main/java/org/opencastproject/editor/EditorServiceImpl.java,JVM,False,False,2025-09-26T17:58:27Z,458.25,SURVIVED,exact_substring,1.0,,TODO: Figure out which flavor new subtitles from the editor should have
+288,human,human,Human,Copilot,explicit,oxc-project/tsgolint,1019340578,750,3312277722,8030323765963ab60ac7ba8cf662b9ca61152efb,.golangci.yml,Config/Shell,False,False,2025-08-15T05:38:57Z,500.76,SURVIVED,raw_file_substring,1.0,,"- unparam # TODO
+- unused # TODO"
+289,human,human,Human,Copilot,explicit,db-ux-design-system/core-web,567307948,104,3335501111,51f3cd5a7fc43d0537cdfc67aa0ecf78228c5938,packages/foundations/scss/icons/_icon-helpers.scss,Other,False,False,2025-10-13T08:39:23Z,441.64,SURVIVED,jaccard,0.9333,,"TODO: remove the @support wrapper as soon as we drop our partly-support for Firefox < version 128 (Enterprise ESR / Extended Support Release; expected to end in 2026, March / https://whattrainisitnow.com/calendar/)"
+290,human,human,Human,Copilot,explicit,gui-cs/Terminal.Gui,113807330,10381,3549742226,3d4d2e5222cca45782ef6f44ca28617719560651,Terminal.Gui/App/Application.Initialization.cs,C#,False,False,2025-10-25T14:48:26Z,429.38,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,"TODO: Add to IApplicationLifecycle
+<summary>
+Initializes a new instance of a Terminal.Gui Application. <see cref=""Shutdown""/> must be called when the
+application is closing.
+</summary>"
+291,human,human,Human,Copilot,explicit,vitejs/vite,257485422,76185,3259102188,3ade7d9a67f405338122475c8b4417b3ded47423,playground/hmr/prune/dep1.js,JS/TS,False,False,2025-09-22T12:35:09Z,462.48,REMOVED_FILE_EXISTS,none,0.0,,"TODO: https://github.com/vitejs/vite/issues/20781
+currently we need one more `import` in this module
+to trigger prune for depending module `dep2.js` since
+the prune event logic is skipped when `es-module-lexer`
+detects `imports.length === 0`"
+292,human,human,Human,Copilot,explicit,DaveSkender/Stock.Indicators,230706417,1135,3501384104,eba87e64ce02e86927e93234dab6c45aedb4265a,tests/indicators/_testdata/TestData.Utilities.cs,C#,True,False,2025-10-11T23:50:38Z,443.01,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: use or lose this extension
+293,human,human,Human,Devin,explicit,lightdash/lightdash,349372179,5295,2804519530,0ae7808d32872ced6ac3a904b22ddeefe2412bbb,packages/backend/src/dbt/dbtCliClient.ts,JS/TS,False,False,2025-01-23T15:03:29Z,704.37,SURVIVED,exact_substring,1.0,,TODO parse ExecaError
+294,human,human,Human,Copilot,explicit,DaveSkender/Stock.Indicators,230706417,1135,3226265972,ac85100effd92d459137669f709b53edae42ad3c,tests/indicators/_common/Catalog/CatalogEntryTests.cs,C#,True,False,2025-07-17T06:54:28Z,529.71,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: figure out how to do this without coding in special cases
+295,human,human,Human,Copilot,explicit,lichess-org/berserk,624003283,139,3299693331,8b25b400f8cf499ac51c63ae8218f9f56fc34c47,berserk/__init__.py,Python,False,False,2025-08-07T17:21:36Z,508.28,SURVIVED,exact_substring,1.0,,FIXME how to retrieve it from berserk_metadata?
+296,human,human,Human,Devin,explicit,stack-auth/stack-auth,764642350,6372,2941522531,30106d2ef8a41de22b95ab637b021570b9b1dc16,apps/e2e/tests/backend/endpoints/api/v1/team-permissions.test.ts,JS/TS,True,False,2025-04-04T01:41:32Z,633.93,SURVIVED,exact_substring,1.0,,TODO: P2002 postgres codes should automatically be converted into duplicate key error
+297,human,human,Human,Copilot,explicit,nanvix/nanvix,11183126,182,3326744082,2ab7a8e62f9379d768a8e1806c10bc372fb0e143,scripts/build-cloud-hypervisor.sh,Config/Shell,False,False,2025-08-17T15:31:29Z,498.35,FILE_DELETED_OR_RENAMED,none,0.0,file_http_404,TODO: Investigate if we need to add `apt remove -y --purge snapd pollinate` to the script below.
+298,human,human,Human,Copilot,explicit,dotnet/aspire,696529789,4948,3416095127,0461b102431fc4f59438da6d85c8165a1cbc36fb,src/Aspire.Cli/Commands/RunCommand.cs,C#,False,True,2025-09-17T11:36:39Z,467.52,REMOVED_FILE_EXISTS,none,0.1642,,"TODO:  This is just fallback behavior for now. We need to decide on whether we
+want to treat the lack of a apphost.run.json as an error or whether we
+want to somehow manage this information in .aspire/settings.json and how
+this might work in polyglot scenarios. For the preview of this feature
+I'm not over investing too much time in this :)"
+299,human,human,Human,Copilot,explicit,altair-graphql/altair,86188653,5350,3451933604,e1b88c0f4fc19d441c57af91d79a31ee345e1bd9,packages/altair-app/src/app/modules/altair/services/query-collection/query-collection.service.ts,JS/TS,False,False,2025-10-02T23:11:38Z,452.03,SURVIVED,exact_substring,1.0,,"TODO: Refactor to use functions from store/collection/utils.ts, instead of duplicating them here"
+300,human,human,Human,Devin,explicit,openvm-org/openvm,793399480,281,3140239245,ad708b99037890c379d4f24f890ff9b12418e669,benchmarks/prove/Cargo.toml,Config/Shell,False,False,2025-06-14T21:16:42Z,562.11,REMOVED_FILE_EXISTS,none,0.0769,,TODO: cfg run benchmark with prove stark if no evm feature

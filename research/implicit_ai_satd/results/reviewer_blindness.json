@@ -1,0 +1,1806 @@
+{
+  "filtering_summary": {
+    "pr_reviews_total": 83816,
+    "pr_reviews_human": 48680,
+    "pr_reviews_bot_excluded": 35136,
+    "pr_reviews_independent_human": 45997,
+    "pr_review_comments_total": 81716,
+    "pr_review_comments_human": 39630,
+    "pr_review_comments_bot_excluded": 42086,
+    "pr_comments_total": 108628,
+    "pr_comments_human": 37370,
+    "pr_comments_bot_excluded": 71258
+  },
+  "part_a_pr_level": {
+    "all_ai_agent_prs": {
+      "prs_total": 56079,
+      "by_category": {
+        "none": {
+          "prs": 53168,
+          "human_review_n": 12820,
+          "human_review_pct": 24.11,
+          "human_review_ci": [
+            23.75,
+            24.48
+          ],
+          "human_rc_n": 6513,
+          "human_rc_pct": 12.25,
+          "human_rc_ci": [
+            11.97,
+            12.53
+          ],
+          "changes_requested_n": 2111,
+          "changes_requested_pct": 3.97,
+          "changes_requested_ci": [
+            3.808,
+            4.14
+          ],
+          "changes_requested_given_reviewed_n": 2111,
+          "changes_requested_given_reviewed_pct": 16.47,
+          "changes_requested_given_reviewed_ci": [
+            15.83,
+            17.12
+          ],
+          "indep_changes_requested_pct": 3.97,
+          "debt_mention_pct": 4.474,
+          "debt_mention_strict_pct": 2.456
+        },
+        "explicit_only": {
+          "prs": 1306,
+          "human_review_n": 601,
+          "human_review_pct": 46.02,
+          "human_review_ci": [
+            43.33,
+            48.73
+          ],
+          "human_rc_n": 418,
+          "human_rc_pct": 32.01,
+          "human_rc_ci": [
+            29.53,
+            34.59
+          ],
+          "changes_requested_n": 120,
+          "changes_requested_pct": 9.188,
+          "changes_requested_ci": [
+            7.739,
+            10.88
+          ],
+          "changes_requested_given_reviewed_n": 120,
+          "changes_requested_given_reviewed_pct": 19.97,
+          "changes_requested_given_reviewed_ci": [
+            16.97,
+            23.35
+          ],
+          "indep_changes_requested_pct": 9.188,
+          "debt_mention_pct": 17.15,
+          "debt_mention_strict_pct": 11.87
+        },
+        "implicit_only": {
+          "prs": 1219,
+          "human_review_n": 393,
+          "human_review_pct": 32.24,
+          "human_review_ci": [
+            29.68,
+            34.92
+          ],
+          "human_rc_n": 280,
+          "human_rc_pct": 22.97,
+          "human_rc_ci": [
+            20.7,
+            25.41
+          ],
+          "changes_requested_n": 137,
+          "changes_requested_pct": 11.24,
+          "changes_requested_ci": [
+            9.586,
+            13.13
+          ],
+          "changes_requested_given_reviewed_n": 137,
+          "changes_requested_given_reviewed_pct": 34.86,
+          "changes_requested_given_reviewed_ci": [
+            30.32,
+            39.7
+          ],
+          "indep_changes_requested_pct": 11.24,
+          "debt_mention_pct": 17.06,
+          "debt_mention_strict_pct": 9.762
+        },
+        "both": {
+          "prs": 386,
+          "human_review_n": 125,
+          "human_review_pct": 32.38,
+          "human_review_ci": [
+            27.91,
+            37.21
+          ],
+          "human_rc_n": 87,
+          "human_rc_pct": 22.54,
+          "human_rc_ci": [
+            18.65,
+            26.97
+          ],
+          "changes_requested_n": 39,
+          "changes_requested_pct": 10.1,
+          "changes_requested_ci": [
+            7.479,
+            13.51
+          ],
+          "changes_requested_given_reviewed_n": 39,
+          "changes_requested_given_reviewed_pct": 31.2,
+          "changes_requested_given_reviewed_ci": [
+            23.74,
+            39.78
+          ],
+          "indep_changes_requested_pct": 10.1,
+          "debt_mention_pct": 28.5,
+          "debt_mention_strict_pct": 16.06
+        }
+      },
+      "adjusted_logit": {
+        "has_human_review": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 1.091,
+              "ci": [
+                0.8906,
+                1.337
+              ],
+              "p": 0.3997,
+              "n": 56079
+            },
+            "implicit_only": {
+              "ratio": 0.574,
+              "ci": [
+                0.4797,
+                0.6868
+              ],
+              "p": 1.335e-09,
+              "n": 56079
+            },
+            "both": {
+              "ratio": 0.3367,
+              "ci": [
+                0.2419,
+                0.4687
+              ],
+              "p": 1.123e-10,
+              "n": 56079
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 0.526,
+            "ci": [
+              0.411,
+              0.6731
+            ],
+            "p": 3.312e-07,
+            "n": 56079
+          }
+        },
+        "has_human_rc": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.9689,
+              "ci": [
+                0.7873,
+                1.192
+              ],
+              "p": 0.7653,
+              "n": 56079
+            },
+            "implicit_only": {
+              "ratio": 0.6035,
+              "ci": [
+                0.4969,
+                0.733
+              ],
+              "p": 3.521e-07,
+              "n": 56079
+            },
+            "both": {
+              "ratio": 0.2549,
+              "ci": [
+                0.1769,
+                0.3674
+              ],
+              "p": 2.338e-13,
+              "n": 56079
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 0.6229,
+            "ci": [
+              0.4751,
+              0.8166
+            ],
+            "p": 0.0006107,
+            "n": 56079
+          }
+        },
+        "has_human_changes_requested": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.7996,
+              "ci": [
+                0.6101,
+                1.048
+              ],
+              "p": 0.1051,
+              "n": 56079
+            },
+            "implicit_only": {
+              "ratio": 1.049,
+              "ci": [
+                0.8305,
+                1.324
+              ],
+              "p": 0.6896,
+              "n": 56079
+            },
+            "both": {
+              "ratio": 0.5857,
+              "ci": [
+                0.3822,
+                0.8975
+              ],
+              "p": 0.01403,
+              "n": 56079
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.312,
+            "ci": [
+              0.961,
+              1.79
+            ],
+            "p": 0.08744,
+            "n": 56079
+          }
+        },
+        "has_human_changes_requested_given_reviewed": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.7956,
+              "ci": [
+                0.5845,
+                1.083
+              ],
+              "p": 0.146,
+              "n": 13939
+            },
+            "implicit_only": {
+              "ratio": 1.498,
+              "ci": [
+                1.153,
+                1.945
+              ],
+              "p": 0.00245,
+              "n": 13939
+            },
+            "both": {
+              "ratio": 1.068,
+              "ci": [
+                0.6753,
+                1.691
+              ],
+              "p": 0.7771,
+              "n": 13939
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.883,
+            "ci": [
+              1.332,
+              2.662
+            ],
+            "p": 0.0003413,
+            "n": 13939
+          }
+        },
+        "has_indep_human_cr": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.7996,
+              "ci": [
+                0.6101,
+                1.048
+              ],
+              "p": 0.1051,
+              "n": 56079
+            },
+            "implicit_only": {
+              "ratio": 1.049,
+              "ci": [
+                0.8305,
+                1.324
+              ],
+              "p": 0.6896,
+              "n": 56079
+            },
+            "both": {
+              "ratio": 0.5857,
+              "ci": [
+                0.3822,
+                0.8975
+              ],
+              "p": 0.01403,
+              "n": 56079
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.312,
+            "ci": [
+              0.961,
+              1.79
+            ],
+            "p": 0.08744,
+            "n": 56079
+          }
+        },
+        "has_human_debt_mention": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 1.238,
+              "ci": [
+                0.9881,
+                1.551
+              ],
+              "p": 0.0635,
+              "n": 56079
+            },
+            "implicit_only": {
+              "ratio": 1.316,
+              "ci": [
+                1.068,
+                1.621
+              ],
+              "p": 0.009806,
+              "n": 56079
+            },
+            "both": {
+              "ratio": 1.515,
+              "ci": [
+                1.095,
+                2.096
+              ],
+              "p": 0.01216,
+              "n": 56079
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.063,
+            "ci": [
+              0.8271,
+              1.367
+            ],
+            "p": 0.6328,
+            "n": 56079
+          }
+        },
+        "has_human_debt_mention_strict": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 1.579,
+              "ci": [
+                1.264,
+                1.974
+              ],
+              "p": 5.871e-05,
+              "n": 56079
+            },
+            "implicit_only": {
+              "ratio": 1.35,
+              "ci": [
+                1.051,
+                1.733
+              ],
+              "p": 0.01877,
+              "n": 56079
+            },
+            "both": {
+              "ratio": 1.341,
+              "ci": [
+                0.9466,
+                1.9
+              ],
+              "p": 0.09872,
+              "n": 56079
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 0.8546,
+            "ci": [
+              0.6349,
+              1.15
+            ],
+            "p": 0.2998,
+            "n": 56079
+          }
+        }
+      }
+    },
+    "verified_ai_commit_prs_only": {
+      "prs_total": 26878,
+      "by_category": {
+        "none": {
+          "prs": 24492,
+          "human_review_n": 10775,
+          "human_review_pct": 43.99,
+          "human_review_ci": [
+            43.37,
+            44.62
+          ],
+          "human_rc_n": 5620,
+          "human_rc_pct": 22.95,
+          "human_rc_ci": [
+            22.42,
+            23.48
+          ],
+          "changes_requested_n": 1967,
+          "changes_requested_pct": 8.031,
+          "changes_requested_ci": [
+            7.697,
+            8.378
+          ],
+          "changes_requested_given_reviewed_n": 1967,
+          "changes_requested_given_reviewed_pct": 18.26,
+          "changes_requested_given_reviewed_ci": [
+            17.54,
+            19.0
+          ],
+          "indep_changes_requested_pct": 8.031,
+          "debt_mention_pct": 8.558,
+          "debt_mention_strict_pct": 4.597
+        },
+        "explicit_only": {
+          "prs": 990,
+          "human_review_n": 502,
+          "human_review_pct": 50.71,
+          "human_review_ci": [
+            47.6,
+            53.81
+          ],
+          "human_rc_n": 351,
+          "human_rc_pct": 35.45,
+          "human_rc_ci": [
+            32.54,
+            38.49
+          ],
+          "changes_requested_n": 111,
+          "changes_requested_pct": 11.21,
+          "changes_requested_ci": [
+            9.395,
+            13.33
+          ],
+          "changes_requested_given_reviewed_n": 111,
+          "changes_requested_given_reviewed_pct": 22.11,
+          "changes_requested_given_reviewed_ci": [
+            18.7,
+            25.95
+          ],
+          "indep_changes_requested_pct": 11.21,
+          "debt_mention_pct": 19.49,
+          "debt_mention_strict_pct": 13.33
+        },
+        "implicit_only": {
+          "prs": 1057,
+          "human_review_n": 364,
+          "human_review_pct": 34.44,
+          "human_review_ci": [
+            31.63,
+            37.35
+          ],
+          "human_rc_n": 261,
+          "human_rc_pct": 24.69,
+          "human_rc_ci": [
+            22.19,
+            27.38
+          ],
+          "changes_requested_n": 134,
+          "changes_requested_pct": 12.68,
+          "changes_requested_ci": [
+            10.81,
+            14.82
+          ],
+          "changes_requested_given_reviewed_n": 134,
+          "changes_requested_given_reviewed_pct": 36.81,
+          "changes_requested_given_reviewed_ci": [
+            32.02,
+            41.88
+          ],
+          "indep_changes_requested_pct": 12.68,
+          "debt_mention_pct": 18.83,
+          "debt_mention_strict_pct": 10.69
+        },
+        "both": {
+          "prs": 339,
+          "human_review_n": 114,
+          "human_review_pct": 33.63,
+          "human_review_ci": [
+            28.81,
+            38.82
+          ],
+          "human_rc_n": 84,
+          "human_rc_pct": 24.78,
+          "human_rc_ci": [
+            20.48,
+            29.64
+          ],
+          "changes_requested_n": 38,
+          "changes_requested_pct": 11.21,
+          "changes_requested_ci": [
+            8.276,
+            15.01
+          ],
+          "changes_requested_given_reviewed_n": 38,
+          "changes_requested_given_reviewed_pct": 33.33,
+          "changes_requested_given_reviewed_ci": [
+            25.35,
+            42.41
+          ],
+          "indep_changes_requested_pct": 11.21,
+          "debt_mention_pct": 30.38,
+          "debt_mention_strict_pct": 17.4
+        }
+      },
+      "adjusted_logit": {
+        "has_human_review": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 1.057,
+              "ci": [
+                0.8411,
+                1.328
+              ],
+              "p": 0.6357,
+              "n": 26878
+            },
+            "implicit_only": {
+              "ratio": 0.5849,
+              "ci": [
+                0.4886,
+                0.7
+              ],
+              "p": 4.963e-09,
+              "n": 26878
+            },
+            "both": {
+              "ratio": 0.3814,
+              "ci": [
+                0.2736,
+                0.5318
+              ],
+              "p": 1.31e-08,
+              "n": 26878
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 0.5535,
+            "ci": [
+              0.431,
+              0.7107
+            ],
+            "p": 3.556e-06,
+            "n": 26878
+          }
+        },
+        "has_human_rc": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.9617,
+              "ci": [
+                0.7622,
+                1.213
+              ],
+              "p": 0.7423,
+              "n": 26878
+            },
+            "implicit_only": {
+              "ratio": 0.6198,
+              "ci": [
+                0.509,
+                0.7548
+              ],
+              "p": 1.933e-06,
+              "n": 26878
+            },
+            "both": {
+              "ratio": 0.3097,
+              "ci": [
+                0.2126,
+                0.4511
+              ],
+              "p": 1.01e-09,
+              "n": 26878
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 0.6445,
+            "ci": [
+              0.4837,
+              0.8586
+            ],
+            "p": 0.00269,
+            "n": 26878
+          }
+        },
+        "has_human_changes_requested": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.8198,
+              "ci": [
+                0.6211,
+                1.082
+              ],
+              "p": 0.1605,
+              "n": 26878
+            },
+            "implicit_only": {
+              "ratio": 1.079,
+              "ci": [
+                0.8528,
+                1.366
+              ],
+              "p": 0.5252,
+              "n": 26878
+            },
+            "both": {
+              "ratio": 0.6301,
+              "ci": [
+                0.41,
+                0.9685
+              ],
+              "p": 0.0352,
+              "n": 26878
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.317,
+            "ci": [
+              0.9607,
+              1.804
+            ],
+            "p": 0.08713,
+            "n": 26878
+          }
+        },
+        "has_human_changes_requested_given_reviewed": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.8246,
+              "ci": [
+                0.5954,
+                1.142
+              ],
+              "p": 0.2455,
+              "n": 11755
+            },
+            "implicit_only": {
+              "ratio": 1.557,
+              "ci": [
+                1.191,
+                2.036
+              ],
+              "p": 0.0012,
+              "n": 11755
+            },
+            "both": {
+              "ratio": 1.137,
+              "ci": [
+                0.7083,
+                1.824
+              ],
+              "p": 0.5954,
+              "n": 11755
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.889,
+            "ci": [
+              1.319,
+              2.704
+            ],
+            "p": 0.0005133,
+            "n": 11755
+          }
+        },
+        "has_indep_human_cr": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 0.8198,
+              "ci": [
+                0.6211,
+                1.082
+              ],
+              "p": 0.1605,
+              "n": 26878
+            },
+            "implicit_only": {
+              "ratio": 1.079,
+              "ci": [
+                0.8528,
+                1.366
+              ],
+              "p": 0.5252,
+              "n": 26878
+            },
+            "both": {
+              "ratio": 0.6301,
+              "ci": [
+                0.41,
+                0.9685
+              ],
+              "p": 0.0352,
+              "n": 26878
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.317,
+            "ci": [
+              0.9607,
+              1.804
+            ],
+            "p": 0.08713,
+            "n": 26878
+          }
+        },
+        "has_human_debt_mention": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 1.184,
+              "ci": [
+                0.9311,
+                1.506
+              ],
+              "p": 0.1682,
+              "n": 26878
+            },
+            "implicit_only": {
+              "ratio": 1.321,
+              "ci": [
+                1.063,
+                1.643
+              ],
+              "p": 0.01212,
+              "n": 26878
+            },
+            "both": {
+              "ratio": 1.557,
+              "ci": [
+                1.112,
+                2.18
+              ],
+              "p": 0.009975,
+              "n": 26878
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 1.116,
+            "ci": [
+              0.8582,
+              1.451
+            ],
+            "p": 0.4126,
+            "n": 26878
+          }
+        },
+        "has_human_debt_mention_strict": {
+          "vs_none": {
+            "explicit_only": {
+              "ratio": 1.53,
+              "ci": [
+                1.21,
+                1.933
+              ],
+              "p": 0.0003753,
+              "n": 26878
+            },
+            "implicit_only": {
+              "ratio": 1.355,
+              "ci": [
+                1.045,
+                1.756
+              ],
+              "p": 0.02174,
+              "n": 26878
+            },
+            "both": {
+              "ratio": 1.425,
+              "ci": [
+                0.9897,
+                2.052
+              ],
+              "p": 0.05689,
+              "n": 26878
+            }
+          },
+          "implicit_only_vs_explicit_only": {
+            "ratio": 0.8858,
+            "ci": [
+              0.6508,
+              1.205
+            ],
+            "p": 0.4404,
+            "n": 26878
+          }
+        }
+      }
+    }
+  },
+  "part_b_file_level": {
+    "all_files": {
+      "counts": {
+        "total_satd_files_in_reviewed_prs": 968,
+        "unique_prs": 589,
+        "explicit_only_files": 546,
+        "implicit_only_files": 366,
+        "both_files": 56
+      },
+      "crude_implicit_vs_explicit": {
+        "human_commented_file": {
+          "g1_pos": 162,
+          "g1_tot": 366,
+          "g1_pct": 44.26,
+          "g1_ci": [
+            39.26,
+            49.38
+          ],
+          "g2_pos": 195,
+          "g2_tot": 546,
+          "g2_pct": 35.71,
+          "g2_ci": [
+            31.81,
+            39.82
+          ],
+          "or": 1.429,
+          "ci": [
+            1.091,
+            1.873
+          ],
+          "fisher_or": 1.429,
+          "fisher_p": 0.01046,
+          "chi2": 6.367,
+          "chi2_p": 0.01163
+        },
+        "human_debt_on_file": {
+          "g1_pos": 36,
+          "g1_tot": 366,
+          "g1_pct": 9.836,
+          "g1_ci": [
+            7.19,
+            13.32
+          ],
+          "g2_pos": 49,
+          "g2_tot": 546,
+          "g2_pct": 8.974,
+          "g2_ci": [
+            6.855,
+            11.67
+          ],
+          "or": 1.106,
+          "ci": [
+            0.704,
+            1.739
+          ],
+          "fisher_or": 1.106,
+          "fisher_p": 0.7276,
+          "chi2": 0.1041,
+          "chi2_p": 0.747
+        },
+        "human_debt_strict_on_file": {
+          "g1_pos": 14,
+          "g1_tot": 366,
+          "g1_pct": 3.825,
+          "g1_ci": [
+            2.292,
+            6.317
+          ],
+          "g2_pos": 34,
+          "g2_tot": 546,
+          "g2_pct": 6.227,
+          "g2_ci": [
+            4.49,
+            8.576
+          ],
+          "or": 0.5989,
+          "ci": [
+            0.3168,
+            1.132
+          ],
+          "fisher_or": 0.5989,
+          "fisher_p": 0.1306,
+          "chi2": 2.077,
+          "chi2_p": 0.1496
+        },
+        "human_debt_on_file_or_pr": {
+          "g1_pos": 173,
+          "g1_tot": 366,
+          "g1_pct": 47.27,
+          "g1_ci": [
+            42.21,
+            52.38
+          ],
+          "g2_pos": 265,
+          "g2_tot": 546,
+          "g2_pct": 48.53,
+          "g2_ci": [
+            44.37,
+            52.72
+          ],
+          "or": 0.9505,
+          "ci": [
+            0.7292,
+            1.239
+          ],
+          "fisher_or": 0.9505,
+          "fisher_p": 0.7355,
+          "chi2": 0.09474,
+          "chi2_p": 0.7582
+        },
+        "human_debt_strict_on_file_or_pr": {
+          "g1_pos": 107,
+          "g1_tot": 366,
+          "g1_pct": 29.23,
+          "g1_ci": [
+            24.81,
+            34.09
+          ],
+          "g2_pos": 214,
+          "g2_tot": 546,
+          "g2_pct": 39.19,
+          "g2_ci": [
+            35.19,
+            43.35
+          ],
+          "or": 0.6409,
+          "ci": [
+            0.4828,
+            0.8508
+          ],
+          "fisher_or": 0.6409,
+          "fisher_p": 0.002331,
+          "chi2": 9.097,
+          "chi2_p": 0.002561
+        },
+        "indep_human_commented_file": {
+          "g1_pos": 158,
+          "g1_tot": 366,
+          "g1_pct": 43.17,
+          "g1_ci": [
+            38.19,
+            48.29
+          ],
+          "g2_pos": 190,
+          "g2_tot": 546,
+          "g2_pct": 34.8,
+          "g2_ci": [
+            30.92,
+            38.89
+          ],
+          "or": 1.423,
+          "ci": [
+            1.085,
+            1.868
+          ],
+          "fisher_or": 1.423,
+          "fisher_p": 0.01228,
+          "chi2": 6.157,
+          "chi2_p": 0.01309
+        }
+      },
+      "adjusted_logit_implicit_vs_explicit": {
+        "human_commented_file": {
+          "adj_churn_test_agent": {
+            "ratio": 1.14,
+            "ci": [
+              0.7903,
+              1.643
+            ],
+            "p": 0.4842,
+            "n": 912
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.974,
+            "ci": [
+              0.656,
+              1.446
+            ],
+            "p": 0.896,
+            "n": 912
+          }
+        },
+        "human_debt_on_file": {
+          "adj_churn_test_agent": {
+            "ratio": 0.933,
+            "ci": [
+              0.6043,
+              1.44
+            ],
+            "p": 0.7543,
+            "n": 912
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.7798,
+            "ci": [
+              0.4811,
+              1.264
+            ],
+            "p": 0.3129,
+            "n": 912
+          }
+        },
+        "human_debt_strict_on_file": {
+          "adj_churn_test_agent": {
+            "ratio": 0.5005,
+            "ci": [
+              0.2641,
+              0.9485
+            ],
+            "p": 0.03382,
+            "n": 912
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.4017,
+            "ci": [
+              0.1986,
+              0.8126
+            ],
+            "p": 0.01117,
+            "n": 912
+          }
+        },
+        "human_debt_on_file_or_pr": {
+          "adj_churn_test_agent": {
+            "ratio": 0.9525,
+            "ci": [
+              0.6121,
+              1.482
+            ],
+            "p": 0.8293,
+            "n": 912
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.9082,
+            "ci": [
+              0.5603,
+              1.472
+            ],
+            "p": 0.6959,
+            "n": 912
+          }
+        },
+        "human_debt_strict_on_file_or_pr": {
+          "adj_churn_test_agent": {
+            "ratio": 0.6843,
+            "ci": [
+              0.399,
+              1.174
+            ],
+            "p": 0.1682,
+            "n": 912
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.6563,
+            "ci": [
+              0.3767,
+              1.143
+            ],
+            "p": 0.137,
+            "n": 912
+          }
+        },
+        "indep_human_commented_file": {
+          "adj_churn_test_agent": {
+            "ratio": 1.135,
+            "ci": [
+              0.7823,
+              1.648
+            ],
+            "p": 0.504,
+            "n": 912
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.9622,
+            "ci": [
+              0.6434,
+              1.439
+            ],
+            "p": 0.8513,
+            "n": 912
+          }
+        }
+      },
+      "both_files_rates": {
+        "human_commented_file": 44.64,
+        "human_debt_on_file": 17.86,
+        "human_debt_strict_on_file": 12.5,
+        "human_debt_on_file_or_pr": 60.71,
+        "human_debt_strict_on_file_or_pr": 46.43,
+        "indep_human_commented_file": 44.64
+      }
+    },
+    "production_files_only": {
+      "counts": {
+        "total_satd_files_in_reviewed_prs": 744,
+        "unique_prs": 447,
+        "explicit_only_files": 454,
+        "implicit_only_files": 240,
+        "both_files": 50
+      },
+      "crude_implicit_vs_explicit": {
+        "human_commented_file": {
+          "g1_pos": 116,
+          "g1_tot": 240,
+          "g1_pct": 48.33,
+          "g1_ci": [
+            42.09,
+            54.63
+          ],
+          "g2_pos": 164,
+          "g2_tot": 454,
+          "g2_pct": 36.12,
+          "g2_ci": [
+            31.84,
+            40.64
+          ],
+          "or": 1.654,
+          "ci": [
+            1.204,
+            2.272
+          ],
+          "fisher_or": 1.654,
+          "fisher_p": 0.002005,
+          "chi2": 9.225,
+          "chi2_p": 0.002388
+        },
+        "human_debt_on_file": {
+          "g1_pos": 20,
+          "g1_tot": 240,
+          "g1_pct": 8.333,
+          "g1_ci": [
+            5.459,
+            12.52
+          ],
+          "g2_pos": 43,
+          "g2_tot": 454,
+          "g2_pct": 9.471,
+          "g2_ci": [
+            7.108,
+            12.52
+          ],
+          "or": 0.8689,
+          "ci": [
+            0.4987,
+            1.514
+          ],
+          "fisher_or": 0.8689,
+          "fisher_p": 0.6784,
+          "chi2": 0.1278,
+          "chi2_p": 0.7208
+        },
+        "human_debt_strict_on_file": {
+          "g1_pos": 4,
+          "g1_tot": 240,
+          "g1_pct": 1.667,
+          "g1_ci": [
+            0.65,
+            4.206
+          ],
+          "g2_pos": 30,
+          "g2_tot": 454,
+          "g2_pct": 6.608,
+          "g2_ci": [
+            4.668,
+            9.276
+          ],
+          "or": 0.2395,
+          "ci": [
+            0.08338,
+            0.6882
+          ],
+          "fisher_or": 0.2395,
+          "fisher_p": 0.002913,
+          "chi2": 7.201,
+          "chi2_p": 0.007285
+        },
+        "human_debt_on_file_or_pr": {
+          "g1_pos": 110,
+          "g1_tot": 240,
+          "g1_pct": 45.83,
+          "g1_ci": [
+            39.64,
+            52.15
+          ],
+          "g2_pos": 223,
+          "g2_tot": 454,
+          "g2_pct": 49.12,
+          "g2_ci": [
+            44.55,
+            53.71
+          ],
+          "or": 0.8765,
+          "ci": [
+            0.6406,
+            1.199
+          ],
+          "fisher_or": 0.8765,
+          "fisher_p": 0.4252,
+          "chi2": 0.5538,
+          "chi2_p": 0.4568
+        },
+        "human_debt_strict_on_file_or_pr": {
+          "g1_pos": 62,
+          "g1_tot": 240,
+          "g1_pct": 25.83,
+          "g1_ci": [
+            20.71,
+            31.72
+          ],
+          "g2_pos": 180,
+          "g2_tot": 454,
+          "g2_pct": 39.65,
+          "g2_ci": [
+            35.25,
+            44.22
+          ],
+          "or": 0.5302,
+          "ci": [
+            0.3756,
+            0.7485
+          ],
+          "fisher_or": 0.5302,
+          "fisher_p": 0.0003072,
+          "chi2": 12.59,
+          "chi2_p": 0.0003876
+        },
+        "indep_human_commented_file": {
+          "g1_pos": 112,
+          "g1_tot": 240,
+          "g1_pct": 46.67,
+          "g1_ci": [
+            40.46,
+            52.98
+          ],
+          "g2_pos": 159,
+          "g2_tot": 454,
+          "g2_pct": 35.02,
+          "g2_ci": [
+            30.78,
+            39.52
+          ],
+          "or": 1.623,
+          "ci": [
+            1.181,
+            2.232
+          ],
+          "fisher_or": 1.623,
+          "fisher_p": 0.00322,
+          "chi2": 8.462,
+          "chi2_p": 0.003626
+        }
+      },
+      "adjusted_logit_implicit_vs_explicit": {
+        "human_commented_file": {
+          "adj_churn_test_agent": {
+            "ratio": 1.235,
+            "ci": [
+              0.7954,
+              1.917
+            ],
+            "p": 0.3472,
+            "n": 694
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 1.146,
+            "ci": [
+              0.709,
+              1.854
+            ],
+            "p": 0.5772,
+            "n": 694
+          }
+        },
+        "human_debt_on_file": {
+          "adj_churn_test_agent": {
+            "ratio": 0.7718,
+            "ci": [
+              0.4413,
+              1.35
+            ],
+            "p": 0.3638,
+            "n": 694
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.6625,
+            "ci": [
+              0.365,
+              1.203
+            ],
+            "p": 0.1759,
+            "n": 694
+          }
+        },
+        "human_debt_strict_on_file": {
+          "adj_churn_test_agent": {
+            "ratio": 0.2266,
+            "ci": [
+              0.08239,
+              0.6234
+            ],
+            "p": 0.004037,
+            "n": 694
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.1852,
+            "ci": [
+              0.05963,
+              0.5752
+            ],
+            "p": 0.003542,
+            "n": 694
+          }
+        },
+        "human_debt_on_file_or_pr": {
+          "adj_churn_test_agent": {
+            "ratio": 0.8876,
+            "ci": [
+              0.5444,
+              1.447
+            ],
+            "p": 0.6327,
+            "n": 694
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.8827,
+            "ci": [
+              0.494,
+              1.577
+            ],
+            "p": 0.6735,
+            "n": 694
+          }
+        },
+        "human_debt_strict_on_file_or_pr": {
+          "adj_churn_test_agent": {
+            "ratio": 0.5958,
+            "ci": [
+              0.3207,
+              1.107
+            ],
+            "p": 0.1014,
+            "n": 694
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 0.5839,
+            "ci": [
+              0.2937,
+              1.161
+            ],
+            "p": 0.1249,
+            "n": 694
+          }
+        },
+        "indep_human_commented_file": {
+          "adj_churn_test_agent": {
+            "ratio": 1.248,
+            "ci": [
+              0.7971,
+              1.954
+            ],
+            "p": 0.3328,
+            "n": 694
+          },
+          "adj_full_with_pr_controls": {
+            "ratio": 1.14,
+            "ci": [
+              0.6995,
+              1.857
+            ],
+            "p": 0.5995,
+            "n": 694
+          }
+        }
+      },
+      "both_files_rates": {
+        "human_commented_file": 50.0,
+        "human_debt_on_file": 20.0,
+        "human_debt_strict_on_file": 14.0,
+        "human_debt_on_file_or_pr": 62.0,
+        "human_debt_strict_on_file_or_pr": 46.0,
+        "indep_human_commented_file": 50.0
+      }
+    },
+    "bot_reviewers_bonus": {
+      "explicit_only_files": 487,
+      "implicit_only_files": 522,
+      "bot_commented_file": {
+        "g1_pos": 266,
+        "g1_tot": 522,
+        "g1_pct": 50.96,
+        "g1_ci": [
+          46.68,
+          55.22
+        ],
+        "g2_pos": 184,
+        "g2_tot": 487,
+        "g2_pct": 37.78,
+        "g2_ci": [
+          33.59,
+          42.17
+        ],
+        "or": 1.711,
+        "ci": [
+          1.331,
+          2.199
+        ],
+        "fisher_or": 1.711,
+        "fisher_p": 2.844e-05,
+        "chi2": 17.17,
+        "chi2_p": 3.414e-05
+      },
+      "bot_debt_on_file": {
+        "g1_pos": 154,
+        "g1_tot": 522,
+        "g1_pct": 29.5,
+        "g1_ci": [
+          25.75,
+          33.55
+        ],
+        "g2_pos": 95,
+        "g2_tot": 487,
+        "g2_pct": 19.51,
+        "g2_ci": [
+          16.23,
+          23.26
+        ],
+        "or": 1.727,
+        "ci": [
+          1.289,
+          2.314
+        ],
+        "fisher_or": 1.727,
+        "fisher_p": 0.0002533,
+        "chi2": 13.01,
+        "chi2_p": 0.0003102
+      }
+    }
+  },
+  "part_c_review_triggers_removal": {
+    "explicit_ai_satd": {
+      "with_followup_commits": {
+        "n_total": 1996,
+        "commented_on_file_vs_not": {
+          "g1_pos": 193,
+          "g1_tot": 278,
+          "g1_pct": 69.42,
+          "g1_ci": [
+            63.77,
+            74.55
+          ],
+          "g2_pos": 729,
+          "g2_tot": 1718,
+          "g2_pct": 42.43,
+          "g2_ci": [
+            40.12,
+            44.78
+          ],
+          "or": 3.08,
+          "ci": [
+            2.346,
+            4.045
+          ],
+          "fisher_or": 3.08,
+          "fisher_p": 5.851e-17,
+          "chi2": 69.05,
+          "chi2_p": 9.577e-17
+        },
+        "debt_mention_on_file_vs_not": {
+          "g1_pos": 47,
+          "g1_tot": 73,
+          "g1_pct": 64.38,
+          "g1_ci": [
+            52.93,
+            74.4
+          ],
+          "g2_pos": 875,
+          "g2_tot": 1923,
+          "g2_pct": 45.5,
+          "g2_ci": [
+            43.29,
+            47.73
+          ],
+          "or": 2.165,
+          "ci": [
+            1.33,
+            3.525
+          ],
+          "fisher_or": 2.165,
+          "fisher_p": 0.001742,
+          "chi2": 9.343,
+          "chi2_p": 0.002239
+        },
+        "adjusted_logit_commented_on_file": {
+          "ratio": 2.888,
+          "ci": [
+            1.76,
+            4.738
+          ],
+          "p": 2.706e-05,
+          "n": 1996
+        },
+        "who_removes_when_commented": {
+          "ai": 160,
+          "human": 25,
+          "ambiguous": 8
+        }
+      },
+      "all_introduced_items": {
+        "n_total": 2554,
+        "commented_on_file_vs_not": {
+          "g1_pos": 193,
+          "g1_tot": 317,
+          "g1_pct": 60.88,
+          "g1_ci": [
+            55.41,
+            66.09
+          ],
+          "g2_pos": 729,
+          "g2_tot": 2237,
+          "g2_pct": 32.59,
+          "g2_ci": [
+            30.68,
+            34.56
+          ],
+          "or": 3.22,
+          "ci": [
+            2.527,
+            4.102
+          ],
+          "fisher_or": 3.22,
+          "fisher_p": 1.047e-21,
+          "chi2": 95.14,
+          "chi2_p": 1.773e-22
+        },
+        "debt_mention_on_file_vs_not": {
+          "g1_pos": 47,
+          "g1_tot": 81,
+          "g1_pct": 58.02,
+          "g1_ci": [
+            47.15,
+            68.17
+          ],
+          "g2_pos": 875,
+          "g2_tot": 2473,
+          "g2_pct": 35.38,
+          "g2_ci": [
+            33.52,
+            37.29
+          ],
+          "or": 2.525,
+          "ci": [
+            1.612,
+            3.955
+          ],
+          "fisher_or": 2.525,
+          "fisher_p": 5.097e-05,
+          "chi2": 16.46,
+          "chi2_p": 4.959e-05
+        },
+        "adjusted_logit_commented_on_file": {
+          "ratio": 3.083,
+          "ci": [
+            1.958,
+            4.855
+          ],
+          "p": 1.175e-06,
+          "n": 2554
+        },
+        "who_removes_when_commented": {
+          "ai": 160,
+          "human": 25,
+          "ambiguous": 8
+        }
+      }
+    },
+    "implicit_ai_satd": {
+      "with_followup_commits": {
+        "n_total": 2010,
+        "commented_on_file_vs_not": {
+          "g1_pos": 164,
+          "g1_tot": 222,
+          "g1_pct": 73.87,
+          "g1_ci": [
+            67.72,
+            79.21
+          ],
+          "g2_pos": 566,
+          "g2_tot": 1788,
+          "g2_pct": 31.66,
+          "g2_ci": [
+            29.54,
+            33.85
+          ],
+          "or": 6.105,
+          "ci": [
+            4.453,
+            8.37
+          ],
+          "fisher_or": 6.105,
+          "fisher_p": 1.204e-33,
+          "chi2": 150.4,
+          "chi2_p": 1.439e-34
+        },
+        "debt_mention_on_file_vs_not": {
+          "g1_pos": 43,
+          "g1_tot": 60,
+          "g1_pct": 71.67,
+          "g1_ci": [
+            59.23,
+            81.49
+          ],
+          "g2_pos": 687,
+          "g2_tot": 1950,
+          "g2_pct": 35.23,
+          "g2_ci": [
+            33.14,
+            37.38
+          ],
+          "or": 4.65,
+          "ci": [
+            2.632,
+            8.216
+          ],
+          "fisher_or": 4.65,
+          "fisher_p": 2.538e-08,
+          "chi2": 31.86,
+          "chi2_p": 1.661e-08
+        },
+        "adjusted_logit_commented_on_file": {
+          "ratio": 5.72,
+          "ci": [
+            3.474,
+            9.418
+          ],
+          "p": 7.089e-12,
+          "n": 2010
+        },
+        "who_removes_when_commented": {
+          "ai": 146,
+          "human": 13,
+          "ambiguous": 5
+        }
+      },
+      "all_introduced_items": {
+        "n_total": 2541,
+        "commented_on_file_vs_not": {
+          "g1_pos": 164,
+          "g1_tot": 239,
+          "g1_pct": 68.62,
+          "g1_ci": [
+            62.48,
+            74.17
+          ],
+          "g2_pos": 566,
+          "g2_tot": 2302,
+          "g2_pct": 24.59,
+          "g2_ci": [
+            22.87,
+            26.39
+          ],
+          "or": 6.707,
+          "ci": [
+            5.022,
+            8.956
+          ],
+          "fisher_or": 6.707,
+          "fisher_p": 1.751e-41,
+          "chi2": 202.9,
+          "chi2_p": 4.918e-46
+        },
+        "debt_mention_on_file_vs_not": {
+          "g1_pos": 43,
+          "g1_tot": 64,
+          "g1_pct": 67.19,
+          "g1_ci": [
+            55.0,
+            77.43
+          ],
+          "g2_pos": 687,
+          "g2_tot": 2477,
+          "g2_pct": 27.74,
+          "g2_ci": [
+            26.01,
+            29.53
+          ],
+          "or": 5.335,
+          "ci": [
+            3.143,
+            9.056
+          ],
+          "fisher_or": 5.335,
+          "fisher_p": 1.17e-10,
+          "chi2": 45.52,
+          "chi2_p": 1.512e-11
+        },
+        "adjusted_logit_commented_on_file": {
+          "ratio": 5.999,
+          "ci": [
+            3.921,
+            9.179
+          ],
+          "p": 1.504e-16,
+          "n": 2541
+        },
+        "who_removes_when_commented": {
+          "ai": 146,
+          "human": 13,
+          "ambiguous": 5
+        }
+      }
+    },
+    "among_commented_files_implicit_vs_explicit": {
+      "g1_pos": 164,
+      "g1_tot": 222,
+      "g1_pct": 73.87,
+      "g1_ci": [
+        67.72,
+        79.21
+      ],
+      "g2_pos": 193,
+      "g2_tot": 278,
+      "g2_pct": 69.42,
+      "g2_ci": [
+        63.77,
+        74.55
+      ],
+      "or": 1.245,
+      "ci": [
+        0.8403,
+        1.846
+      ],
+      "fisher_or": 1.245,
+      "fisher_p": 0.3193,
+      "chi2": 0.9887,
+      "chi2_p": 0.3201
+    },
+    "interaction_model_followup": {
+      "is_implicit": {
+        "ratio": 0.6246,
+        "ci": [
+          0.467,
+          0.8353
+        ],
+        "p": 0.001505,
+        "n": 4006
+      },
+      "human_commented_file": {
+        "ratio": 2.817,
+        "ci": [
+          1.738,
+          4.564
+        ],
+        "p": 2.615e-05,
+        "n": 4006
+      },
+      "interaction_implicit_x_commented": {
+        "ratio": 1.941,
+        "ci": [
+          0.9746,
+          3.865
+        ],
+        "p": 0.0592,
+        "n": 4006
+      }
+    }
+  },
+  "BH_adjusted_p": {
+    "PR CR: explicit_only vs none": 0.2102,
+    "PR CR: implicit_only vs none": 0.8293,
+    "PR CR: implicit_only vs explicit_only": 0.2102,
+    "File commented (adj): implicit vs explicit": 0.7747,
+    "File debt mention (adj): implicit vs explicit": 0.8293,
+    "File/PR debt mention (adj): implicit vs explicit": 0.8293,
+    "Trigger removal (explicit, adj)": 0.0001082,
+    "Trigger removal (implicit, adj)": 5.671e-11
+  }
+}
