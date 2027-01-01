@@ -1,0 +1,1137 @@
+{
+ "n_repos_tried": 142,
+ "status": {
+  "ok": 98,
+  "ineligible": 40,
+  "error": 1,
+  "timeout": 2,
+  "stalled": 1
+ },
+ "bulk_excluded": 212,
+ "commits": {
+  "undisclosed": 21065,
+  "ai": 15199,
+  "human_pre2022": 11885
+ },
+ "repos": 98,
+ "agents": {
+  "Claude": 8659,
+  "Copilot": 4248,
+  "Cursor": 819,
+  "Devin": 776,
+  "Codex": 374,
+  "Other": 274,
+  "Gemini": 39,
+  "Jules": 10
+ },
+ "evidence": {
+  "coauthor_trailer": 11968,
+  "agent_author": 1952,
+  "message_footer": 939,
+  "review_bot_trailer": 311,
+  "assisted_by_trailer": 29
+ },
+ "date_range": {
+  "ai": [
+   "2025-12-31",
+   "2026-12-30"
+  ],
+  "human_pre2022": [
+   "2020-05-31",
+   "2021-12-31"
+  ],
+  "undisclosed": [
+   "2025-12-31",
+   "2026-12-30"
+  ]
+ },
+ "median_added": {
+  "ai": 81.0,
+  "human_pre2022": 17.0,
+  "undisclosed": 53.0
+ },
+ "comments_per_added_line": {
+  "ai": 0.05511,
+  "human_pre2022": 0.07239,
+  "undisclosed": 0.0459
+ },
+ "ai_vs_undisclosed_2026": {
+  "groups": [
+   "ai",
+   "undisclosed"
+  ],
+  "repos": 98,
+  "commits": {
+   "undisclosed": 21065,
+   "ai": 15199
+  },
+  "explicit": {
+   "pct": {
+    "ai": 2.119,
+    "undisclosed": 2.63
+   },
+   "events": {
+    "ai": 322,
+    "undisclosed": 554
+   },
+   "per_kloc": {
+    "ai": 0.1088,
+    "undisclosed": 0.2906
+   },
+   "per_1000_comments": {
+    "ai": 1.975,
+    "undisclosed": 6.332
+   },
+   "crude_or": 0.8013,
+   "crude_ci": [
+    0.6974,
+    0.9208
+   ],
+   "mh_or": 0.8946,
+   "mh_ci": [
+    0.7684,
+    1.042
+   ],
+   "mh_ci_repo_bootstrap": [
+    0.6665,
+    1.247
+   ],
+   "mh_repos": 71,
+   "adjusted": {
+    "or": 0.6889,
+    "ci": [
+     0.5219,
+     0.9094
+    ],
+    "p": 0.008532,
+    "n": 36264,
+    "repos": 98
+   },
+   "leave_one_repo_out_mh_range": [
+    0.8451,
+    1.015
+   ],
+   "most_influential_repo": [
+    "near/nearcore",
+    1.015
+   ],
+   "adjusted_plus_comments": {
+    "or": 0.6244,
+    "ci": [
+     0.4664,
+     0.836
+    ],
+    "p": 0.001562,
+    "n": 36264,
+    "repos": 98
+   },
+   "adjusted_without_5_largest_repos": {
+    "or": 0.6847,
+    "ci": [
+     0.5083,
+     0.9223
+    ],
+    "p": 0.01269,
+    "n": 32512,
+    "repos": 93
+   },
+   "adjusted_leave_one_out_top10_event_repos": [
+    0.6441,
+    0.72
+   ],
+   "adjusted_without_top10_event_repos": {
+    "or": 0.7129,
+    "ci": [
+     0.5205,
+     0.9765
+    ],
+    "p": 0.03502,
+    "n": 30547,
+    "repos": 88
+   }
+  },
+  "implicit": {
+   "pct": {
+    "ai": 1.033,
+    "undisclosed": 0.7073
+   },
+   "events": {
+    "ai": 157,
+    "undisclosed": 149
+   },
+   "per_kloc": {
+    "ai": 0.08356,
+    "undisclosed": 0.04046
+   },
+   "per_1000_comments": {
+    "ai": 1.516,
+    "undisclosed": 0.8816
+   },
+   "crude_or": 1.465,
+   "crude_ci": [
+    1.17,
+    1.835
+   ],
+   "mh_or": 1.454,
+   "mh_ci": [
+    1.131,
+    1.87
+   ],
+   "mh_ci_repo_bootstrap": [
+    0.9028,
+    2.225
+   ],
+   "mh_repos": 65,
+   "adjusted": {
+    "or": 1.094,
+    "ci": [
+     0.7269,
+     1.647
+    ],
+    "p": 0.6665,
+    "n": 36264,
+    "repos": 98
+   },
+   "leave_one_repo_out_mh_range": [
+    1.195,
+    1.587
+   ],
+   "most_influential_repo": [
+    "Azure/azure-sdk-for-go",
+    1.195
+   ],
+   "adjusted_plus_comments": {
+    "or": 0.9141,
+    "ci": [
+     0.6668,
+     1.253
+    ],
+    "p": 0.5768,
+    "n": 36264,
+    "repos": 98
+   },
+   "adjusted_without_5_largest_repos": {
+    "or": 1.121,
+    "ci": [
+     0.7396,
+     1.699
+    ],
+    "p": 0.5903,
+    "n": 32512,
+    "repos": 93
+   },
+   "adjusted_leave_one_out_top10_event_repos": [
+    0.9062,
+    1.182
+   ],
+   "adjusted_without_top10_event_repos": {
+    "or": 0.7359,
+    "ci": [
+     0.5066,
+     1.069
+    ],
+    "p": 0.1075,
+    "n": 29971,
+    "repos": 88
+   }
+  }
+ },
+ "ai_vs_human_pre2022": {
+  "groups": [
+   "ai",
+   "human_pre2022"
+  ],
+  "repos": 60,
+  "commits": {
+   "human_pre2022": 11885,
+   "ai": 8874
+  },
+  "explicit": {
+   "pct": {
+    "ai": 2.186,
+    "human_pre2022": 5.755
+   },
+   "events": {
+    "ai": 194,
+    "human_pre2022": 684
+   },
+   "per_kloc": {
+    "ai": 0.1066,
+    "human_pre2022": 0.9961
+   },
+   "per_1000_comments": {
+    "ai": 1.587,
+    "human_pre2022": 13.76
+   },
+   "crude_or": 0.366,
+   "crude_ci": [
+    0.3113,
+    0.4303
+   ],
+   "mh_or": 0.3141,
+   "mh_ci": [
+    0.2635,
+    0.3746
+   ],
+   "mh_ci_repo_bootstrap": [
+    0.1811,
+    0.5276
+   ],
+   "mh_repos": 53,
+   "adjusted": {
+    "or": 0.1487,
+    "ci": [
+     0.08436,
+     0.2622
+    ],
+    "p": 4.478e-11,
+    "n": 20759,
+    "repos": 60
+   },
+   "leave_one_repo_out_mh_range": [
+    0.2388,
+    0.3568
+   ],
+   "most_influential_repo": [
+    "near/nearcore",
+    0.2388
+   ],
+   "adjusted_plus_comments": {
+    "or": 0.1198,
+    "ci": [
+     0.06236,
+     0.2301
+    ],
+    "p": 1.886e-10,
+    "n": 20759,
+    "repos": 60
+   },
+   "adjusted_without_5_largest_repos": {
+    "or": 0.1125,
+    "ci": [
+     0.06553,
+     0.193
+    ],
+    "p": 2.213e-15,
+    "n": 17143,
+    "repos": 55
+   },
+   "adjusted_leave_one_out_top10_event_repos": [
+    0.1169,
+    0.1725
+   ],
+   "adjusted_without_top10_event_repos": {
+    "or": 0.1632,
+    "ci": [
+     0.1023,
+     0.2603
+    ],
+    "p": 2.716e-14,
+    "n": 15153,
+    "repos": 50
+   }
+  },
+  "implicit": {
+   "pct": {
+    "ai": 1.24,
+    "human_pre2022": 0.9255
+   },
+   "events": {
+    "ai": 110,
+    "human_pre2022": 110
+   },
+   "per_kloc": {
+    "ai": 0.132,
+    "human_pre2022": 0.797
+   },
+   "per_1000_comments": {
+    "ai": 1.964,
+    "human_pre2022": 11.01
+   },
+   "crude_or": 1.344,
+   "crude_ci": [
+    1.03,
+    1.753
+   ],
+   "mh_or": 0.955,
+   "mh_ci": [
+    0.7121,
+    1.281
+   ],
+   "mh_ci_repo_bootstrap": [
+    0.6526,
+    2.431
+   ],
+   "mh_repos": 36,
+   "adjusted": {
+    "or": 0.4094,
+    "ci": [
+     0.2413,
+     0.6946
+    ],
+    "p": 0.0009297,
+    "n": 20759,
+    "repos": 60
+   },
+   "leave_one_repo_out_mh_range": [
+    0.8996,
+    1.657
+   ],
+   "most_influential_repo": [
+    "Azure/azure-sdk-for-go",
+    1.657
+   ],
+   "adjusted_plus_comments": {
+    "or": 0.3951,
+    "ci": [
+     0.2537,
+     0.6151
+    ],
+    "p": 3.937e-05,
+    "n": 20759,
+    "repos": 60
+   },
+   "adjusted_without_5_largest_repos": {
+    "or": 0.3649,
+    "ci": [
+     0.2079,
+     0.6406
+    ],
+    "p": 0.0004454,
+    "n": 17143,
+    "repos": 55
+   },
+   "adjusted_leave_one_out_top10_event_repos": [
+    0.3885,
+    0.7002
+   ],
+   "adjusted_without_top10_event_repos": {
+    "or": 0.5963,
+    "ci": [
+     0.283,
+     1.256
+    ],
+    "p": 0.174,
+    "n": 14538,
+    "repos": 50
+   }
+  }
+ },
+ "undisclosed_2026_vs_human_pre2022": {
+  "groups": [
+   "undisclosed",
+   "human_pre2022"
+  ],
+  "repos": 60,
+  "commits": {
+   "undisclosed": 11988,
+   "human_pre2022": 11885
+  },
+  "explicit": {
+   "pct": {
+    "undisclosed": 2.611,
+    "human_pre2022": 5.755
+   },
+   "events": {
+    "undisclosed": 313,
+    "human_pre2022": 684
+   },
+   "per_kloc": {
+    "human_pre2022": 0.9961,
+    "undisclosed": 0.3143
+   },
+   "per_1000_comments": {
+    "human_pre2022": 13.76,
+    "undisclosed": 5.754
+   },
+   "crude_or": 0.439,
+   "crude_ci": [
+    0.3831,
+    0.5031
+   ],
+   "mh_or": 0.4415,
+   "mh_ci": [
+    0.3825,
+    0.5097
+   ],
+   "mh_ci_repo_bootstrap": [
+    0.2341,
+    0.7929
+   ],
+   "mh_repos": 53,
+   "adjusted": {
+    "or": 0.2395,
+    "ci": [
+     0.1285,
+     0.4464
+    ],
+    "p": 6.809e-06,
+    "n": 23873,
+    "repos": 60
+   },
+   "leave_one_repo_out_mh_range": [
+    0.3167,
+    0.5039
+   ],
+   "most_influential_repo": [
+    "near/nearcore",
+    0.3167
+   ]
+  },
+  "implicit": {
+   "pct": {
+    "undisclosed": 0.6924,
+    "human_pre2022": 0.9255
+   },
+   "events": {
+    "undisclosed": 83,
+    "human_pre2022": 110
+   },
+   "per_kloc": {
+    "human_pre2022": 0.797,
+    "undisclosed": 0.04561
+   },
+   "per_1000_comments": {
+    "human_pre2022": 11.01,
+    "undisclosed": 0.8351
+   },
+   "crude_or": 0.7463,
+   "crude_ci": [
+    0.5606,
+    0.9935
+   ],
+   "mh_or": 0.8103,
+   "mh_ci": [
+    0.5992,
+    1.096
+   ],
+   "mh_ci_repo_bootstrap": [
+    0.3536,
+    2.344
+   ],
+   "mh_repos": 42,
+   "adjusted": {
+    "or": 0.3375,
+    "ci": [
+     0.1469,
+     0.7754
+    ],
+    "p": 0.01049,
+    "n": 23873,
+    "repos": 60
+   },
+   "leave_one_repo_out_mh_range": [
+    0.7662,
+    1.735
+   ],
+   "most_influential_repo": [
+    "Azure/azure-sdk-for-go",
+    1.735
+   ]
+  }
+ },
+ "sensitivity_no_review_bot": {
+  "explicit": {
+   "or": 0.675,
+   "ci": [
+    0.5079,
+    0.897
+   ],
+   "p": 0.006753,
+   "n": 35953,
+   "repos": 98
+  },
+  "implicit": {
+   "or": 1.102,
+   "ci": [
+    0.7339,
+    1.656
+   ],
+   "p": 0.6387,
+   "n": 35953,
+   "repos": 98
+  }
+ },
+ "sensitivity_agent_is_author_only": {
+  "explicit": {
+   "or": 0.5384,
+   "ci": [
+    0.2594,
+    1.117
+   ],
+   "p": 0.09649,
+   "n": 23017,
+   "repos": 98
+  },
+  "implicit": {
+   "or": 0.5282,
+   "ci": [
+    0.1828,
+    1.526
+   ],
+   "p": 0.2384,
+   "n": 23017,
+   "repos": 98
+  }
+ },
+ "posthoc_without_azure_sdk_for_go": {
+  "undisclosed": {
+   "explicit": {
+    "pct": {
+     "ai": 2.148,
+     "undisclosed": 2.598
+    },
+    "events": {
+     "ai": 320,
+     "undisclosed": 542
+    },
+    "mh_or": 0.9274,
+    "mh_ci": [
+     0.7953,
+     1.081
+    ],
+    "mh_ci_repo_bootstrap": [
+     0.7022,
+     1.329
+    ],
+    "adjusted": {
+     "or": 0.7106,
+     "ci": [
+      0.5393,
+      0.9363
+     ],
+     "p": 0.01519,
+     "n": 35758,
+     "repos": 97
+    }
+   },
+   "implicit": {
+    "pct": {
+     "ai": 0.792,
+     "undisclosed": 0.6951
+    },
+    "events": {
+     "ai": 118,
+     "undisclosed": 145
+    },
+    "mh_or": 1.195,
+    "mh_ci": [
+     0.9137,
+     1.563
+    ],
+    "mh_ci_repo_bootstrap": [
+     0.8517,
+     1.679
+    ],
+    "adjusted": {
+     "or": 0.9062,
+     "ci": [
+      0.6549,
+      1.254
+     ],
+     "p": 0.5523,
+     "n": 35758,
+     "repos": 97
+    }
+   }
+  },
+  "human_pre2022": {
+   "explicit": {
+    "pct": {
+     "ai": 2.239,
+     "human_pre2022": 5.77
+    },
+    "events": {
+     "ai": 192,
+     "human_pre2022": 669
+    },
+    "mh_or": 0.32,
+    "mh_ci": [
+     0.268,
+     0.3821
+    ],
+    "mh_ci_repo_bootstrap": [
+     0.1809,
+     0.5425
+    ],
+    "adjusted": {
+     "or": 0.1371,
+     "ci": [
+      0.0768,
+      0.2447
+     ],
+     "p": 1.793e-11,
+     "n": 20169,
+     "repos": 59
+    }
+   },
+   "implicit": {
+    "pct": {
+     "ai": 0.8281,
+     "human_pre2022": 0.3967
+    },
+    "events": {
+     "ai": 71,
+     "human_pre2022": 46
+    },
+    "mh_or": 1.657,
+    "mh_ci": [
+     1.084,
+     2.533
+    ],
+    "mh_ci_repo_bootstrap": [
+     0.9671,
+     2.822
+    ],
+    "adjusted": {
+     "or": 0.7002,
+     "ci": [
+      0.4583,
+      1.07
+     ],
+     "p": 0.09939,
+     "n": 20169,
+     "repos": 59
+    }
+   }
+  }
+ },
+ "by_agent": {
+  "Claude": {
+   "commits": 8659,
+   "repos": 84,
+   "pct_explicit": 2.344,
+   "pct_implicit": 0.9585,
+   "adj_explicit": {
+    "or": 0.6961,
+    "ci": [
+     0.492,
+     0.9849
+    ],
+    "p": 0.04076,
+    "n": 28009,
+    "repos": 84
+   },
+   "adj_implicit": {
+    "or": 1.044,
+    "ci": [
+     0.704,
+     1.548
+    ],
+    "p": 0.8305,
+    "n": 28009,
+    "repos": 84
+   }
+  },
+  "Codex": {
+   "commits": 374,
+   "repos": 16,
+   "pct_explicit": 5.348,
+   "pct_implicit": 0.5348,
+   "adj_explicit": {
+    "or": 2.364,
+    "ci": [
+     1.419,
+     3.938
+    ],
+    "p": 0.0009509,
+    "n": 5367,
+    "repos": 16
+   },
+   "adj_implicit": null
+  },
+  "Copilot": {
+   "commits": 4248,
+   "repos": 73,
+   "pct_explicit": 1.577,
+   "pct_implicit": 1.295,
+   "adj_explicit": {
+    "or": 0.6148,
+    "ci": [
+     0.4034,
+     0.9368
+    ],
+    "p": 0.0236,
+    "n": 19461,
+    "repos": 73
+   },
+   "adj_implicit": {
+    "or": 1.324,
+    "ci": [
+     0.5079,
+     3.45
+    ],
+    "p": 0.5661,
+    "n": 19461,
+    "repos": 73
+   }
+  },
+  "Cursor": {
+   "commits": 819,
+   "repos": 33,
+   "pct_explicit": 1.465,
+   "pct_implicit": 0.7326,
+   "adj_explicit": {
+    "or": 0.6316,
+    "ci": [
+     0.2942,
+     1.356
+    ],
+    "p": 0.2385,
+    "n": 10234,
+    "repos": 33
+   },
+   "adj_implicit": {
+    "or": 0.8139,
+    "ci": [
+     0.3952,
+     1.676
+    ],
+    "p": 0.5765,
+    "n": 10234,
+    "repos": 33
+   }
+  },
+  "Devin": {
+   "commits": 776,
+   "repos": 5,
+   "pct_explicit": 1.031,
+   "pct_implicit": 1.289,
+   "adj_explicit": {
+    "or": 0.3084,
+    "ci": [
+     0.07013,
+     1.356
+    ],
+    "p": 0.1196,
+    "n": 2476,
+    "repos": 5
+   },
+   "adj_implicit": {
+    "or": 0.5322,
+    "ci": [
+     0.2725,
+     1.039
+    ],
+    "p": 0.06472,
+    "n": 2476,
+    "repos": 5
+   }
+  },
+  "Gemini": {
+   "commits": 39,
+   "repos": 4,
+   "pct_explicit": 7.692,
+   "pct_implicit": 0.0
+  },
+  "Jules": {
+   "commits": 10,
+   "repos": 3,
+   "pct_explicit": 0.0,
+   "pct_implicit": 0.0
+  },
+  "Other": {
+   "commits": 274,
+   "repos": 12,
+   "pct_explicit": 3.285,
+   "pct_implicit": 0.365,
+   "adj_explicit": {
+    "or": 0.8676,
+    "ci": [
+     0.5306,
+     1.419
+    ],
+    "p": 0.5713,
+    "n": 3844,
+    "repos": 12
+   },
+   "adj_implicit": null
+  },
+  "Undisclosed": {
+   "commits": 21065,
+   "repos": 98,
+   "pct_explicit": 2.63,
+   "pct_implicit": 0.7073
+  }
+ },
+ "top_terms": {
+  "explicit|ai": [
+   [
+    "todo",
+    495
+   ],
+   [
+    "workaround",
+    31
+   ],
+   [
+    "should be removed",
+    23
+   ],
+   [
+    "fixme",
+    10
+   ],
+   [
+    "hack",
+    5
+   ],
+   [
+    "should be replaced",
+    5
+   ],
+   [
+    "workarounds",
+    2
+   ],
+   [
+    "need to be implemented",
+    1
+   ]
+  ],
+  "explicit|human_pre2022": [
+   [
+    "todo",
+    1320
+   ],
+   [
+    "fixme",
+    87
+   ],
+   [
+    "workaround",
+    39
+   ],
+   [
+    "hack",
+    28
+   ],
+   [
+    "should be removed",
+    11
+   ],
+   [
+    "temporary workaround",
+    7
+   ],
+   [
+    "xxx",
+    7
+   ],
+   [
+    "should be replaced",
+    3
+   ]
+  ],
+  "explicit|undisclosed": [
+   [
+    "todo",
+    1385
+   ],
+   [
+    "workaround",
+    49
+   ],
+   [
+    "fixme",
+    40
+   ],
+   [
+    "should be removed",
+    17
+   ],
+   [
+    "hack",
+    11
+   ],
+   [
+    "should be replaced",
+    9
+   ],
+   [
+    "xxx",
+    7
+   ],
+   [
+    "temporary workaround",
+    6
+   ]
+  ],
+  "implicit|ai": [
+   [
+    "placeholder for",
+    284
+   ],
+   [
+    "for now",
+    66
+   ],
+   [
+    "not implemented",
+    34
+   ],
+   [
+    "mock implementation",
+    21
+   ],
+   [
+    "in production this",
+    7
+   ],
+   [
+    "not yet implemented",
+    5
+   ],
+   [
+    "in production, this",
+    5
+   ],
+   [
+    "simplified version",
+    4
+   ]
+  ],
+  "implicit|human_pre2022": [
+   [
+    "placeholder for",
+    1122
+   ],
+   [
+    "for now",
+    65
+   ],
+   [
+    "not implemented",
+    16
+   ],
+   [
+    "not yet implemented",
+    2
+   ],
+   [
+    "dummy implementation",
+    1
+   ],
+   [
+    "placeholder until",
+    1
+   ],
+   [
+    "simplified version",
+    1
+   ],
+   [
+    "not supported yet",
+    1
+   ]
+  ],
+  "implicit|undisclosed": [
+   [
+    "for now",
+    101
+   ],
+   [
+    "not implemented",
+    34
+   ],
+   [
+    "placeholder for",
+    30
+   ],
+   [
+    "mock implementation",
+    9
+   ],
+   [
+    "not yet implemented",
+    4
+   ],
+   [
+    "naive implementation",
+    2
+   ],
+   [
+    "placeholder value",
+    2
+   ],
+   [
+    "in a real scenario",
+    2
+   ]
+  ]
+ },
+ "earlier": {
+  "explicit": {
+   "pct": [
+    1.858,
+    2.772
+   ],
+   "crude_or": 0.664,
+   "crude_ci": [
+    0.5936,
+    0.7428
+   ],
+   "mh_or": 0.6193,
+   "mh_ci": [
+    0.5423,
+    0.7072
+   ],
+   "adjusted": {
+    "ratio": 0.4974,
+    "ci": [
+     0.3961,
+     0.6247
+    ],
+    "p": 1.871e-09,
+    "n": 84418
+   },
+   "adjusted_size_only": {
+    "ratio": 0.4693,
+    "ci": [
+     0.378,
+     0.5827
+    ],
+    "p": 7.248e-12,
+    "n": 84418
+   }
+  },
+  "implicit": {
+   "pct": [
+    2.297,
+    0.6495
+   ],
+   "crude_or": 3.596,
+   "crude_ci": [
+    2.928,
+    4.418
+   ],
+   "mh_or": 3.299,
+   "mh_ci": [
+    2.626,
+    4.144
+   ],
+   "adjusted": {
+    "ratio": 2.451,
+    "ci": [
+     1.91,
+     3.144
+    ],
+    "p": 1.793e-12,
+    "n": 84418
+   },
+   "adjusted_size_only": {
+    "ratio": 2.47,
+    "ci": [
+     1.95,
+     3.128
+    ],
+    "p": 6.593e-14,
+    "n": 84418
+   }
+  }
+ },
+ "replicated": {
+  "explicit": true,
+  "implicit": false
+ }
+}

@@ -1,0 +1,301 @@
+id,language,is_test,comment
+C0300,Config/Shell,False,"Below stage won't work until the release stage is added/necessary. / ""Releasing"" is just the package in the repository on github, but there may be some other metadata related / tasks that become necessary later on."
+C0301,Go,False,Package deferred composes secret lookups with their deferred dependencies.
+C0302,JS/TS,True,Refresh to see new dashboards
+C0303,Go,True,"Without a known alias the hint still names the key, with a placeholder for the package."
+C0304,JS/TS,False,"A cell without a user has nothing to edit, so it carries no button / semantics at all."
+C0305,C#,False,Add scope for AcrPull role (granted at registry level).
+C0306,C/C++,False,"PyLong_AsInt entered the public/stable CPython API in 3.13. cuda.bindings / supports Python 3.10+, so provide a file-local backport for older builds. / This is a copy of the CPython implementation; it is `static` (unlike the / original) because this header is compiled into every extension module that / includes it, mirroring the other helpers below."
+C0307,C/C++,True,EBPF_OP_MOV64_REG pc=33 dst=r1 src=r6 offset=0 imm=0
+C0308,JS/TS,True,Verify basic structure is present
+C0309,Go,False,placeholder for future optional parameters
+C0310,Go,False,placeholder for future optional parameters
+C0311,C/C++,False,we will use unportable deserialize interface / This will reduce the serialized size of a bitmap
+C0312,JS/TS,False,The idea of ranges is that they show the commitment or enthusiasm of traders. Large or increasing ranges suggest / traders prepared to continue to bid up or sell down a stock through the course of the day. Decreasing range suggests / waning interest.
+C0313,Go,True,Generated from example definition: 2026-06-01/GenerateDetailedCostReportBySubscriptionAndTimePeriod.json
+C0314,Rust,False,"An unknown / ABSENT predecessor (never held on this node) is a clean / no-op that writes NO marker (M1): nothing to migrate → nothing to seal, so / a later re-registration re-checks cheaply (and would pick it up if its / secrets arrived). This also denies a client the ability to drive marker / writes with bogus keys."
+C0315,Other,False,Memoized on defined? rather than ||= because nil is a real answer we must not recompute.
+C0316,Rust,False,"Pool executors share one node's counter, so two unregisters can land / together. A `load`-then-`fetch_sub` pair (what this replaced) would let / both observe `1` and both subtract, wrapping to `usize::MAX` — / permanently above `MAX_CREATED_DELEGATES_PER_NODE`, which would wedge the / node into rejecting every later delegate creation. / A barrier lines the racers up on the same slot, and the round repeats, / because a wrap is a race and one round proves litt"
+C0317,C#,False,"For now, we rely on the base state being set appropriately in constraint / construction."
+C0318,JS/TS,False,@param {string} opt / @returns {string}
+C0319,C/C++,True,EBPF_OP_EXIT pc=35 dst=r0 src=r0 offset=0 imm=0
+C0320,C/C++,False,Set the GraphCtx in thread-local storage.
+C0321,JS/TS,True,"getBoundingClientRect() returns {width:0, height:0} for this plain inline <span> on / Obscura's layout engine, even though it renders with visible text and correct / display/visibility computed styles (verified directly) — a layout-engine gap for / dimensionless inline elements, distinct from the already-known visibility-inheritance bug."
+C0322,Rust,False,"Creates a protocol instance scoped to one gateway connection, carrying / the certificate thumbprint captured on its TLS handshake."
+C0323,Go,False,Hint contains presentation-independent upgrade guidance. / Condition must be displayed before Command; it is never an unconditional action.
+C0324,Rust,False,Internal queue state: per-lane FIFO ordering + HashMap for dedup lookup.
+C0325,JS/TS,False,Flow: invisible fails → visible challenge → signup
+C0326,C/C++,False,TODO: keep running estimates.
+C0327,JVM,False,TODO: convert to new analyzer
+C0328,Other,True,"A cached nil is reserved for ""definitely not a manifest list"" / (single-platform). A transient fetch failure must not be cached as nil, / otherwise single_platform_image? would permanently misclassify the tag as / single-platform and short-circuit same-content suppression."
+C0329,JS/TS,False,Internal: Call stage by record. Never throws for a failure of the call.
+C0330,JS/TS,False,"if (!route.endsWith('/*')) throw new Error('""route"" must end with ""/*"".');"
+C0331,Rust,False,"Signature on (sync_hash, epoch_height, shards), the only one older nodes verify. / TODO(<name>): Stop sending it in the release after next. Nodes on this release / drop infos without it, so the next release must still send it."
+C0332,Go,True,TestValidateAtmosFileRoutesConfigDocuments confirms atmos.yaml documents get / schema diagnostics instead of stack heuristics (and vice versa).
+C0333,Rust,False,"! Package F1: the type of a JSON Schema (`spec/packages/f01-host-types.md` / ! 3 and 4). / ! / ! The mapping walks only what sections 3.1 to 3.8 read, and checks a / ! keyword only where it reads it. A schema that a `$ref` names is mapped / ! once, by its place in the document, and its type is shared: the type's / ! element and record slots are reference-counted, so two `$ref`s to one / ! definition at each of k levels make k types, not 2^k (3.10 item 5)."
+C0334,JS/TS,False,"Classic dual-SMA crossover: a fast SMA and a slow SMA. Each has its own bar count / *and* its own timeframe, so you can cross, say, an SMA10 on 1-minute bars against an / SMA20 on 5-minute bars. When the fast SMA crosses *above* the slow one the trend has / turned up, so buy; when it crosses *below*, the trend has turned down, so sell. Both / entries and exits are market orders using the full available balance."
+C0335,C#,False,"The example imagines a class, ClassWithMicrosoftIdentityModelDependency, which exposes ValidateToken, a method calling the / Microsoft.IdentityModel library and GetTokenValidationParameters which retrieves the <see cref=""TokenValidationParameters""/> / the code under test actually uses. Note that it's important to use the real <see cref=""TokenValidationParameters""/> since that / will allow the unit tests to actually confirm if there's a hole in the vali"
+C0336,JS/TS,False,"!! empty string type is considered 0, * !!"
+C0337,Config/Shell,False,"NOTE: The alias name ""PSPackagesOfficial"" is intentionally reused here even / for the NonOfficial pipeline source. Downstream shared templates (for example, / release-validate-sdk.yml and release-upload-buildinfo.yml) reference artifacts / using `download: PSPackagesOfficial`, so changing this alias would break them."
+C0338,Rust,True,Each producer is picked from the first node's head epoch but answers at its own / head. Returns `None` when it is already in a later epoch and no longer tracks / the shard; the next call picks the producer of that later epoch.
+C0339,Rust,False,"Ensure Elt is allocated as a fresh variable with an equality constraint. / Always allocates a new variable and constrains it equal to the current / value, guaranteeing consistent R1CS variable count regardless of whether / `self` is `Allocated` or `Num`."
+C0340,C/C++,False,"But we are already protected against this; since the symbol is public, / this check would fire and tell you to set a visibility attribute / (helpfully flagging all re-decls as well). Conflicting visibility is / also ok since that's a regular old compiler error."
+C0341,JS/TS,False,TODO: Type-aware auto-fix would let us fix all cases correctly. / OXC JS plugins don't currently expose TypeScript type information. / See: https://github.com/oxc-project/oxc/discussions/10342
+C0342,JS/TS,True,This is a simple enum with strings
+C0343,JS/TS,False,Note: this is obviously a sketchy looking cast. And it's true; the shapes don't / line up. But it just so happens that we don't hit any bugs with the current / implementation of the function. This will all go away once everything uses / backend.FunctionSpec.
+C0344,C#,False,Copyright <name>
+C0345,C/C++,False,@param[in] ring Pointer to an ebpf_ring_descriptor_t describing allocated pages. / @return Base virtual address of the data region allocation.
+C0346,Rust,False,"# let mut external = MockedExternal::new(); / external.storage_set(b""key1"", b""value1337"").unwrap(); / external.storage_set(b""key2"", b""value1337"").unwrap(); / assert_eq!(external.storage_remove_subtree(b""key""), Ok(())); / assert!(!external.storage_has_key(b""key1"").unwrap()); / assert!(!external.storage_has_key(b""key2"").unwrap()); / ```"
+C0347,Go,False,placeholder for future optional parameters
+C0348,Go,True,installerWithLockedChecksum creates an installer with one current-platform artifact entry.
+C0349,JS/TS,True,"Child environments (03 3.3.2, rulings CH2 to CH4): the case format cannot / state a parent and a child."
+C0350,JVM,False,"different path, so the request must not succeed or redirect. / TODO #69125: an unknown path under /api/external/** answers 500 instead of 404, so this / cannot distinguish ""not found"" from a server error yet. Tighten to 404 once that is fixed."
+C0351,Go,False,placeholder for future optional parameters
+C0352,Go,False,placeholder for future optional parameters
+C0353,Rust,False,Enforce lockfile provenance expectation
+C0354,Other,False,"{country}"" if country.present?}. Please double-check it and re-save your address. If you're sure it's correct (for example, a newly built address), you don't need to do anything — we'll automatically re-check it every few days for up to #{weeks} weeks."","
+C0355,JS/TS,False,"A placeholder for content that is still loading, pulsing until it lands. Draw the row as it / will look, with a bone where each piece of text or picture goes, so nothing moves when the / content arrives."
+C0356,Rust,False,"Only forward **terminal** Response/ResponseStreaming messages. / Non-terminal messages (Request, RequestStreaming, ForwardingAck, / BroadcastTo, SuccessfulUpdate) must NOT be forwarded: they would / fill the capacity-1 reply channel and cause classify_reply to / fail with Unexpected (Phase 2b bug 2)."
+C0357,Go,False,RawResponse contains the underlying HTTP response.
+C0358,Rust,False,"The reverse of `names`. A label test runs per row (`n:Person` for every row of / a scan), so finding a name must not walk the list: with 500 labels registered, / `MATCH (n) WHERE n:Person RETURN count(n)` over 10k nodes measured 2.1x the same / query on a one-label schema, all of it in the walk."
+C0359,JS/TS,False,"If a change happened, but it is too complex or impossible to represent by / the `SimpleChange` tuple, the `void` value can be emitted instead. For the / most basic implementation, one can always emit `null` on every change."
+C0360,C/C++,False,No transaction-specific invariants yet (future work).
+C0361,Go,False,validateAffectedInput requires an explicit complete inventory before any rule / can turn a false condition into a non-blocking decision. Actual completeness / is the trusted collector's responsibility; flags alone do not prove it.
+C0362,JS/TS,False,"We use Sentry's Replay integration below for error debugging. Keep / PostHog session recording off to avoid loading its lazy recorder, which / is the source of Sentry issue STACK-SERVER-1NK: / ""Called on script loaded before session recording is available"". / PostHog documents `disable_session_recording: true` as the config-level / way to prevent automatic web session recording. / Source: https://posthog.com/docs/session-replay/how-to-control-which-sessions-"
+C0363,Go,False,EncryptionConfigType - The type of encryption configuration being used. Currently the only supported types are 'UserManaged' and 'ServiceManaged'.
+C0364,C/C++,False,"`opt.narenas` is fixed at startup, and `arena.<i>.dirty_decay_ms` resolves its arena / through arena_get() -- which is also where its EFAULT for an arena that does not exist yet / comes from. A refresh would only walk every arena merging statistics under ctl_mtx."
+C0365,Go,False,ApplicationDefinitionsListBySubscriptionPager provides operations for iterating over paged responses.
+C0366,Rust,True,"`03-host.md` 3.7.1: present, and its value not specified."
+C0367,JS/TS,False,"copyMap: a `{ keys: Passable[], values: Passable[] }` record in which keys are unique and both arrays have the same length / TODO: A valid copyMap payload must be a reverse sorted array."
+C0368,JS/TS,True,"Unavailable shape surfaces the reason so callers can tell / ""no data"" apart from ""no changes"" (regression for QA #1/#12)."
+C0369,C/C++,False,"TODO(<name>): If gather doesn't exist, we could try and implement it ourselves. The / NCCL docs show an example implementation / https://docs.nvidia.com/deeplearning/nccl/user-guide/docs/usage/p2p.html#all-to-one-gather"
+C0370,Config/Shell,False,Keep in sync with the mypy pin in pyproject.toml
+C0371,Go,False,Terraform-specific: resolve required_version (DEV-3124). / Uses the same precedence as command: global -> base component -> component -> overrides.
+C0372,Other,True,No cargo config in the parent (repository root) directory
+C0373,JS/TS,False,"Licensed to the Apache Software Foundation (ASF) under one / or more contributor license agreements.  See the NOTICE file / distributed with this work for additional information / regarding copyright <name> / to you under the Apache License, Version 2.0 (the / ""License""); you may not use this file except in compliance / with the License.  You may obtain a copy of the License at"
+C0374,Go,False,placeholder for future optional parameters
+C0375,Rust,False,"The stories of `Kbd.stories.tsx`. Keys are written as macOS writes them, which `kbd` shows / as Ctrl and Shift elsewhere. A button's quieter keys aren't here: this client has no keys in / a button."
+C0376,C/C++,False,which is especially helpful when using lambdas as the functor.
+C0377,Rust,False,Since we don't allow NaN values in the construction of Location / we can safely assume that an equivalence relation holds.
+C0378,C/C++,True,EBPF_OP_MOV64_IMM pc=1 dst=r6 src=r0 offset=0 imm=1
+C0379,JS/TS,False,"Planned without it, the holding would count for nothing and could lose its floor; nothing moves instead."
+C0380,C/C++,True,".fail. expects compilation to fail, but this would only fail at runtime with NVRTC / UNSUPPORTED: nvrtc"
+C0381,Rust,False,The same contract with the same cost IS shed once the read ages / past the cost window — proving the gate is the recent access.
+C0382,C#,False,Release the open file handles
+C0383,C/C++,False,Check if this is the last key
+C0384,Config/Shell,False,Note: This file is only used for Atlantis local development
+C0385,C/C++,False,"Common behavior: / 1) Calls to ebpf_epoch_free mark the memory with _ebpf_current_epoch, atomically increment it and insert the memory / into the _ebpf_epoch_cpu_table[cpu_id].free_list while holding the _ebpf_epoch_cpu_table[cpu_id].free_list_lock. / 2) During ebpf_epoch_exit all entries in _ebpf_epoch_cpu_table[cpu_id].free_list where freed_epoch < / _ebpf_release_epoch are freed using ebpf_free. / 3) During ebpf_epoch_flush the minimum epoch is computed"
+C0386,C/C++,False,"A value absent from the dictionary encodes to std::numeric_limits<DictId>::max() (a guaranteed-absent / sentinel). This makes equality/membership comparisons against it behave correctly, but it must not be / used for order comparison. A NULL input value encodes to NULL."
+C0387,Python,False,This source code is licensed under the terms described in the LICENSE file in / the root directory of this source tree.
+C0388,JS/TS,False,Stops polling early when the caller (e.g. a closing modal) is no longer interested.
+C0389,C/C++,False,Resolve label ID at runtime.
+C0390,Rust,True,"TODO(<name>): SPICE does not save receipts to DBCol::Receipts, see #17045."
+C0391,Config/Shell,False,TODO: remove the numpy wheel steps once 3.15 is officially supported
+C0392,Rust,False,"A later format with a field this node does not know, and a list with / bytes after it: rewriting either would drop what is not understood."
+C0393,JVM,False,@param body The body parameter. / @param requestOptions The options to configure the HTTP request before HTTP client sends it. / @throws HttpResponseException thrown if the request is rejected by server. / @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401. / @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404. / @throws ResourceModifiedException thrown if the re
+C0394,Go,False,"For PATs (Personal Access Tokens), we cannot issue OAuth scope challenges / like we can with OAuth apps. Instead, we hide tools that require scopes / the token doesn't have."
+C0395,C/C++,False,Either / 1. Allocation that was made outside the validation scope is being freed here / or / 2. Allocation that is not managed by profiling allocator is being freed. / Example of the second type / Tensor out; / for (....) { / { / CPUProfilingAllocator / out = ...some op (This also frees previous memory held by out) / } / out is used.. / }
+C0396,Python,True,No stacktrace found for following nodes
+C0397,Config/Shell,False,"A concurrency group only ever runs one run at a time, so the sha is part of the group on main/dev: / otherwise consecutive dev pushes queue behind each other (and GitHub cancels the older queued run), / so one slow or hung run silently skips CI for every commit after it. PRs and feature branches stay / grouped per ref, where cancelling superseded runs is what we want."
+C0398,Go,False,NewOperationsClient creates a new instance of OperationsClient with the specified values. / - credential - used to authorize requests. Usually a credential from azidentity. / - options - Contains optional client configuration. Pass nil to accept the default values.
+C0399,Python,True,$ cfgdefines=with_vararg cfgdefines=args
+C0400,Rust,False,Construction-only dependencies shared with every per-shard executor. Bundled / so `PerShardChunkExecutor::new` takes one argument instead of eight; the / coordinator keeps its own clones (the apply path stays coordinator-side for now).
+C0401,Rust,False,"20.7: `??`, `&&` and `||` join their operands."
+C0402,Go,False,placeholder for future optional parameters
+C0403,Go,False,"REQUIRED; Name of access policy under specific access policy assignment. Only ""default"" policy is supported for now."
+C0404,Rust,False,Go modules have no `v` there.
+C0405,Rust,False,"Emergency fallback - if there are no nodes that can handle the query, try the local / one, although it'll probably fail. / TODO(<name>): maybe remove when we're confident in the logic."
+C0406,Python,True,"Once its pick is final, MultiKernelCall binds the picked sub-kernel's run, / which later launches would take without going through _record_launches."
+C0407,Rust,False,"64KB transfer (multiple packets, tests retransmission)"
+C0408,Rust,False,"One pass over the predicate's results: the elements that passed / when the sink reads them, the per-element tallies when it counts."
+C0409,Go,False,Status is the operation outcome: success or failure.
+C0410,Go,False,READ-ONLY; The tenant ID associated with the management group. Populated only when managementGroupId is populated.
+C0411,JS/TS,True,Install:  npm install openai / Run from `packages/telemetry/typescript/`: / npx tsx --env-file=examples/.env examples/test_project_scoping_multi.ts
+C0412,Rust,False,b = atoms(b); / f = atoms(f);
+C0413,JS/TS,False,"refactor: there are different dialogs, some uses createDialog some dont"
+C0414,Go,False,NotDone returns true if the enumeration should be started or is not yet complete.
+C0415,Go,True,"TestApplyTo merely tests that ApplyTo is called, its internal / logic is tested elsewhere"
+C0416,Python,False,Use Redis time and one hash tag so acquisition is atomic on Redis Cluster too.
+C0417,C/C++,False,Transaction reduce-relay feature
+C0418,JS/TS,False,Server-recorded file name for the uploaded attachment.
+C0419,JS/TS,True,"Verify outbox shows sent (poll for the terminal status; the row flips ""sending"" -> ""sent"" / a moment after the mailbox receives the message, so a single read races it)"
+C0420,C/C++,True,".fail. expects compilation to fail, but this would only fail at runtime with NVRTC / UNSUPPORTED: nvrtc"
+C0421,JS/TS,True,This is a simple array with booleans
+C0422,Go,True,"TestExecuteCommandPipeline_ExecMetadataOutput_NotPoisonedByWorkspaceSelect / reproduces the exact reported production bug: workspace-select's own / incidental output contains a ""No changes."" lookalike string, but the main / plan invocation's own output has a real ""Plan: N to add..."" summary. The / info.ExecMetadataRawOutput field (the exec-metadata parser's input) must / reflect only the main command's own output — never workspace-select's — while a / caller"
+C0423,Rust,False,"The branches of the lanes worked on in `checkout`, top first."
+C0424,Python,True,"One file ends inside the second key: the module refuses that key. / One ends right after the first: the module refuses nothing, and the / server fails reading the next key. One ends after the last key: the / graph is whole, and only the end of the file is missing."
+C0425,C/C++,False,Keeps parent alive for child/branch graphs
+C0426,Rust,False,"! let opts = LoadOptions { / !     expected: Expected::text(""{port: int}""), / !     max: 1, / ! }; / ! let got = load_value(&env, ""{port: 8080}"", &vars, opts).unwrap(); / ! assert!(matches!(got, risor::Data::Map(_)));"
+C0427,Go,False,go:linkname IsAliasSymbolDeclaration github.com/microsoft/TypeScript/tsc/internal/ast.IsAliasSymbolDeclaration
+C0428,Config/Shell,False,- mcr.microsoft.com/dotnet-buildtools/prereqs:azurelinux-3.0-binlog-mcp-amd64
+C0429,Python,False,"We're ignoring other relationals for now. If you need to / account for relationals, then you may need a solver solution."
+C0430,JVM,False,@param requestOptions The options to configure the HTTP request before HTTP client sends it. / @throws HttpResponseException thrown if the request is rejected by server. / @throws ClientAuthenticationException thrown if the request is rejected by server on status code 401. / @throws ResourceNotFoundException thrown if the request is rejected by server on status code 404. / @throws ResourceModifiedException thrown if the request is rejected by server on s
+C0431,Go,True,mockAuthConfig returns a minimal AtmosConfiguration for testing.
+C0432,JVM,False,"Computes a content hash for the semantic tree. / The hash is structurally sensitive — child hashes are folded sequentially, / so any node addition/removal produces a different hash."
+C0433,Rust,True,"Run `wat` under every available VM with the flags of `setup`. Returns nothing on / success; the caller asserts through `expected`: the bytes the contract returns, or / `None` for a contract that must fail to link."
+C0434,Go,False,WeekDayMonday - Schedule will run on Monday
+C0435,Rust,False,"The engine issues the id; `RunningInstance::new` is what normally / records the MEM_ADDR entry, so stand in for it here."
+C0436,JVM,False,"camunda.secrets.cache.ttl}). Listing returns every secret under the path prefix, matched / case-insensitively and without the prefix, disabled, expired and not yet active ones included; it / reads no value. Container mode is not implemented yet (camunda/camunda#67226): every name is / reported as not found and no names are listed."
+C0437,C#,False,"If it's a string literal or string variable, use Directory.Exists(path) / If it's a DirectoryInfo, use directoryInfo.Exists / We'll detect string literals for now and use Directory.Exists"
+C0438,C#,False,a .proj file mixing a glob with an explicit reference should map both
+C0439,C#,True,"NOTE: This is not currently validated and there's no way to enforce its presence. / It may be enforceable in the future, in which case this will be updated with proper checks."
+C0440,C/C++,False,===-- udivmodti4.c - Implement __udivmodti4 -----------------------------===//
+C0441,Rust,True,§6.1: an unknown name adds no option.
+C0442,JVM,False,The instrumentation configuration for HTTP requests and responses.
+C0443,Go,False,MarshalJSON implements the json.Marshaller interface for type AssignmentOperationList.
+C0444,C/C++,False,"Find the entry that is greater than or equal to the new transaction, / then decrement the iterator."
+C0445,Go,True,Create minimal config for testing.
+C0446,Go,False,NewKeyVaultServerTransport creates a new instance of KeyVaultServerTransport with the provided implementation. / The returned KeyVaultServerTransport instance is connected to an instance of ekm.KeyVaultClient via the / azcore.ClientOptions.Transporter field in the client's constructor parameters.
+C0447,Go,False,placeholder for future optional parameters
+C0448,Go,False,go:linkname EscapeAllInternalSymbolNames github.com/microsoft/typescript-go/internal/ast.EscapeAllInternalSymbolNames
+C0449,C#,True,"THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR / IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, / FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE / AUTHORS OR COPYRIGHT <name> / LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, / OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN / THE SOFTWARE."
+C0450,Go,False,The reason for approval/rejection of the connection.
+C0451,Rust,False,"**Pattern**: Uses `tokio::spawn` for sender/receiver tasks with / synchronization delay (100ms, required by mock transport). / Limited to 16KB transfers for reliability with mock transport."
+C0452,C#,False,"THE SOFTWARE IS PROVIDED ""AS IS"", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR / IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, / FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE / AUTHORS OR COPYRIGHT <name> / LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, / OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN / THE SOFTWARE."
+C0453,JS/TS,True,Custom message: Not Implemented
+C0454,Config/Shell,False,"Pinned exactly to rc.11. ort 2.0.0-rc.12 made SessionOptionsPointer / !Sync, which removes Send+Sync from ort::Error<SessionBuilder> and / breaks `?`-conversion into anyhow::Error throughout ck-embed::mixedbread. / Without the `=` pin, a fresh `cargo install ck-search` (no --locked) / upgrades to rc.12 and 36 errors cascade. See: / https://github.com/BeaconBay/ck/pull/<TODO> for follow-up to evaluate rc.12."
+C0455,JVM,False,"This method is invoked from 'buildInnerClient'/'buildClient' method. / Developer can customize this method, to validate that the necessary conditions are met for the new client."
+C0456,Go,False,BeginDelete - Delete a client group.
+C0457,Config/Shell,False,Comment to post when marking as stale. Set to `false` to disable
+C0458,JS/TS,False,The rule scope is chosen on create and fixed on edit.
+C0459,Go,True,Second call: return the created reference
+C0460,Go,False,"Always canonicalize so that names set directly in Go code / (e.g., accountRegion{Name: ""East US""}) match the canonicalized / prefLocations produced by newRegionId / UnmarshalJSON."
+C0461,Go,False,end is the exclusive end of the line's echo once closed.
+C0462,JS/TS,False,"Migrates `threadName: undefined` once. A historical conversation with real / content keeps its session name as the thread title (no model call). A / session without title-worthy content — cleared under the old semantics / (which used `undefined` as ""pending"") or never chatted in — becomes `''` / so the next successful reply still gets first-turn AI naming instead of / resurrecting the old session name."
+C0463,Rust,False,"Shrinking keeps the removal tier as well as the property. The only smaller / candidate still breaks idempotence, but settles after a rewrite, which is / report-only: accepting it would turn removal-eligible evidence into evidence / no peer may act on."
+C0464,Go,True,You could use page here. We use blank identifier for just demo purposes.
+C0465,JS/TS,False,Sync local state when workflow changes
+C0466,Config/Shell,False,Auto-pass rule-review/findings for merge queue commits. / Findings were already acknowledged on the PR; the merge queue creates new / merge commits that would never receive this commit status otherwise.
+C0467,Go,False,Association - The resource definition of this association.
+C0468,Go,False,placeholder for future optional parameters
+C0469,C#,False,Create the try-catch replacement / Exception? ex = null; / try { actionBody; } catch (Exception e) { ex = e; }
+C0470,Rust,True,"! W3C SVG 2, css-masking-1 and css-transforms-1 properties under the `lynx` / ! feature. They are outside Lynx's own property list; the engine's document / ! tree can contain SVG-namespace elements, and stylo computes these for them. / ! / ! The engine-agnostic SVG longhands (`fill*`, `stroke*`, `cx`, `cy`, `r`, / ! `rx`, `ry`, `x`, `y`, `d`) are seeded in `lynx_properties.txt`. The / ! pref-gated `clip-rule`, `paint-order`, `stop-color`, `stop-opacity`, / ! `"
+C0471,Go,False,"The value of the secret. NOTE: 'value' will never be returned from the service, as APIs using this model are is intended for internal use in ARM deployments. / Users should use the data-plane REST / service for interaction with vault secrets."
+C0472,Go,False,MarshalJSON implements the json.Marshaller interface for type DefaultRolloutSpecification.
+C0473,JS/TS,True,The `components.securitySchemes` key from the OpenAPI spec.
+C0474,Go,True,Live template functions fail only in a static render.
+C0475,Config/Shell,False,TODO: Remove this fallback once all supported versions have the toolset folder.
+C0476,Go,False,placeholder for future optional parameters
+C0477,JVM,True,"INSERT path: a SubmittedCombined outcome MUST drive the shared / TabletPreSplitCoordinator.awaitCombinedJobAllowingFallback exactly once / (the single await call site). Sampler returns a non-empty SampleSet, / grouper returns a non-empty list, the coordinator returns / SubmittedCombined; the await helper itself is stubbed via MockedStatic / and its inner polling behavior is covered by the dedicated semantic / tests above (awaitReturnsImmediatelyWhenJobAlread"
+C0478,JS/TS,False,Recovery placeholder for source that could not form a recognized statement.
+C0479,Go,True,Generated from example definition: 2026-06-15-preview/Topics_Update.json
+C0480,Go,False,placeholder for future optional parameters
+C0481,Config/Shell,False,TODO: This is a legacy variable that we eventually want to get rid of in / favor of GPU_ARCH_VERSION
+C0482,Python,False,"What a checker ends each broken line with, for the gate to sort them by. A line without its mark holds the work."
+C0483,C#,False,<summary> / Write the indentation. / </summary>
+C0484,JS/TS,False,sure? - almost sure is wrong
+C0485,C/C++,False,@param[in] context Unused.
+C0486,JS/TS,True,This is a simple string property
+C0487,Other,False,"Returns an env hash that sets Yarn Berry's YARN_NPM_MINIMAL_AGE_GATE. / Security updates set it to 0 so a release-age gate never blocks a fix / (this intentionally overrides any `.yarnrc.yml` gate). Regular updates set / it to the dependabot.yml cooldown floor (in minutes) so yarn holds / transitive dependencies back to versions at least that old. For regular / updates an explicit `npmMinimalAgeGate` in .yarnrc.yml takes precedence, / so it is left untouched"
+C0488,Rust,True,The child's `b` replaces the parent's; `a` is kept.
+C0489,Rust,False,"The merge above is not unmetered work. Cost-pressure eviction / (#4861/#4903) attributes per-contract WASM CPU, fan-out bytes and / broadcast MESSAGE rate, and sheds a zero-demand contract whose / attributed cost is sustained above the floor — it measures the work / actually done rather than a fixed rate, which is the control that / fits a storm. Governance meters the same traffic. So the 5x lands on / an axis that is already watched, rather than on an unwat"
+C0490,JS/TS,False,TODO: Shall we allow changing this?
+C0491,Python,True,"an unknown similarity function is refused whatever the / dimension, including 0 (an index no vector can enter)"
+C0492,Rust,False,"A variable as the parser writes it, before binding."
+C0493,JS/TS,True,Any body that you want to add to your request.
+C0494,JS/TS,False,"Delete the block. If not implemented, means that the protocol does not / support deletion of blocks. For example, it may be possible to delete / a block on a central server, but not on a peer-to-peer network."
+C0495,Rust,False,TODO(<name>): Check if the *next* block is the last block of the epoch
+C0496,Go,False,A component key removed by !unset may have needed a placeholder for / object conversion. Preserve its absence from the evaluated value.
+C0497,JS/TS,False,Shows another panel tab; `webTab` picks the browser tab of the `web` tab.
+C0498,C/C++,False,"Fixed-layout header at the start of every blob. Packed POD; layout is / part of the on-disk format, do not reorder."
+C0499,JS/TS,False,TODO(<name>): keep local range inputs in sync with externally-controlled filter updates.
+C0500,C#,False,"<summary> / Create a span for an outbox circuit breaker state transition (trip, re-trip, or reset) / </summary> / <param name=""info"">The attributes of the circuit breaker transition</param> / <param name=""options"">How deep should the instrumentation go?</param> / <returns>A new span named ""{topic} {operation}""</returns>"
+C0501,JS/TS,False,"`preserveSearchParams=true` is for the issues analytics panel (popover is on the issues page / itself), where lifecycle, time filter and sort search params should survive the row-click / navigation. `false` (default) ships a fresh `{ issueId }` search — used by the traces / overview popover, which navigates cross-route. The `to` is always the absolute issues path / either way; only the search-params merge behavior differs."
+C0502,C/C++,False,"Check AMM pool product invariant after an AMM operation that changes LP tokens / (deposit/withdraw/clawback). / Returns tecPRECISION_LOSS if sqrt(asset1 * asset2) < newLPTokenBalance beyond / the invariant tolerance, / tesSUCCESS otherwise. Skips check when newLPTokenBalance is zero (last withdrawal)."
+C0503,Go,True,"TestPact_UploadExecMetadata_BlobURL verifies the consumer contract for the / out-of-band delivery path (FR-011, research.md Decision 16): when the / marshaled record is at/over the payload size threshold, the client first / calls POST /api/v1/atmos/exec/data (keyed by execution_id) to upload Data, / then sends POST /api/v1/atmos/exec with Data replaced by the returned URL / (a JSON string, not an inline object) — replacing the retired multi-chunk / model (no"
+C0504,Config/Shell,False,TODO: drop --no-deps once we upgrade to a litellm version with looser dependencies.
+C0505,Go,False,placeholder for future optional parameters
+C0506,Go,True,"TestEmulatorChangeFeed_F1_SubRangeOfPhysicalRange exercises the original / F1 bug pattern: a customer-supplied FeedRange that is a STRICT SUB-RANGE / of a physical PK range (i.e., does not exact-match any pkrange boundary). / Pre-F1 this returned silent no-data via the toHeaders exact-match path; / post-F1 the overlap-resolution upstream finds the containing physical / range and routes the request to it."
+C0507,Rust,False,"Divide the tokens of a template's part (F2 2.2), from `from`, just after / its `${{` at `dollar`. Returns the tokens, with no `Eof`, and the offset / of the closing brace. The end of the text before the closing brace is / `unterminated-string` from the `$` to the end; a literal or comment of the / part that is itself unterminated is met first."
+C0508,C/C++,True,EBPF_OP_LDDW pc=199 dst=r1 src=r1 offset=0 imm=1
+C0509,C#,True,"<summary> / A public field declared as <c>object</c> that holds an array gives one row per element in both modes. Before / this PR every field went through the attribute's reflection fallback, which decides from the runtime value; the / generated factory for a field must keep doing so rather than pass the whole array as one argument. / </summary>"
+C0510,JS/TS,True,"A port nothing listens on: bind one, note it, release it. Guessing `port + 1` races with anything else on the machine."
+C0511,C/C++,True,"Queries and guarantees standing in for real guarantees like an upper bound on the total number of items. One of them / carries runtime state to exercise that guarantees, unlike requirements, are stored by value."
+C0512,Go,False,placeholder for future optional parameters
+C0513,JS/TS,True,Mock GET /api/input_prompt (refetch after hide - returns empty)
+C0514,Go,False,tiersJSON is ownership_duration_tiers as stored.
+C0515,Rust,True,"Same guards as graceful_shutdown_exit_code.rs: no telemetry, an / INFO file log whatever CI exports, and the QUIC mode from the / arguments alone."
+C0516,JS/TS,False,Disabled for now because perhaps confusing
+C0517,Config/Shell,False,Check that openapi.yml was generated
+C0518,JS/TS,True,"Regression probe for the destroy-vs-supersede fix above: load(A), / then load(B) (superseding A), then destroy() -- all synchronously, / no await between them. A was genuinely superseded *before* destroy() / ever ran, so it must still resolve (swallowed) even though, by the / time its rejection handler finally runs (a later microtask), / destroy() has *also* torn the instance down. Only B (the load that / was still live at destroy time) should reject and emi"
+C0519,Go,False,TransferDeadLetterMessageCount is the number of messages transfer-messages which are dead-lettered / into transfer-dead-letter subqueue.
+C0520,Go,False,MarshalJSON implements the json.Marshaller interface for type ServiceProperties.
+C0521,Go,True,Generated from example definition: 2026-03-15-preview/ConnectedPartnerResources_List.json
+C0522,Go,False,"Poll fetches the latest state of the LRO.  It returns an HTTP response or error. / If the LRO has completed successfully, the poller's state is updated and the HTTP / response is returned. / If the LRO has completed with failure or was cancelled, the poller's state is / updated and the error is returned. / If the LRO has not reached a terminal state, the poller's state is updated and / the latest HTTP response is returned. / If Poll fails, the poller's state i"
+C0523,Go,False,"start deleted object polling. Periodically collects / objects that are expected by the Tracker, but are deleted"
+C0524,Rust,False,"Between two samples, the path waited on the peer's credit when all of / these held: / - a send still had data to write ([`Writers`]); / - quinn reported a write blocked by the peer's limit: a DATA_BLOCKED or / STREAM_DATA_BLOCKED frame was sent in the interval, or one was sent / earlier and no STREAM frame has been sent since (a credit raise that / lets the blocked send go on shows as STREAM frames; one that does not, / such as MAX_STREAM_DATA for another stre"
+C0525,Config/Shell,False,TODO: run celery in detached state
+C0526,C/C++,True,Logs implementation that creates TestSink instances.
+C0527,JVM,False,@deprecated Use {@link #batchOperationKey(String)} instead.
+C0528,JS/TS,False,"Span of the session's last change to this record, for deep-linking to that change; `null` if none."
+C0529,JS/TS,False,Return for testing purposes.
+C0530,JS/TS,True,"The real ingest API returns the message row's `content` map verbatim, / including `tool_calls` once a turn's calls resolve server-side / (services/agent/server/agent_handler.go's getMessages sets / messageResponse.Content = m.Content directly). Stand in for that GET / response here. / /messages', (route) => { / if (route.request().method() !== 'GET') return route.fallback() / const request = promptHistory.requests.at(0) / if (!request) return route.fallback() / co"
+C0531,C/C++,True,UNSUPPORTED: force-tile / error: calling a __host__ __device__ function in tile is not allowed
+C0532,JS/TS,False,Exports everything buffered so far. Concurrent callers share one export.
+C0533,C#,True,wait up to 60 seconds for the task(s) to complete
+C0534,C/C++,True,provider_binding_context = NULL; / provider_dispatch = NULL;
+C0535,Go,False,placeholder for future optional parameters
+C0536,Rust,False,"The body also fails when it is not what `plan` says it is, since a reader / that could decompress what this could not would do so unchecked."
+C0537,Go,False,DedicatedHsmListBySubscriptionOptions contains the optional parameters for the DedicatedHsm.ListBySubscription method.
+C0538,Go,False,One-liner string explain this resource.
+C0539,JS/TS,False,Simple Moving Average (SMA) / Type: Trend
+C0540,Go,True,runStoreSubcommand executes the given store subcommand by name through the storeCmd parent so / the persistent scope flags (stack/component/identity) are wired exactly as in production.
+C0541,JS/TS,False,Recorded merge-versus-replace hint; the current transform does not consult this override.
+C0542,C/C++,True,should be move constructible
+C0543,JS/TS,False,Only initiate the recover email OOB flow for non-anonymous users
+C0544,C#,False,<summary> / Path to client's keystore / </summary>
+C0545,JS/TS,False,"""select"" followed by English words without SQL structure"
+C0546,Config/Shell,False,mislav/bump-homebrew-formula-action is broken: GitHub now returns HTTP 303 / instead of 302 for tarball redirects and the action only accepts 302. / See https://github.com/mislav/bump-homebrew-formula-action/issues/340 / v7
+C0547,C#,False,Check that the parameter was added to the graph.
+C0548,Rust,False,No more missing chunks!
+C0549,Go,True,You could use response here. We use blank identifier for just demo purposes.
+C0550,Go,False,placeholder for future optional parameters
+C0551,JS/TS,False,"Resolves a namespace's HTTP operations and directly declared authentication, validating endpoint uniqueness. / Does not recurse into nested namespaces when resolving the global namespace. / Returns resolution and duplicate-route diagnostics alongside the service."
+C0552,Go,False,placeholder for future optional parameters
+C0553,Other,False,"The alternative to add to ""^1.0.0 || ^2.0.0"": the last one written for the new version, as long as it is a / single comparator that admits that version. Otherwise ("">9.0.0"" would give "">2.0.0"", and ""^2.0.0 >=2.1.0"" / is a range of its own) a caret on the new version, which admits it and stays bounded. The build metadata / of the old version (""2.0.0+old"") is not carried over."
+C0554,JS/TS,False,Global absolute floor on the per-split routing threshold (mirrors TAXONOMY_ASSIGN_ABSOLUTE_THRESHOLD).
+C0555,Go,False,NewClient creates a new Claude Code CLI client from Atmos configuration.
+C0556,Go,True,"testArtifactName is a platform-independent artifact name passed directly to / findRunWithArtifact, so these tests do not depend on the host platform."
+C0557,Python,True,"Add EE feature flags needed for tests. / This must happen before tracecat.api.app is imported (which happens in test files). / The root conftest.py imports from tracecat.config but NOT from tracecat.api.app, / so this modification happens before internal_router.py is loaded."
+C0558,Other,False,"{url} for version #{version}: #{e.class}: #{e.message}"""
+C0559,Go,False,This is disabled by default.  Specify a value greater than zero to enable. / NOTE: Setting this to a small value might cause premature HTTP request time-outs.
+C0560,Go,False,"URL client should use to fetch the next page (per server side paging). It's null for now, added for future use."
+C0561,JS/TS,False,Purpose-aware text for ANY cell value: typed vector cells route through the / vector formatter; everything else returns null so the caller falls through / to its existing scalar/wrapper handling. This is the single chokepoint new / typed encodings (spatial next) extend.
+C0562,Go,False,go:generate pegomock generate -m --package mocks -o mocks/mock_apply_handler.go ApplyRequirement
+C0563,C/C++,True,EBPF_OP_STXDW pc=6 dst=r10 src=r1 offset=-48 imm=0
+C0564,JS/TS,False,"The clsx-merged base classes of every component in both webs, since apps render library components."
+C0565,JS/TS,False,"For create mode, we can consider it ""dirty"" if title and slug are present / or just always enabled. The requirement was ""when user changes something"". / Usually for ""new"" forms, the button IS enabled, or disabled until valid. / Let's assume the requirement ""enable/disable based on changes"" specifically targets the EDIT flow. / But to be safe and consistent with ""disable until change"", we can check if it differs from initial empty state? / Actually, for ""Cr"
+C0566,C#,True,BestTestMethod from DummyRemoteBaseTestClass should be discovered.
+C0567,JS/TS,False,@param {string} projectSlug - Project slug (human-readable identifier) / @param {LatitudeApi.IncidentsListRequest} request / @param {IncidentsClient.RequestOptions} requestOptions - Request-specific configuration.
+C0568,JS/TS,True,values just around the -gainDB white point
+C0569,Go,False,Get - Gets details of the specified Data Lake Analytics account. / If the operation fails it returns the *ErrorResponse error type.
+C0570,Config/Shell,False,TODO: Remove this fallback once all supported versions use the new layout.
+C0571,JS/TS,False,Attached separately (not reassigning this.initializationPromise) so / ready-tracking is purely a side effect and every caller still sees the / original promise's own resolve/reject value.
+C0572,Go,True,"In a bulk run, --check must record every unformatted template without failing the node, so the / remaining templates are still checked; finishFmtBulk then fails once, listing all of them."
+C0573,Rust,False,"TODO(<name>): serve a validator that is not a recipient of the item on / `Background`, once `Priority` work runs ahead of it."
+C0574,C#,False,Build firstBoneIndex[] over all new vertices
+C0575,Go,False,UpstreamAuthSettings - Upstream auth settings.
+C0576,Go,False,placeholder for future optional parameters
+C0577,JS/TS,False,"Settle if this load is superseded or the instance is destroyed / before 'loadedmetadata' ever fires (e.g. never emitted by the / test/media environment) -- otherwise this promise, and thus / loadAudio()/load(), would hang forever. Registered on loadScope / (not mediaEventScope, which the 'loadedmetadata' listener above / must stay on -- moving it there would remove it, and thus resolve / this promise, on every load's disposal, not just this one's). / Late regi"
+C0578,Other,False,A bare date would drop the pending flag
+C0579,Rust,False,"- `Some(true)`: our state holds data the peer's summary lacks (a non-empty / delta), so the peer is genuinely stale — heal it. / - `Some(false)`: the contract's delta is empty, so the peer is logically / converged despite differing summary bytes — NOT stale. / - `None`: no semantic verdict is available (the delta probe was unavailable / or timed out), so fall back to the raw byte comparison, i.e. the / conservative pre-fix behaviour, so a genuine divergence "
+C0580,Go,False,placeholder for future optional parameters
+C0581,JS/TS,False,"How many of the `skills` a bulk publish leaves hidden from the / organization, or null while that depends on a default that is not known. / `policy` is the setting the save sends; undefined keeps each skill's own. / A publish moves a private skill to the Organization library, so a private / skill with no own setting follows `libraryDefault`: undefined while it / loads, and null when the caller cannot read it (such a skill counts as / found)."
+C0582,JVM,False,This test verifies that malformed pending first-time events from the backend / are handled gracefully without crashing the host app (core SDK principle)
+C0583,C/C++,True,EBPF_OP_LDDW pc=13 dst=r1 src=r0 offset=0 imm=1819239279
+C0584,JS/TS,False,"So we don't lose the log. Ideally, we should start runner sooner"
+C0585,C/C++,True,"Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions. / See https://llvm.org/LICENSE.txt for license information. / SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception"
+C0586,JS/TS,False,"The pages this front end renders. The workflow, extras and backup pages are terminal-only / for now; they join the web nav when they gain web pages of their own."
+C0587,Go,False,MarshalJSON implements the json.Marshaller interface for type BillingAccountPoliciesResponseProperties.
+C0588,Go,False,RawResponse contains the underlying HTTP response.
+C0589,Python,False,"Firmware that can skip a playlist entry can be installed later, like / with the update entity, so keep an eye out for it."
+C0590,JS/TS,False,"One escalating incident additionally gets a synthetic ""closed"" / notification (with `endedAt = now`) so the closed-event renderer is / also visible in the seeded feed. The underlying `alert_incidents` row / stays open (`ended_at = NULL`) — only the notification simulates the / closure for visual demo purposes."
+C0591,Python,False,Replace the entire loop<...> with simplified version
+C0592,C/C++,True,"Unbacked, so the filter is the only source, and a node it withholds counts as missing."
+C0593,C/C++,False,The serialized buffer is always nullable.
+C0594,Go,False,ExportsGetOptions contains the optional parameters for the Exports.Get method.
+C0595,Go,False,btoolsHealthCheckTimeout bililive-tools 长时间未就绪时输出一次警告的间隔。 / 首次启动需要 Node 加载依赖，慢盘上可能相当久，因此超时后继续探测而不是永久失败。
+C0596,Go,False,"If flag wasn't provided, check Viper for env var fallback."
+C0597,Go,False,Valid exit codes for the PowerShell script. [Default: 0]
+C0598,Go,False,CommitmentTiersClient is the cognitive Services Management Client
+C0599,Go,True,"chainCount counts the chains of a tree as 01-language.md 13.3 does. An / optional step counts as a step: where the printer would put such a chain / in parentheses, an OptChain ends the chain, so the count is never too low."

@@ -16,3 +16,4 @@ Method documents for a single experiment live in that [experiment's folder](../e
 | [Results_Analysis_Detailed.md](Results_Analysis_Detailed.md) | Discussion of results | **Many scores are wrong. Do not cite.** See the note at the top |
 
 Literature notes on AI and SATD, and on publication deadlines, are in [`thesis/literature_notes/`](../thesis/literature_notes/).
+The newest review (December 2026), with research gaps and a novelty check, is in [experiment 6](../experiments/06_implicit_debt_retest/01_literature/literature_review.md).

@@ -1,0 +1,141 @@
+0 bennycode/trading-signals ok {'ai': 14, 'undisclosed': 304, 'human_pre2022': 101} 6.5 TOTAL 1 {'ai': 14, 'undisclosed': 304, 'human_pre2022': 101} 
+1 microsoft/ebpf-for-windows ok {'ai': 114, 'undisclosed': 108, 'human_pre2022': 296} 8.5 TOTAL 2 {'ai': 128, 'undisclosed': 412, 'human_pre2022': 397} 
+2 kiwicom/orbit ineligible None 1.0 TOTAL 2 {'ai': 128, 'undisclosed': 412, 'human_pre2022': 397} 
+3 mRemoteNG/mRemoteNG ok {'ai': 257, 'undisclosed': 203, 'human_pre2022': 155} 5.7 TOTAL 3 {'ai': 385, 'undisclosed': 615, 'human_pre2022': 552} 
+4 bodo-run/yek ok {'ai': 10, 'undisclosed': 8} 1.1 TOTAL 4 {'ai': 395, 'undisclosed': 623, 'human_pre2022': 552} 
+5 Kocoro-lab/Shannon ineligible None 0.9 TOTAL 4 {'ai': 395, 'undisclosed': 623, 'human_pre2022': 552} 
+6 danielgerlag/workflow-core ok {'ai': 13, 'undisclosed': 19, 'human_pre2022': 130} 1.8 TOTAL 5 {'ai': 408, 'undisclosed': 642, 'human_pre2022': 682} 
+7 Kotlin-Android-Open-Source/MVI-Coroutines-Flow ineligible None 0.7 TOTAL 5 {'ai': 408, 'undisclosed': 642, 'human_pre2022': 682} 
+8 srl-labs/containerlab ok {'ai': 29, 'undisclosed': 286, 'human_pre2022': 295} 4.7 TOTAL 6 {'ai': 437, 'undisclosed': 928, 'human_pre2022': 977} 
+9 endojs/endo ok {'ai': 84, 'undisclosed': 267, 'human_pre2022': 221} 5.9 TOTAL 7 {'ai': 521, 'undisclosed': 1195, 'human_pre2022': 1198} 
+10 thomhurst/TUnit ok {'ai': 242, 'undisclosed': 181} 8.2 TOTAL 8 {'ai': 763, 'undisclosed': 1376, 'human_pre2022': 1198} 
+11 yonahd/kor ok {'ai': 12, 'undisclosed': 62} 1.3 TOTAL 9 {'ai': 775, 'undisclosed': 1438, 'human_pre2022': 1198} 
+12 FalkorDB/FalkorDB ok {'ai': 370, 'undisclosed': 211, 'human_pre2022': 333} 17.9 TOTAL 10 {'ai': 1145, 'undisclosed': 1649, 'human_pre2022': 1531} 
+13 pytorch/pytorch ok {'ai': 374, 'undisclosed': 362, 'human_pre2022': 357} 96.5 TOTAL 11 {'ai': 1519, 'undisclosed': 2011, 'human_pre2022': 1888} 
+14 casibase/casibase ineligible None 0.9 TOTAL 11 {'ai': 1519, 'undisclosed': 2011, 'human_pre2022': 1888} 
+15 livestorejs/livestore ok {'ai': 230, 'undisclosed': 312} 7.7 TOTAL 12 {'ai': 1749, 'undisclosed': 2323, 'human_pre2022': 1888} 
+16 near/nearcore ok {'ai': 368, 'undisclosed': 366, 'human_pre2022': 355} 15.6 TOTAL 13 {'ai': 2117, 'undisclosed': 2689, 'human_pre2022': 2243} 
+17 LittleLittleCloud/RazorConsole ok {'ai': 35, 'undisclosed': 94} 2.3 TOTAL 14 {'ai': 2152, 'undisclosed': 2783, 'human_pre2022': 2243} 
+18 llamastack/llama-stack ok {'ai': 338, 'undisclosed': 351} 12.4 TOTAL 15 {'ai': 2490, 'undisclosed': 3134, 'human_pre2022': 2243} 
+19 katspaugh/wavesurfer.js ok {'ai': 96, 'undisclosed': 118, 'human_pre2022': 89} 3.1 TOTAL 16 {'ai': 2586, 'undisclosed': 3252, 'human_pre2022': 2332} 
+20 NVIDIA/cuda-python ok {'ai': 297, 'undisclosed': 317} 6.9 TOTAL 17 {'ai': 2883, 'undisclosed': 3569, 'human_pre2022': 2332} 
+21 tech-systems/panes ineligible None 0.8 TOTAL 17 {'ai': 2883, 'undisclosed': 3569, 'human_pre2022': 2332} 
+22 AgentOps-AI/agentops ineligible None 0.9 TOTAL 17 {'ai': 2883, 'undisclosed': 3569, 'human_pre2022': 2332} 
+23 secretlint/secretlint ok {'ai': 134, 'undisclosed': 8, 'human_pre2022': 32} 4.7 TOTAL 18 {'ai': 3017, 'undisclosed': 3577, 'human_pre2022': 2364} 
+24 collinbarrett/FilterLists ok {'ai': 61, 'undisclosed': 9, 'human_pre2022': 199} 30.5 TOTAL 19 {'ai': 3078, 'undisclosed': 3586, 'human_pre2022': 2563} 
+25 Kiranism/next-shadcn-dashboard-starter ineligible None 0.8 TOTAL 19 {'ai': 3078, 'undisclosed': 3586, 'human_pre2022': 2563} 
+26 amantus-ai/vibetunnel ineligible None 0.9 TOTAL 19 {'ai': 3078, 'undisclosed': 3586, 'human_pre2022': 2563} 
+27 Lightning-AI/litgpt ineligible None 0.8 TOTAL 19 {'ai': 3078, 'undisclosed': 3586, 'human_pre2022': 2563} 
+28 chatboxai/chatbox ok {'ai': 323, 'undisclosed': 366} 11.9 TOTAL 20 {'ai': 3401, 'undisclosed': 3952, 'human_pre2022': 2563} 
+29 pgdogdev/pgdog ok {'ai': 5, 'undisclosed': 377} 4.0 TOTAL 21 {'ai': 3406, 'undisclosed': 4329, 'human_pre2022': 2563} 
+30 oxc-project/tsgolint ok {'ai': 27, 'undisclosed': 360} 3.7 TOTAL 22 {'ai': 3433, 'undisclosed': 4689, 'human_pre2022': 2563} 
+31 hey-api/openapi-ts ok {'ai': 127, 'undisclosed': 257, 'human_pre2022': 158} 12.7 TOTAL 23 {'ai': 3560, 'undisclosed': 4946, 'human_pre2022': 2721} 
+32 microsoft/agent-lightning ok {'ai': 19, 'undisclosed': 244} 3.4 TOTAL 24 {'ai': 3579, 'undisclosed': 5190, 'human_pre2022': 2721} 
+33 microsoft/WinUI-Gallery ok {'ai': 49, 'undisclosed': 33, 'human_pre2022': 8} 2.9 TOTAL 25 {'ai': 3628, 'undisclosed': 5223, 'human_pre2022': 2729} 
+34 microsoft/GSL ok {'ai': 6, 'undisclosed': 15, 'human_pre2022': 20} 1.6 TOTAL 26 {'ai': 3634, 'undisclosed': 5238, 'human_pre2022': 2749} 
+35 gluesql/gluesql ineligible None 0.8 TOTAL 26 {'ai': 3634, 'undisclosed': 5238, 'human_pre2022': 2749} 
+36 gdg-x/hoverboard ok {'ai': 56, 'undisclosed': 115, 'human_pre2022': 160} 12.2 TOTAL 27 {'ai': 3690, 'undisclosed': 5353, 'human_pre2022': 2909} 
+37 cjo4m06/mcp-shrimp-task-manager ineligible None 0.8 TOTAL 27 {'ai': 3690, 'undisclosed': 5353, 'human_pre2022': 2909} 
+38 primer/react ok {'ai': 319, 'undisclosed': 207, 'human_pre2022': 270} 12.8 TOTAL 28 {'ai': 4009, 'undisclosed': 5560, 'human_pre2022': 3179} 
+39 xcancloud/AngusTester ineligible None 0.7 TOTAL 28 {'ai': 4009, 'undisclosed': 5560, 'human_pre2022': 3179} 
+40 anysphere/priompt ineligible None 0.8 TOTAL 28 {'ai': 4009, 'undisclosed': 5560, 'human_pre2022': 3179} 
+41 keepassxreboot/keepassxc ok {'ai': 9, 'undisclosed': 137, 'human_pre2022': 333} 7.2 TOTAL 29 {'ai': 4018, 'undisclosed': 5697, 'human_pre2022': 3512} 
+42 langfuse/langfuse ok {'ai': 383, 'undisclosed': 363} 24.3 TOTAL 30 {'ai': 4401, 'undisclosed': 6060, 'human_pre2022': 3512} 
+43 NVIDIA-NeMo/Curator ok {'ai': 79, 'undisclosed': 342} 6.4 TOTAL 31 {'ai': 4480, 'undisclosed': 6402, 'human_pre2022': 3512} 
+44 wailsapp/wails error None 244.5 TOTAL 31 {'ai': 4480, 'undisclosed': 6402, 'human_pre2022': 3512} TimeoutError diff
+45 XRPLF/rippled ok {'ai': 103, 'undisclosed': 357, 'human_pre2022': 284} 14.2 TOTAL 32 {'ai': 4583, 'undisclosed': 6759, 'human_pre2022': 3796} 
+46 stumpapp/stump ineligible None 0.8 TOTAL 32 {'ai': 4583, 'undisclosed': 6759, 'human_pre2022': 3796} 
+47 reactiveui/Akavache ineligible None 0.7 TOTAL 32 {'ai': 4583, 'undisclosed': 6759, 'human_pre2022': 3796} 
+48 StarRocks/starrocks ok {'ai': 362, 'undisclosed': 335, 'human_pre2022': 369} 39.1 TOTAL 33 {'ai': 4945, 'undisclosed': 7094, 'human_pre2022': 4165} 
+49 bililive-go/bililive-go ok {'ai': 65, 'undisclosed': 349, 'human_pre2022': 47} 4.7 TOTAL 34 {'ai': 5010, 'undisclosed': 7443, 'human_pre2022': 4212} 
+50 github/codeql ok {'ai': 230, 'undisclosed': 145, 'human_pre2022': 116} 29.4 TOTAL 35 {'ai': 5240, 'undisclosed': 7588, 'human_pre2022': 4328} 
+51 Humanizr/Humanizer ok {'ai': 11, 'undisclosed': 364, 'human_pre2022': 130} 6.2 TOTAL 36 {'ai': 5251, 'undisclosed': 7952, 'human_pre2022': 4458} 
+52 unbug/codelf ineligible None 0.7 TOTAL 36 {'ai': 5251, 'undisclosed': 7952, 'human_pre2022': 4458} 
+53 zeromq/netmq ok {'ai': 15, 'undisclosed': 7, 'human_pre2022': 29} 1.6 TOTAL 37 {'ai': 5266, 'undisclosed': 7959, 'human_pre2022': 4487} 
+54 microsoft/vscode-mssql ok {'ai': 76, 'undisclosed': 232, 'human_pre2022': 67} 19.9 TOTAL 38 {'ai': 5342, 'undisclosed': 8191, 'human_pre2022': 4554} 
+55 lukas-krecan/ShedLock ineligible None 1.0 TOTAL 38 {'ai': 5342, 'undisclosed': 8191, 'human_pre2022': 4554} 
+56 gitbutlerapp/gitbutler ok {'ai': 365, 'undisclosed': 352} 18.9 TOTAL 39 {'ai': 5707, 'undisclosed': 8543, 'human_pre2022': 4554} 
+57 documentdb/documentdb ok {'ai': 23, 'undisclosed': 347} 10.5 TOTAL 40 {'ai': 5730, 'undisclosed': 8890, 'human_pre2022': 4554} 
+58 runatlantis/atlantis ok {'ai': 77, 'undisclosed': 117, 'human_pre2022': 251} 5.4 TOTAL 41 {'ai': 5807, 'undisclosed': 9007, 'human_pre2022': 4805} 
+59 deepnoodle-ai/risor ok {'ai': 244, 'undisclosed': 27} 5.7 TOTAL 42 {'ai': 6051, 'undisclosed': 9034, 'human_pre2022': 4805} 
+60 foyer-rs/foyer ineligible None 0.7 TOTAL 42 {'ai': 6051, 'undisclosed': 9034, 'human_pre2022': 4805} 
+61 Expensify/App timeout None 165.2 TOTAL 42 {'ai': 6051, 'undisclosed': 9034, 'human_pre2022': 4805} 
+62 open-policy-agent/gatekeeper ok {'ai': 25, 'undisclosed': 85, 'human_pre2022': 313} 9.6 TOTAL 43 {'ai': 6076, 'undisclosed': 9119, 'human_pre2022': 5118} 
+63 umasteeringgroup/UMA ineligible None 1.7 TOTAL 43 {'ai': 6076, 'undisclosed': 9119, 'human_pre2022': 5118} 
+64 bdunderscore/modular-avatar ok {'ai': 5, 'undisclosed': 181} 3.9 TOTAL 44 {'ai': 6081, 'undisclosed': 9300, 'human_pre2022': 5118} 
+65 github-copilot-resources/copilot-metrics-viewer ok {'ai': 110, 'undisclosed': 3} 3.3 TOTAL 45 {'ai': 6191, 'undisclosed': 9303, 'human_pre2022': 5118} 
+66 HumanSignal/label-studio ok {'ai': 123, 'undisclosed': 296, 'human_pre2022': 246} 35.5 TOTAL 46 {'ai': 6314, 'undisclosed': 9599, 'human_pre2022': 5364} 
+67 onlook-dev/onlook ok {'ai': 65, 'undisclosed': 198} 6.3 TOTAL 47 {'ai': 6379, 'undisclosed': 9797, 'human_pre2022': 5364} 
+68 mixpanel/mixpanel-android ok {'ai': 25, 'undisclosed': 36, 'human_pre2022': 23} 3.8 TOTAL 48 {'ai': 6404, 'undisclosed': 9833, 'human_pre2022': 5387} 
+69 Ayush0Chaudhary/blurr ineligible None 0.8 TOTAL 48 {'ai': 6404, 'undisclosed': 9833, 'human_pre2022': 5387} 
+70 termuxhackers-id/SARA ineligible None 0.8 TOTAL 48 {'ai': 6404, 'undisclosed': 9833, 'human_pre2022': 5387} 
+71 stackrox/kube-linter ineligible None 1.0 TOTAL 48 {'ai': 6404, 'undisclosed': 9833, 'human_pre2022': 5387} 
+72 gensx-inc/gensx ineligible None 1.0 TOTAL 48 {'ai': 6404, 'undisclosed': 9833, 'human_pre2022': 5387} 
+73 marcosnils/bin ok {'ai': 9, 'undisclosed': 29, 'human_pre2022': 107} 1.6 TOTAL 49 {'ai': 6413, 'undisclosed': 9862, 'human_pre2022': 5494} 
+74 wix/react-native-ui-lib ok {'ai': 9, 'undisclosed': 53, 'human_pre2022': 342} 8.9 TOTAL 50 {'ai': 6422, 'undisclosed': 9915, 'human_pre2022': 5836} 
+75 marimo-team/marimo ok {'ai': 329, 'undisclosed': 370} 15.0 TOTAL 51 {'ai': 6751, 'undisclosed': 10285, 'human_pre2022': 5836} 
+76 VirtualBox/virtualbox ineligible None 3.0 TOTAL 51 {'ai': 6751, 'undisclosed': 10285, 'human_pre2022': 5836} 
+77 kubernetes/autoscaler ineligible None 1.4 TOTAL 51 {'ai': 6751, 'undisclosed': 10285, 'human_pre2022': 5836} 
+78 Azure/AKS ok {'ai': 29, 'undisclosed': 54, 'human_pre2022': 30} 5.0 TOTAL 52 {'ai': 6780, 'undisclosed': 10339, 'human_pre2022': 5866} 
+79 BeaconBay/ck ok {'ai': 46, 'undisclosed': 23} 1.6 TOTAL 53 {'ai': 6826, 'undisclosed': 10362, 'human_pre2022': 5866} 
+80 firebase/firebase-tools ok {'ai': 31, 'undisclosed': 322, 'human_pre2022': 345} 6.8 TOTAL 54 {'ai': 6857, 'undisclosed': 10684, 'human_pre2022': 6211} 
+81 stack-auth/stack-auth ok {'ai': 174, 'undisclosed': 331} 12.4 TOTAL 55 {'ai': 7031, 'undisclosed': 11015, 'human_pre2022': 6211} 
+82 element-hq/dendrite ineligible None 0.9 TOTAL 55 {'ai': 7031, 'undisclosed': 11015, 'human_pre2022': 6211} 
+83 microsoft/testfx ok {'ai': 308, 'undisclosed': 290, 'human_pre2022': 71} 15.6 TOTAL 56 {'ai': 7339, 'undisclosed': 11305, 'human_pre2022': 6282} 
+84 AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet ok {'ai': 36, 'undisclosed': 35, 'human_pre2022': 125} 4.6 TOTAL 57 {'ai': 7375, 'undisclosed': 11340, 'human_pre2022': 6407} 
+85 calcom/cal.com ok {'ai': 367, 'undisclosed': 290, 'human_pre2022': 355} 16.5 TOTAL 58 {'ai': 7742, 'undisclosed': 11630, 'human_pre2022': 6762} 
+86 microsoft/fhir-server ok {'ai': 108, 'undisclosed': 231, 'human_pre2022': 273} 9.1 TOTAL 59 {'ai': 7850, 'undisclosed': 11861, 'human_pre2022': 7035} 
+87 AliyunContainerService/terway ineligible None 0.8 TOTAL 59 {'ai': 7850, 'undisclosed': 11861, 'human_pre2022': 7035} 
+88 latitude-dev/latitude-llm ok {'ai': 354, 'undisclosed': 348} 22.8 TOTAL 60 {'ai': 8204, 'undisclosed': 12209, 'human_pre2022': 7035} 
+89 rstudio/reticulate ineligible None 0.8 TOTAL 60 {'ai': 8204, 'undisclosed': 12209, 'human_pre2022': 7035} 
+90 Shopify/roast ok {'ai': 13, 'undisclosed': 152} 1.7 TOTAL 61 {'ai': 8217, 'undisclosed': 12361, 'human_pre2022': 7035} 
+91 apache/superset ok {'ai': 352, 'undisclosed': 363, 'human_pre2022': 310} 70.2 TOTAL 62 {'ai': 8569, 'undisclosed': 12724, 'human_pre2022': 7345} 
+92 microsoft/OpenAPI.NET ok {'ai': 65, 'undisclosed': 98, 'human_pre2022': 170} 3.9 TOTAL 63 {'ai': 8634, 'undisclosed': 12822, 'human_pre2022': 7515} 
+93 microsoft/typespec ok {'ai': 346, 'undisclosed': 328, 'human_pre2022': 302} 16.8 TOTAL 64 {'ai': 8980, 'undisclosed': 13150, 'human_pre2022': 7817} 
+94 casbin/casbin ineligible None 0.9 TOTAL 64 {'ai': 8980, 'undisclosed': 13150, 'human_pre2022': 7817} 
+95 mastra-ai/mastra timeout None 167.1 TOTAL 64 {'ai': 8980, 'undisclosed': 13150, 'human_pre2022': 7817} 
+96 Azure/azure-sdk-for-go ok {'ai': 300, 'undisclosed': 206, 'human_pre2022': 290} 80.9 TOTAL 65 {'ai': 9280, 'undisclosed': 13356, 'human_pre2022': 8107} 
+97 Azure/azure-mcp ineligible None 1.1 TOTAL 65 {'ai': 9280, 'undisclosed': 13356, 'human_pre2022': 8107} 
+98 TracecatHQ/tracecat ok {'ai': 358, 'undisclosed': 353} 19.7 TOTAL 66 {'ai': 9638, 'undisclosed': 13709, 'human_pre2022': 8107} 
+99 web-infra-dev/rsbuild ok {'ai': 34, 'undisclosed': 271} 4.0 TOTAL 67 {'ai': 9672, 'undisclosed': 13980, 'human_pre2022': 8107} 
+100 vitest-dev/vscode ok {'ai': 5, 'undisclosed': 76} 1.6 TOTAL 68 {'ai': 9677, 'undisclosed': 14056, 'human_pre2022': 8107} 
+101 567-labs/instructor ok {'ai': 25, 'undisclosed': 228} 3.4 TOTAL 69 {'ai': 9702, 'undisclosed': 14284, 'human_pre2022': 8107} 
+102 cloudposse/atmos ok {'ai': 368, 'undisclosed': 330, 'human_pre2022': 45} 23.4 TOTAL 70 {'ai': 10070, 'undisclosed': 14614, 'human_pre2022': 8152} 
+103 freenet/freenet-core ok {'ai': 371, 'undisclosed': 385, 'human_pre2022': 183} 21.1 TOTAL 71 {'ai': 10441, 'undisclosed': 14999, 'human_pre2022': 8335} 
+104 intellectronica/ruler ok {'ai': 35, 'undisclosed': 154} 2.7 TOTAL 72 {'ai': 10476, 'undisclosed': 15153, 'human_pre2022': 8335} 
+105 JMBeresford/retrom ok {'ai': 5, 'undisclosed': 118} 2.4 TOTAL 73 {'ai': 10481, 'undisclosed': 15271, 'human_pre2022': 8335} 
+106 mfat/sshpilot ok {'ai': 365, 'undisclosed': 365} 25.7 TOTAL 74 {'ai': 10846, 'undisclosed': 15636, 'human_pre2022': 8335} 
+107 dotnet/performance ok {'ai': 102, 'undisclosed': 61, 'human_pre2022': 285} 6.3 TOTAL 75 {'ai': 10948, 'undisclosed': 15697, 'human_pre2022': 8620} 
+108 PowerShell/PowerShell ok {'ai': 39, 'undisclosed': 151, 'human_pre2022': 284} 14.1 TOTAL 76 {'ai': 10987, 'undisclosed': 15848, 'human_pre2022': 8904} 
+109 zeroc-ice/ice ok {'ai': 9, 'undisclosed': 357, 'human_pre2022': 148} 13.3 TOTAL 77 {'ai': 10996, 'undisclosed': 16205, 'human_pre2022': 9052} 
+110 home-assistant/core ok {'ai': 360, 'undisclosed': 309, 'human_pre2022': 330} 97.1 TOTAL 78 {'ai': 11356, 'undisclosed': 16514, 'human_pre2022': 9382} 
+111 neerazz/FAANG ineligible None 0.8 TOTAL 78 {'ai': 11356, 'undisclosed': 16514, 'human_pre2022': 9382} 
+112 nkdAgility/azure-devops-migration-tools ok {'ai': 172, 'undisclosed': 291, 'human_pre2022': 206} 6.9 TOTAL 79 {'ai': 11528, 'undisclosed': 16805, 'human_pre2022': 9588} 
+113 nadirbad/VerticalSliceArchitecture ineligible None 0.8 TOTAL 79 {'ai': 11528, 'undisclosed': 16805, 'human_pre2022': 9588} 
+114 wuchangming/spy-debugger ineligible None 0.7 TOTAL 79 {'ai': 11528, 'undisclosed': 16805, 'human_pre2022': 9588} 
+115 arikchakma/maily.to ineligible None 0.8 TOTAL 79 {'ai': 11528, 'undisclosed': 16805, 'human_pre2022': 9588} 
+116 czlonkowski/n8n-mcp ok {'ai': 270, 'undisclosed': 50} 141.5 TOTAL 80 {'ai': 11798, 'undisclosed': 16855, 'human_pre2022': 9588} 
+117 ozlerhakan/poiji ok {'ai': 3, 'undisclosed': 6, 'human_pre2022': 48} 2.9 TOTAL 81 {'ai': 11801, 'undisclosed': 16861, 'human_pre2022': 9636} 
+118 microsoft/amplifier ineligible None 0.8 TOTAL 81 {'ai': 11801, 'undisclosed': 16861, 'human_pre2022': 9636} 
+119 google/clusterfuzz ineligible None 1.0 TOTAL 81 {'ai': 11801, 'undisclosed': 16861, 'human_pre2022': 9636} 
+120 trevorwang/retrofit.dart ok {'ai': 5, 'undisclosed': 20, 'human_pre2022': 92} 1.7 TOTAL 82 {'ai': 11806, 'undisclosed': 16881, 'human_pre2022': 9728} 
+121 github/github-mcp-server ok {'ai': 292, 'undisclosed': 211} 4.2 TOTAL 83 {'ai': 12098, 'undisclosed': 17092, 'human_pre2022': 9728} 
+122 lynx-family/lynx-stack ok {'ai': 36, 'undisclosed': 362} 10.9 TOTAL 84 {'ai': 12134, 'undisclosed': 17454, 'human_pre2022': 9728} 
+123 onyx-dot-app/onyx ok {'ai': 377, 'undisclosed': 375} 35.9 TOTAL 85 {'ai': 12511, 'undisclosed': 17829, 'human_pre2022': 9728} 
+124 UfoMiao/zcf ok {'ai': 74, 'undisclosed': 90} 3.6 TOTAL 86 {'ai': 12585, 'undisclosed': 17919, 'human_pre2022': 9728} 
+125 dependabot/dependabot-core ok {'ai': 370, 'undisclosed': 375, 'human_pre2022': 339} 12.5 TOTAL 87 {'ai': 12955, 'undisclosed': 18294, 'human_pre2022': 10067} 
+126 SmilyOrg/photofield ok {'ai': 23, 'undisclosed': 98, 'human_pre2022': 63} 2.4 TOTAL 88 {'ai': 12978, 'undisclosed': 18392, 'human_pre2022': 10130} 
+127 Comfy-Org/ComfyUI_frontend ok {'ai': 371, 'undisclosed': 382, 'human_pre2022': 102} 47.7 TOTAL 89 {'ai': 13349, 'undisclosed': 18774, 'human_pre2022': 10232} 
+128 codeceptjs/CodeceptJS ok {'ai': 176, 'undisclosed': 182, 'human_pre2022': 228} 4.5 TOTAL 90 {'ai': 13525, 'undisclosed': 18956, 'human_pre2022': 10460} 
+129 expressobits/inventory-system ineligible None 1.1 TOTAL 90 {'ai': 13525, 'undisclosed': 18956, 'human_pre2022': 10460} 
+130 dotnet/vscode-csharp ok {'ai': 119, 'undisclosed': 171, 'human_pre2022': 202} 4.0 TOTAL 91 {'ai': 13644, 'undisclosed': 19127, 'human_pre2022': 10662} 
+131 microsoft/Nova ok {'ai': 18, 'undisclosed': 47, 'human_pre2022': 26} 1.6 TOTAL 92 {'ai': 13662, 'undisclosed': 19174, 'human_pre2022': 10688} 
+132 NVIDIA/cccl ok {'ai': 174, 'undisclosed': 243, 'human_pre2022': 194} 14.9 TOTAL 93 {'ai': 13836, 'undisclosed': 19417, 'human_pre2022': 10882} 
+133 PCSX2/pcsx2 ineligible None 1.7 TOTAL 93 {'ai': 13836, 'undisclosed': 19417, 'human_pre2022': 10882} 
+134 BrighterCommand/Brighter ok {'ai': 193, 'undisclosed': 226, 'human_pre2022': 316} 11.3 TOTAL 94 {'ai': 14029, 'undisclosed': 19643, 'human_pre2022': 11198} 
+135 antiwork/gumroad ok {'ai': 358, 'undisclosed': 366} 34.5 TOTAL 95 {'ai': 14387, 'undisclosed': 20009, 'human_pre2022': 11198} 
+136 streamich/json-joy ok {'ai': 99, 'undisclosed': 365, 'human_pre2022': 359} 5.5 TOTAL 96 {'ai': 14486, 'undisclosed': 20374, 'human_pre2022': 11557} 
+137 camunda/camunda ok {'ai': 350, 'undisclosed': 342, 'human_pre2022': 328} 63.3 TOTAL 97 {'ai': 14836, 'undisclosed': 20716, 'human_pre2022': 11885} 
+138 doukutsu-rs/doukutsu-rs ineligible None 0.8 TOTAL 97 {'ai': 14836, 'undisclosed': 20716, 'human_pre2022': 11885} 
+139 wysaid/android-gpuimage-plus ineligible None 0.8 TOTAL 97 {'ai': 14836, 'undisclosed': 20716, 'human_pre2022': 11885} 
+140 jdx/mise ok {'ai': 363, 'undisclosed': 349} 21.5 TOTAL 98 {'ai': 15199, 'undisclosed': 21065, 'human_pre2022': 11885} 

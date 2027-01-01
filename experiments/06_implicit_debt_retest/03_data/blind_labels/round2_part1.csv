@@ -1,0 +1,301 @@
+id,language,is_test,comment
+D0000,Config/Shell,False,"using .. because I want to know the changes that are on this branch, but don't care about the changes that I don't have https://stackoverflow.com/a/24186641/3065397"
+D0001,Go,True,Verify command is properly configured. / Args validator is set.
+D0002,Python,False,"Module-level singleton, created on first import."
+D0003,JS/TS,False,"Ruling AN1: a type variable with no bound accepts every value, null / included, like `any`. A bound is tested apart (ordered, number)."
+D0004,Go,True,10 bytes / 2 segments of 5 bytes each
+D0005,JS/TS,False,"The fixed set of queries used to attest that a deserialised tree behaves identically regardless of / which code version wrote it. Covers forward/reverse iteration, limits, and full/partial aggregation."
+D0006,Go,True,"""view"" is a built-in exception of the ClusterRole check."
+D0007,Go,True,Create handler with our factories
+D0008,Config/Shell,False,"If we have meaningful words, use first 3-4 of them"
+D0009,JS/TS,False,A blank field falls back to the current page.
+D0010,Go,False,A collection of rules governing the accessibility from specific network locations.
+D0011,Go,False,"only delete build.go for ARM packages when migrating from Swagger to TypeSpec, / data plane packages may use build.go for customization"
+D0012,C/C++,True,"(7) ledgers before the next flag ledger / -- nUNL size still 1, right nodeId / -- has ToDisable with right nodeId / -- no ToReEnable"
+D0013,C#,False,Assert - each versioned lookup returns the correct profile
+D0014,Go,False,DefaultProjectTemplateEnv carries a shared interactive choice without / overriding the component's own template.
+D0015,JS/TS,False,"Resolve the documentation of a type, from either an explicit `@doc` or a doc comment."
+D0016,C#,False,"The global queue is where timer callbacks wait for a thread, so a probe queued / there measures how late a Task.Delay or [Timeout] continuation would run."
+D0017,C/C++,True,"Part of the LLVM Project, under the Apache License v2.0 with LLVM Exceptions. / See https://llvm.org/LICENSE.txt for license information. / SPDX-License-Identifier: Apache-2.0 WITH LLVM-exception"
+D0018,Go,False,Copyright <name> / Licensed under the BSD 3-Clause License. / SPDX-License-Identifier: BSD-3-Clause
+D0019,Rust,False,"Best-effort: if `current_exe()` fails we return `false` and fall back to the / compile-time guards, which already cover unit tests and CI."
+D0020,Rust,False,permissions are not enforced (root)
+D0021,JS/TS,True,WHEN: Get count and results
+D0022,JS/TS,True,"Annotation spans the whole text; search hits the middle. Where they / overlap, the search class wins so the user can see why this trace / matched. Annotation styling stays on the non-overlapping ends."
+D0023,Config/Shell,False,Cache memory file share configuration from frontmatter processed below
+D0024,Go,False,"preResolveInteractiveSelection prompts for a missing component/stack up front (when / interactive and single-component), persisting the stack to the --stack flag and the / component to preResolvedComponent so both the before-hooks and RunE observe the / selection. It resets preResolvedComponent on every call."
+D0025,Python,False,Channel name constants for SSE events
+D0026,Python,False,A declaration made an instance by attribute (`@[instance] def leAll : LE Nat`) / changes typeclass resolution just as `instance` does.
+D0027,JS/TS,False,Uploads Spector coverage when CI environment conditions allow it.
+D0028,JS/TS,False,File scheme for which OmniSharp language feature should be disabled
+D0029,Go,True,captureStdoutStderr redirects os.Stdout/os.Stderr while fn runs. Restoration / and pipe cleanup happen via defer (not just after fn returns normally) so a / panic inside fn can't leave the process's stdout/stderr permanently pointed / at closed pipes for the rest of the test binary. Draining the pipes on / background goroutines (rather than reading after fn returns) lets the close / step unblock those reads instead of deadlocking on a deferred restore.
+D0030,JS/TS,False,A positive Rate of Change (ROC) signals a high momentum and a positive trend. A decreasing ROC or even negative ROC / indicates a downtrend.
+D0031,Python,False,Copyright <name> / All rights reserved.
+D0032,Go,True,Generated from example definition: 2026-09-01/MongoClusters_UserDelete.json
+D0033,JS/TS,False,"Candles from IBKR's own history endpoint, so a strategy needs no second data provider."
+D0034,Python,False,NumPy reductions don't accept dim=0 for scalar inputs
+D0035,JS/TS,False,"The workflow runs `emit` under one checkout and `verify` under the other, in both directions: / - new code reads a dump written by base code  (backward compat: prod upgrade) / - base code reads a dump written by new code   (forward compat: prod rollback)"
+D0036,Rust,False,"Register a field name with a specific ID, e.g. when importing IDs / from an external source like a tree-sitter language. If the name is / already registered (with any ID), nothing is changed and the / existing ID is returned."
+D0037,Rust,False,"via the `record_cap` its constructor takes, so a capped query"
+D0038,Go,False,createOrUpdateHandleError handles the CreateOrUpdate error response.
+D0039,C#,False,<returns>True if the message waa re-queued false otherwise </returns>
+D0040,C#,True,"/TUnit.TestProject.Bugs._6892/ClearParallelizationTests/*"", / [ / result => result.ResultSummary.Outcome.ShouldBe(""Completed""), / result => result.ResultSummary.Counters.Total.ShouldBe(2), / result => result.ResultSummary.Counters.Passed.ShouldBe(2), / result => result.ResultSummary.Counters.Failed.ShouldBe(0), / result => result.ResultSummary.Counters.NotExecuted.ShouldBe(0) / ]); / }"
+D0041,Rust,False,"Bring a writer's `fork`, which is not stale ([`Self::is_stale`]), onto the indexer batches / published since it was made. A batch changes no data, so what the writer read still holds: / each index the batches moved on becomes the published copy, with their progress, and what / the fork wrote in it is re-applied (`Graph::rebase_onto_indexer_batches`)."
+D0042,Python,False,This source code is licensed under the terms described in the LICENSE file in / the root directory of this source tree.
+D0043,Python,False,Create subdirs individually. logs_path uses ensure_dir (not create_or_overwrite_dir) / to preserve any log output already written before run_entry() was called.
+D0044,C/C++,False,The caller should free the resulting array of sds strings with / sdsfreesplitres().
+D0045,Go,False,If ZFS compression is enabled or not for the server group.
+D0046,Rust,False,Resolve the latest matching version request for a tool
+D0047,Python,False,A writer that never marks the buffer done died; end its stream.
+D0048,Go,True,Create a file and use it as XDG_CACHE_HOME so MkdirAll fails.
+D0049,JS/TS,False,- User record (via evaluateSignUp and createOrUpgradeAnonymousUserWithEvaluatedSignUp)
+D0050,Python,False,unused function (src\commonlib\collection_util.py:450)
+D0051,C/C++,False,Get number of selected items
+D0052,Go,False,"assume connection string based authentication, via the environment"
+D0053,C/C++,True,No CASE Has ELSE
+D0054,Go,True,Scenario: Context is cancelled before the HTTP call in the incremental loop.
+D0055,Go,False,Name of the operation.
+D0056,JS/TS,False,"The domain descriptor on Node.js initially has value: null, which / becomes a get, set pair after domains initialize."
+D0057,Go,False,Copyright <name> / Licensed under the MIT License. See License.txt in the project root for license information. / Code generated by Microsoft (R) AutoRest Code Generator. / Changes may cause incorrect behavior and will be lost if the code is regenerated.
+D0058,JS/TS,False,Validate that the value is a positive number greater than zero
+D0059,C#,False,"accepts both V1 and V2 tokens). / This method blocks when metadata retrieval is required. For asynchronous token validation, / use <see cref=""ValidateAsync""/> with <see cref=""TokenValidationParameters.IssuerValidatorAsync""/>. / </remarks>"
+D0060,Go,True,nilOutputOnGet makes GetSecretValue return a nil output without an error.
+D0061,Rust,False,"min_connections=10, max=20, so range = 10 - 3 = 7"
+D0062,JVM,False,Sets a custom device ID provider.
+D0063,JS/TS,True,should not match and should be preserved
+D0064,Other,True,Should be nil since user is not a member
+D0065,C/C++,True,Current Version. / Struct size up to the last field. / Total struct size including padding.
+D0066,Go,False,"startCallbackServer starts an HTTP server on an ephemeral port to receive the OAuth2 callback. / It returns the listener, a channel for the result, and any error."
+D0067,JS/TS,True,"Verify unionAll is used (UNION ALL) instead of union (UNION) / This is the performance optimization: UNION ALL avoids an implicit DISTINCT / at each union step, deferring deduplication to the outer SELECT DISTINCT"
+D0068,Python,True,validate that server didn't crash
+D0069,C/C++,True,EBPF_OP_CALL pc=30 dst=r0 src=r0 offset=0 imm=26
+D0070,JS/TS,False,items.map(...).join('\n') builds one text: Edit Fields with Execute Once
+D0071,C/C++,True,EBPF_OP_LDXDW pc=64 dst=r1 src=r0 offset=0 imm=0
+D0072,Go,True,With required arg only
+D0073,Go,False,Replace illegal characters in branch name
+D0074,Go,False,Global variable names (only set on root code). A slot for a variable / declared in a block has a name from BlockGlobalName.
+D0075,Go,True,Code generated by Microsoft (R) Go Code Generator. DO NOT EDIT.
+D0076,JS/TS,True,"', mode: 'replay' }) / await runTest(aTest()) / expect(helper.calls[0].mode).to.equal('replay') / expect(helper.calls[0].cassette.entries).to.be.empty / expect(fs.existsSync(path.join(tmpDir, 'cassettes'))).to.be.false / })"
+D0077,Go,False,doubleDashHint is displayed in help output.
+D0078,Go,True,Create a dummy topology file in the repo for TopoPaths
+D0079,Go,False,"soundness runs the soundness mode: -cases programs a round, each with / gen.ValueSets value sets, judged against 05-types.md 18.4."
+D0080,Go,False,BeginDelete - Deletes the managed application. / If the operation fails it returns the *ErrorResponse error type.
+D0081,C#,False,"Revision replay enriches every revision, so each missing link is reported once per work item."
+D0082,Go,False,READ-ONLY; The current state of the VirtualNetwork Rule
+D0083,Python,False,"`run` still reports the crash, then re-raises it below."
+D0084,C/C++,False,Copyright <name>
+D0085,Rust,False,Only `Press` and `Repeat` events are handled; key releases are ignored. / `line_is_empty` is used to model terminal EOF behavior: `Ctrl-D` ends input / only when nothing has been typed on the current line.
+D0086,JS/TS,True,"The header nav has its own on a wide screen. A phone's bar does not, so the page keeps it there."
+D0087,Go,False,Control Plane Access Control List ARM resource IDs.
+D0088,Rust,False,"Some threads iterate over all entries (like get_subscription_info / snapshot for fan-out), / while other threads insert new entries. Validates no deadlock between DashMap::iter() and / DashMap::entry()."
+D0089,Go,True,--- Mock-based unit tests for findSuccessfulWorkflowRun ---.
+D0090,Rust,False,The generation of index `id` if `g` holds it `Building`.
+D0091,Rust,False,"Keep every dynamically loaded LYNX_CAPI_EXPORT function in this single / manifest. Grouping by its public/capi header makes ABI reviews local, while / generating both the struct fields and their resolvers prevents the two lists / from drifting."
+D0092,C/C++,False,./filter_copy_column_bench --benchmark_repetitions=5 --benchmark_report_aggregates_only=true
+D0093,C/C++,False,Always accept cycles in Python
+D0094,C#,False,The MIT License (MIT) / Copyright <name>
+D0095,Go,False,"stackValueTypeResult is effectiveStackValueType's return value, bundled / into a struct to stay within this repo's function-result-limit convention / (max 3 return values)."
+D0096,Go,False,LeaseShareAction - Specifies the lease action. Can be one of the available actions.
+D0097,Go,False,PrivateEndpointConnectionsGetResult contains the result from method PrivateEndpointConnections.Get.
+D0098,Go,False,"mapValues is 6.9: the keys put in key order first, then f for each entry / with its value and its key."
+D0099,C/C++,False,Only consider the thread if it is active.
+D0100,Rust,False,"Technically, the user is not aware that we hash the IDs to shards, / and thus might be confused by this message."
+D0101,Python,True,A bulk place sorts after the place of every priority waiter.
+D0102,Go,False,"The management group name. This is a purely client side label that the service does not validate, normalize, or use for / any lookup."
+D0103,Rust,False,"Every record a committed `Pending` implies, in apply order, handed to `out` / one at a time."
+D0104,JS/TS,False,"Under [""rows"", tableId], so row writes refresh it."
+D0105,Config/Shell,False,push the result to gh-pages and comment on a commit when it regresses
+D0106,C/C++,True,EBPF_OP_STXW pc=50 dst=r10 src=r0 offset=-4 imm=0
+D0107,Other,True,$ Alert[swift/cleartext-storage-database] // BAD (sensitive data)
+D0108,C/C++,True,Scale=0 so sfAssetsTotal stores whole USD
+D0109,C/C++,True,EBPF_OP_STXDW pc=5 dst=r10 src=r1 offset=-40 imm=0
+D0110,JS/TS,False,Resolves the top-level dashboard view ('apps' or 'diagnostics'). Extracted / verbatim by `dashboard_tabs.test.mjs`. A recognised URL hash always wins / over stored session state so deep links like `/#diagnostics` open directly.
+D0111,Rust,False,An absolute target the attacker hopes to overwrite.
+D0112,Go,False,Deprecated: use NewMetadataTask or NewContentsTask instead.
+D0113,JS/TS,False,The heading level to render. Defaults to 'h3'.
+D0114,Go,False,"DeepCopyInto is an autogenerated deepcopy function, copying the receiver, writing into out. in must be non-nil."
+D0115,Go,False,"normalizeMaxBoundary converts the open-top """" sentinel to ""FF"" so length-aware / EPK comparisons against finite ranges produce sensible answers. PK range / snapshots from the service usually use ""FF"" but customer-supplied FeedRanges / often use """". Min boundaries are NOT normalized — """" already sorts lowest."
+D0116,Go,True,"Strip ANSI since CI-enabled color rendering can wrap this message across / separate escape-coded spans, splitting the plain substring below."
+D0117,Go,False,Generated from API version 2025-02-14
+D0118,Python,False,Patch each anchor (process in reverse so line indices remain valid)
+D0119,JS/TS,False,Sends an HTTP POST request.
+D0120,Config/Shell,False,"$Id's worker in a fresh worktree.""; exit 1 }"
+D0121,Config/Shell,False,Add the regenerated dashboard
+D0122,Go,False,Copyright <name> / Licensed under the MIT License. See License.txt in the project root for license information. / Code generated by Microsoft (R) AutoRest Code Generator. / Changes may cause incorrect behavior and will be lost if the code is regenerated.
+D0123,Other,True,"{payment.created_at.to_fs(:formatted_date_full_month)} could not be sent because "" \"
+D0124,Rust,False,"constraint 3 entries in (A,B,C)"
+D0125,Go,True,Integer overflow that wraps around to a small positive number
+D0126,JS/TS,False,RLS is enabled and scoped by `organization_id`: the SSO settings page reads / through the tenant-scoped connection and only sees the active org's / provider. Login-time lookups by email domain happen unauthenticated and / must use the admin Postgres connection (same pattern as / `oauth_applications` token validation) — the admin role bypasses RLS.
+D0127,Rust,False,The `parse` codes of Core and of F3 and F4 (`01-language.md` 14.2).
+D0128,JS/TS,False,Use restrictive permissions (owner read/write only) since the file contains / sensitive connection string data. This is safe because we copy the file into / the container rather than bind-mounting it.
+D0129,Go,False,AccessReviewReviewerType - The identity type : user/servicePrincipal
+D0130,JS/TS,False,Zero-based offset from the start of the file's text.
+D0131,C#,False,Copyright <name> / Licensed under the MIT License.
+D0132,Go,False,Generated from API version 2026-10-01
+D0133,Go,False,List of operations supported by the resource provider.
+D0134,Go,True,Generated from example definition: 2026-07-01-preview/NameSpaces/RelayNameSpaceAuthorizationRuleDelete.json
+D0135,Config/Shell,False,"Same docker build step as build_gateway.yml, single arch"
+D0136,Go,False,NodeHooks fires lifecycle hooks around each component in bulk Terraform / and single-component Helmfile runs. Single-component Terraform commands / that need a prepared workdir also use its optional BeforePrepared callback; / their after-hooks remain owned by the command's success/error handlers.
+D0137,Config/Shell,False,Perform a fake `composer update` to warm ~/dependabot/.cache/composer/repo / with historic data (we don't care about package files here)
+D0138,Go,True,Verify the function doesn't panic and returns a graceful error message.
+D0139,JVM,False,Copyright <name> / one or more contributor license agreements. See the NOTICE file distributed / with this work for additional information regarding copyright <name> / Licensed under the Zeebe Community License 1.1. You may not use this file / except in compliance with the Zeebe Community License 1.1.
+D0140,Go,False,"Indicates whether enable the trace functionality, which will be deprecated since api version 2020-11-01-preview. Please leverage appInsightsInstrumentationKey / to indicate if monitoringSettings enabled / or not"
+D0141,Go,False,"literalHintFields are the string fields whose body commonly contains a template opening (`{{` by / default) that is not meant as a template, so a render failure there gets the `!literal` hint."
+D0142,Go,False,"A hand-edited or corrupted toolchain.lock.yaml can have an explicit YAML null / under an existing tool key (the map key is present, but the value isn't). / existingTool.Versions below would panic on that; surface the same structured / nil-entry error lockfile.Verify already uses for this exact malformed state."
+D0143,JS/TS,False,should the expandableSection be expanded
+D0144,Go,True,"assignBox embeds *object.GoStruct, blocks a field in both SetAttr and / AssignAttr, and opts in to the VM context with AssignAttr."
+D0145,C#,False,Null when ReadPassword threw before assigning the value.
+D0146,Go,False,Copyright <name> / Licensed under the MIT License. See License.txt in the project root for license information. / Code generated by Microsoft (R) AutoRest Code Generator. / Changes may cause incorrect behavior and will be lost if the code is regenerated.
+D0147,Go,False,F6 11.2 items 7 and 8: the value goes to the JSON text function and to nothing else
+D0148,JS/TS,True,The reclaimed installation sees no override; the original's row stays but is scoped out.
+D0149,Python,True,"A 403 under the default 'lite' depth is not a tier-gating case, so the / generic entitlement message applies instead."
+D0150,Go,False,IscsiTargetsCreateOrUpdatePoller provides polling facilities until the operation reaches a terminal state.
+D0151,Rust,False,"Preferences on a 1024x768 screen, centered at its first size."
+D0152,JVM,False,"Apply custom server URL before AnalyticsMessages is created so that early network / requests (e.g., ad-blocker checks) use the correct host. ProxyServerInteractor, if / provided, is also configured here for custom header injection and response handling."
+D0153,Go,False,"Text is a word, or the rendering of a number for kind number."
+D0154,JS/TS,True,isolate from the real firebase-tools configstore
+D0155,JS/TS,True,const watchdog = createWorkerWatchdog(worker) / clock.tick(299000) / expect(terminated).to.equal(0)
+D0156,Go,False,Fail is one record of an entry's fails.
+D0157,JS/TS,False,Search for products. Maps to search[query] in WebShop.
+D0158,C/C++,True,"===----------------------------------------------------------------------===// / UNSUPPORTED: c++98, c++03, c++11"
+D0159,C#,False,"<summary> / Indicates whether this provider represents a sibling partial declaration of another primary / <see cref=""TypeProvider""/> (for example, <c>&lt;ClientName&gt;.Collections.cs</c> grouping paging helpers / for a client). Although C# treats all partial declarations equally, sibling partials exist solely to / organize generated members across files rather than declare a standalone type contract, so they can be / omitted when they have no remaining me"
+D0160,JS/TS,False,AI-powered documentation generator for community nodes.
+D0161,C#,False,The MIT License (MIT) / Copyright <name>
+D0162,Go,False,getHandleError handles the Get error response.
+D0163,Go,False,Copyright <name> / Licensed under the MIT License. See License.txt in the project root for license information. / Code generated by Microsoft (R) AutoRest Code Generator. / Changes may cause incorrect behavior and will be lost if the code is regenerated.
+D0164,Python,True,wheel up: back into the scrollback
+D0165,JS/TS,False,Only allow stop if we have a current session
+D0166,Rust,False,100 ms at 1 MB/s: 100 000 bytes of debt.
+D0167,C/C++,False,"Read CA certificate for client verification (mTLS, optional)"
+D0168,Go,False,PrivateLinkScopesListOptions contains the optional parameters for the PrivateLinkScopes.List method.
+D0169,Go,True,"SubscriptionID: to.Ptr(""732116BD-AF31-4E74-9283-B387C44B4A44""), / Deadline: to.Ptr(func() time.Time { t, _ := time.Parse(time.RFC3339Nano, ""2026-03-12T02:39:42.468Z""); return t}()),"
+D0170,Python,False,"If this block explicitly disables itself, remove it"
+D0171,Rust,False,"The flag is set when the spec is created and never changes, so reading it / needs no lock."
+D0172,Python,True,"Neither endpoint survives, so the commit holds nothing but / cancellations. The type is still registered on the master at commit, / so the buffer has to announce it (and the cancelled pair) even though / no created or deleted entity of the existing graph is in it. / https://github.com/FalkorDB/FalkorDB/issues/3447"
+D0173,JS/TS,False,The frame does not have the same origin
+D0174,JS/TS,False,The dominant market direction over a dataset's span.
+D0175,JS/TS,False,"Text to search for in case summary, description, short ID, or case UUID"
+D0176,JS/TS,True,A real guest starts the navigation before it commits; the hook reads the load from this event alone.
+D0177,Go,False,NewListByResourceGroupPager is the fake for method SandboxGroupsClient.NewListByResourceGroupPager / HTTP status codes to indicate success: http.StatusOK
+D0178,Go,False,"AKSKubeUserNames returns AKSKubeUserName followed by the names older / versions wrote for the same entry, so cleanup can remove any of them: the / name without the realm (when realm is set), the names under each of / legacyRealms (see kube.ClusterInfo.LegacyRealms) and the legacy name / without the identity."
+D0179,Go,False,Various states of the SSO resource
+D0180,C/C++,True,EBPF_OP_ADD64_IMM pc=29 dst=r3 src=r0 offset=0 imm=-8
+D0181,Python,False,Create ephemeral session and run turn
+D0182,C/C++,False,CONFIG <GET|SET> <NAME> [value]
+D0183,Python,True,One variant discriminates nothing.
+D0184,Rust,False,Exactly the names `claim` produces: `freenet-test-<digits>` or / `freenet-test-<digits>-<digits>`.
+D0185,Go,False,replace repo URL and commit id in autorest.md files
+D0186,JS/TS,True,"trace-end publishes signals:match immediately (no debounce) with reason ""ingest""."
+D0187,Go,False,"ActionType - Enum. Indicates the action type. ""Internal"" refers to actions that are for internal only APIs."
+D0188,JS/TS,True,Use testId instead of role selector - @dnd-kit sortable wrapper adds extra button elements
+D0189,Go,True,go:build go1.16 / +build go1.16
+D0190,JVM,False,https://www.apache.org/licenses/LICENSE-2.0
+D0191,Go,False,DedicatedHsmUpdatePoller provides polling facilities until the operation reaches a terminal state.
+D0192,Rust,False,"Register `client_id`'s notification channel with `delegate_key`, or replace / its channel if already registered."
+D0193,Go,False,The created time of the recommendation.
+D0194,Go,True,"TestEKSKubeUserNames_LegacyRealms verifies that names an unreleased build / wrote under a derived realm are cleanup candidates, in the same order as / kube.OwnedUserNames."
+D0195,C/C++,True,Try the node_to_shard status RPC command. Should fail.
+D0196,Go,False,"fractionDigits writes V − W with as many digits after the point as V / has, where V is the exact value of the shortest text of t (7.3 item 3)."
+D0197,Go,False,Add mocks base method.
+D0198,C/C++,False,NOLINTEND(bugprone-unchecked-optional-access) / --> Path set. / --> Domain.
+D0199,JVM,False,3. Clickable with Image + Text
+D0200,C/C++,True,"An account_history_tx_stream subscribe is charged against the cap only / when it is net-new, matching the account branches. Re-subscribing an / account-history already held on this connection adds no tracked entry, / so it must NOT be rejected at the cap. The two rejection causes are / told apart by their exact error_message: the cap check yields ""Too / many subscriptions for this connection.""; a duplicate that gets past / the cap and is rejected downstream "
+D0201,Go,False,RawResponse contains the underlying HTTP response.
+D0202,Rust,False,A point-in-time sample of the node's own resource utilization.
+D0203,JS/TS,False,Open the selected entry's ancestors without closing unrelated branches.
+D0204,Go,True,"nolint:staticcheck // Modified adds an extended timestamp, changing recorded ZIP payload bytes."
+D0205,C#,True,"The first phase returns the matches that have the sort value for a descending sort, and the matches / that do not have it for an ascending sort."
+D0206,Go,False,"READ-ONLY; The type of the resource. E.g. ""Microsoft.Compute/virtualMachines"" or ""Microsoft.Storage/storageAccounts"""
+D0207,C/C++,False,"Redistribution and use in source and binary forms, with or without / modification, are permitted provided that the following conditions are met:"
+D0208,JS/TS,False,The only way to change the filters. The next value arrives as a function / of the current one for the same reason `setToolState`'s does; a change / that returns its input leaves the entry untouched.
+D0209,C/C++,True,EBPF_OP_LDXW pc=13 dst=r1 src=r6 offset=44 imm=0
+D0210,JS/TS,False,"`stream` is the response body itself, transferred. Where the browser cannot / transfer a `ReadableStream`, the main thread reads the body and posts each / chunk to `port` with its `ArrayBuffer` transferred (see / {@link ResponseBodyPortMessage})."
+D0211,Go,False,Generated from API version 2025-07-15-preview / - resourceGroupName - The name of the resource group. The name is case insensitive.
+D0212,C#,False,Extract pending statuses now so they are merged with the resource. / This is applicable for any bundle types.
+D0213,Go,False,MarshalJSON implements the json.Marshaller interface for type ScheduledAlertRuleTemplateProperties.
+D0214,Go,False,write config to stdout
+D0215,Python,True,Refresh markers are separate from the three RLS-partitioned value lists.
+D0216,JS/TS,False,then build again on any change
+D0217,JS/TS,False,"Use atomic replace: copy to temp, then rename"
+D0218,Go,False,BlockchainMembersListAPIKeysOptions contains the optional parameters for the BlockchainMembers.ListAPIKeys method.
+D0219,Rust,False,`CREATE (a)-[:T]->(b) DETACH DELETE a` with `existing` relationship / types already registered and `T` a new one: the cascade's result.
+D0220,JS/TS,False,Union variants used in a `oneof` cannot be arrays or maps.
+D0221,Python,True,No explicit fields set
+D0222,Go,True,"atmosStepFakeSleepMSEnv carries the sleep duration, in milliseconds, of the ""sleep"" _ATMOS_STEP_FAKE mode."
+D0223,C/C++,False,A.*B function (eWiseMult):       GB (_AemultB_04__div_fc32)
+D0224,Go,False,REQUIRED; Human-readable error message describing the failure.
+D0225,Rust,False,sender_summary_bytes: Vec<u8> = len(u64 LE) + bytes
+D0226,Rust,False,"A copy of all per-site reconcile-controller SHADOW counters, for export to / the `router_snapshot` telemetry event (keystone step-2, #4642)."
+D0227,Go,True,Fail immediately if the test ever regresses to a network Git transport.
+D0228,JVM,False,"Licensed under the Apache License, Version 2.0 (the ""License""); / you may not use this file except in compliance with the License. / You may obtain a copy of the License at"
+D0229,Go,False,EnforcementModeDoNotEnforce The policy effect is not enforced during resource creation or update.
+D0230,JS/TS,False,Generated at: 2026-08-18T10:04:05.822Z
+D0231,Go,True,"Type: to.Ptr(armmongocluster.StorageTypePremiumSSDv2),"
+D0232,C/C++,False,Shrinks the slice by moving its end backward by n characters.
+D0233,Rust,False,"* `REPLICATED` — a replica has to apply the command *before* the handler returns. / Blocking instead lets Redis advance the replication offset while the write is / still queued, so the master's `WAIT` reports the replica in sync when it is not. / * `MULTI` / `LUA` — Redis rejects blocking outright in both. `LUA` is defensive / only: every graph command is registered `deny-script`, so Redis rejects the call / before the handler runs. / * `DENY_BLOCKING` / `LO"
+D0234,Go,False,REQUIRED; This property specifies the mode of the Azure Confidential Compute configuration. / Possible values are 'Disabled' or 'Enabled'. / This is an immutable property set at the time of resource creation and cannot be modified later. / Enabling this property ensures that messages are processed and stored in a Azure Confidential Compute environment.
+D0235,Go,False,createOrUpdateHandleError handles the CreateOrUpdate error response.
+D0236,Python,False,Cache-modified iterator is input-only
+D0237,C#,False,Data sources and dependencies name members of the class or its bases.
+D0238,Python,False,Copyright <name>
+D0239,Go,False,New creates an instance of the BaseClient client.
+D0240,Config/Shell,False,Get credentials for kubectl
+D0241,C#,False,<remarks>https://datatracker.ietf.org/doc/html/rfc7800#section-3.2</remarks>
+D0242,Config/Shell,False,Contains the flags that atlantis uses in env var form
+D0243,JS/TS,False,"The new tab's fields show their errors once used or on Create, / not as soon as the tab opens."
+D0244,JS/TS,False,Call after a committed change to the project's Topics config or rule.
+D0245,Go,False,SKU for the resource.
+D0246,C#,False,"The test cleanup attribute marks methods that are executed after every test marked with a <see cref=""TestMethodAttribute""/>."
+D0247,JS/TS,True,Copy the KSampler node (puts data-metadata in clipboard)
+D0248,C/C++,True,EBPF_OP_ADD64_IMM pc=19 dst=r1 src=r0 offset=0 imm=-32
+D0249,Python,False,"logger.debug(json.dumps(payload, indent=2))"
+D0250,Rust,False,"Extend to adjacent ranges when: / - the worktree hunk is a pure insertion (old_lines == 0) / AND the commit range is a deletion point (hr.lines == 0): / a deletion removes the anchor that the merge algorithm / uses to place the insertion, so this can conflict. / Insertions adjacent to normal modification spans are safe / because `intersects()` already catches insertions *inside* / the span, and the merge algorithm can anchor outside it. / - the hunk content sign"
+D0251,JS/TS,False,"The component constraint `React.lazy` itself imposes, extracted from its own / signature so that call sites keep their prop types without this module having / to spell out an `any`."
+D0252,JVM,True,Copyright <name> / Licensed under the MIT License.
+D0253,JS/TS,False,Gets the default quota project currently configured for API requests.
+D0254,Rust,False,"SAFETY: `ptr` was validated by `validate_and_compute_ptr` to be within the / WASM linear memory bounds, and WASM contracts produce valid UTF-8 log messages."
+D0255,JS/TS,True,1. Create an organization via OrganizationRepository
+D0256,Go,False,Generated from API version 2025-07-15-preview
+D0257,Go,False,"doRequest issues an authenticated REST call and decodes a JSON response into out (when / non-nil), translating HTTP failures into actionable, sentinel-wrapped errors."
+D0258,Rust,False,The broadcast send path (#4903 review MEDIUM) reports the send-time / WASM CPU AND the actual fan-out payload bytes for each per-peer send; / batching them into one lock (instead of two separate / `report_contract_resource_usage` calls) halves the per-send topology / write-lock traffic on a busy gateway's fan-out.
+D0259,Python,False,": ...and while it is not.  The readings still matter when the user comes back, / : but not enough to run a probe on their host every two seconds behind their / : back."
+D0260,JS/TS,False,"Columns grow with the square root of the stories, so a canvas of any size comes out roughly as wide as it is tall."
+D0261,C/C++,False,./parquet_timestamp_convert_bench --benchmark_repetitions=5 --benchmark_report_aggregates_only=true
+D0262,Python,True,===================================================================== / re.Pattern comparison (C extension type) / =====================================================================
+D0263,JS/TS,True,oxlint-disable-next-line no-await-in-loop
+D0264,Go,False,The 'default' workflow will always be defined.
+D0265,Config/Shell,False,Upload build logs for diagnosis.
+D0266,Python,True,Verify that the Filter op appears directly above the Apply operation in the ExecutionPlan.
+D0267,C/C++,False,@brief Find a program with a given name among programs associated with an eBPF object.
+D0268,C/C++,False,"elapsed_time() is unsigned. Keep the difference signed, so running past the timeout makes it negative."
+D0269,Go,False,"The secret path pattern. The tokens `{namespace}` and `{name}` may appear in the template and are substituted at archive / time. When not specified, the service uses `edge-credentials/{namespace}/{name}`."
+D0270,Python,True,Three distinct code objects that share the name every nn.Module has.
+D0271,Python,True,Reasoning events should be emitted (after passing moderation)
+D0272,Go,False,"Optional, used to expand the properties within share's properties."
+D0273,Go,False,deleteCreateRequest creates the Delete request.
+D0274,Rust,False,Print the script to disable mise in the current shell session
+D0275,C/C++,True,EBPF_OP_MOV64_REG pc=6 dst=r3 src=r10 offset=0 imm=0
+D0276,Python,False,"In seconds, default 6 hours. A run reads the ticket export (1,000 tickets per / request) or every article, plus each ticket's comments with grant_end_users."
+D0277,C#,False,"IConfiguration reads a JSON null as an empty string, so an empty shipped value keeps the XML default when there is one."
+D0278,Go,False,listByResourceGroupHandleError handles the ListByResourceGroup error response.
+D0279,Go,False,GetDefaultWaitForVAPBGeneration returns the default VAPB generation wait time in seconds.
+D0280,Go,True,Always configure planfile storage so the storage gate is satisfied.
+D0281,JS/TS,False,@see packages/but-ui/design/patterns/empty-states.md
+D0282,JS/TS,True,Flush the MutationObserver callback so a regressed setState would commit.
+D0283,Go,True,"Every built-in step declares its fields, so join rejects the field that belongs to sleep."
+D0284,Go,False,READ-ONLY; Offline Data Transfer State
+D0285,C/C++,False,Table to track what state for each thread.
+D0286,Go,False,Optional error message if the service is in Failed state.
+D0287,JS/TS,False,Add new member to team via email invite form
+D0288,Go,False,topologyChangedSinceCreate reports whether the stored Topology no longer matches the one / this deploy created. A mismatch means another writer changed the lab definition while this / deploy was waiting; the rollback then belongs to the newer deploy and must not cascade to it.
+D0289,Config/Shell,False,compile-time option / compile-time option
+D0290,JS/TS,True,"response may be undefined, because error may be from building the request object itself or from a network error"
+D0291,C/C++,True,EBPF_OP_LDXW pc=22 dst=r0 src=r1 offset=0 imm=0
+D0292,Go,False,listByScopeHandleError handles the ListByScope error response.
+D0293,Python,True,Copyright <name>
+D0294,Go,True,"writeProjectWithGeneratedDeclaration adds a generated declaration and a fixed SOPS declaration / to a project with an unrelated broken store-backed component, forcing per-component retries."
+D0295,JS/TS,False,eslint-disable-next-line no-underscore-dangle
+D0296,Go,True,x-ms-original-file: specification/blueprint/resource-manager/Microsoft.Blueprint/preview/2018-11-01-preview/examples/managementGroupBPDef/SealedBlueprint_Get.json
+D0297,C#,False,Validate the operator up front so that an unsupported operator is not mistaken for an overflow by the catch block below.
+D0298,C#,False,The default is <c>null</c>.
+D0299,Go,False,The Azure Active Directory tenant (directory) ID of the service principal / The client (application) ID of the service principal / Path to the client certificate generated for the App Registration used to authenticate the client

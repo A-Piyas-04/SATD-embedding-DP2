@@ -1,0 +1,819 @@
+{
+ "n": 2700,
+ "kappa_yes_vs_rest": 0.894,
+ "raw_agreement": 0.989,
+ "A_yes": 152,
+ "B_yes": 157,
+ "both_yes": 139,
+ "kappa_unmatched_only": 0.746,
+ "final": {
+  "ai": {
+   "missed_share_of_all_SATD": [
+    0.7392,
+    0.6118,
+    0.8408
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.5458,
+    0.8333
+   ],
+   "found_by_explicit_only": [
+    0.2245,
+    0.1364,
+    0.3317
+   ],
+   "found_by_implicit": [
+    0.0363,
+    0.0181,
+    0.062
+   ],
+   "SATD_per_1000_comment_blocks": [
+    8.3573,
+    5.5907,
+    13.5158
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    6.4812,
+    3.7669,
+    11.6497
+   ],
+   "counts": {
+    "explicit/matched": [
+     38,
+     40
+    ],
+    "implicit/matched": [
+     16,
+     80
+    ],
+    "unmatched/A_top2": [
+     1,
+     110
+    ],
+    "unmatched/B_2to10": [
+     6,
+     130
+    ],
+    "unmatched/C_rest": [
+     4,
+     960
+    ]
+   }
+  },
+  "undisclosed": {
+   "missed_share_of_all_SATD": [
+    0.6369,
+    0.5053,
+    0.7639
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.3729,
+    0.7706
+   ],
+   "found_by_explicit_only": [
+    0.3383,
+    0.2191,
+    0.458
+   ],
+   "found_by_implicit": [
+    0.0247,
+    0.0145,
+    0.0373
+   ],
+   "SATD_per_1000_comment_blocks": [
+    18.7138,
+    13.4003,
+    28.1684
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    12.3822,
+    7.227,
+    21.9442
+   ],
+   "counts": {
+    "explicit/matched": [
+     20,
+     20
+    ],
+    "implicit/matched": [
+     21,
+     40
+    ],
+    "unmatched/A_top2": [
+     6,
+     50
+    ],
+    "unmatched/B_2to10": [
+     2,
+     60
+    ],
+    "unmatched/C_rest": [
+     6,
+     520
+    ]
+   }
+  },
+  "human_pre2022": {
+   "missed_share_of_all_SATD": [
+    0.286,
+    0.1905,
+    0.4578
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.1052,
+    0.4093
+   ],
+   "found_by_explicit_only": [
+    0.6736,
+    0.5046,
+    0.7615
+   ],
+   "found_by_implicit": [
+    0.0404,
+    0.0114,
+    0.0941
+   ],
+   "SATD_per_1000_comment_blocks": [
+    20.4279,
+    17.4703,
+    26.4879
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    6.6686,
+    4.2291,
+    13.0928
+   ],
+   "counts": {
+    "explicit/matched": [
+     20,
+     20
+    ],
+    "implicit/matched": [
+     3,
+     40
+    ],
+    "unmatched/A_top2": [
+     7,
+     50
+    ],
+    "unmatched/B_2to10": [
+     4,
+     60
+    ],
+    "unmatched/C_rest": [
+     0,
+     520
+    ]
+   }
+  }
+ },
+ "both_say_yes": {
+  "ai": {
+   "missed_share_of_all_SATD": [
+    0.6737,
+    0.5106,
+    0.8108
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.407,
+    0.803
+   ],
+   "found_by_explicit_only": [
+    0.2859,
+    0.1657,
+    0.42
+   ],
+   "found_by_implicit": [
+    0.0404,
+    0.0193,
+    0.0724
+   ],
+   "SATD_per_1000_comment_blocks": [
+    6.5627,
+    4.3634,
+    11.1666
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    4.6865,
+    2.5301,
+    9.3263
+   ],
+   "counts": {
+    "explicit/matched": [
+     38,
+     40
+    ],
+    "implicit/matched": [
+     14,
+     80
+    ],
+    "unmatched/A_top2": [
+     1,
+     110
+    ],
+    "unmatched/B_2to10": [
+     4,
+     130
+    ],
+    "unmatched/C_rest": [
+     3,
+     960
+    ]
+   }
+  },
+  "undisclosed": {
+   "missed_share_of_all_SATD": [
+    0.5968,
+    0.4516,
+    0.7525
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.2568,
+    0.7607
+   ],
+   "found_by_explicit_only": [
+    0.3757,
+    0.2293,
+    0.5128
+   ],
+   "found_by_implicit": [
+    0.0275,
+    0.0154,
+    0.0417
+   ],
+   "SATD_per_1000_comment_blocks": [
+    16.0095,
+    11.4575,
+    25.3243
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    9.9945,
+    5.6626,
+    19.4185
+   ],
+   "counts": {
+    "explicit/matched": [
+     19,
+     20
+    ],
+    "implicit/matched": [
+     20,
+     40
+    ],
+    "unmatched/A_top2": [
+     5,
+     50
+    ],
+    "unmatched/B_2to10": [
+     0,
+     60
+    ],
+    "unmatched/C_rest": [
+     6,
+     520
+    ]
+   }
+  },
+  "human_pre2022": {
+   "missed_share_of_all_SATD": [
+    0.2678,
+    0.1656,
+    0.454
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.097,
+    0.4082
+   ],
+   "found_by_explicit_only": [
+    0.7027,
+    0.5168,
+    0.8016
+   ],
+   "found_by_implicit": [
+    0.0296,
+    0.0058,
+    0.0846
+   ],
+   "SATD_per_1000_comment_blocks": [
+    18.6026,
+    15.629,
+    24.7585
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    5.5313,
+    3.2076,
+    11.858
+   ],
+   "counts": {
+    "explicit/matched": [
+     19,
+     20
+    ],
+    "implicit/matched": [
+     2,
+     40
+    ],
+    "unmatched/A_top2": [
+     4,
+     50
+    ],
+    "unmatched/B_2to10": [
+     4,
+     60
+    ],
+    "unmatched/C_rest": [
+     0,
+     520
+    ]
+   }
+  }
+ },
+ "either_says_yes": {
+  "ai": {
+   "missed_share_of_all_SATD": [
+    0.7864,
+    0.6924,
+    0.8631
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.6634,
+    0.8573
+   ],
+   "found_by_explicit_only": [
+    0.1792,
+    0.1148,
+    0.2567
+   ],
+   "found_by_implicit": [
+    0.0344,
+    0.0185,
+    0.0565
+   ],
+   "SATD_per_1000_comment_blocks": [
+    10.4672,
+    7.233,
+    16.1475
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    8.5911,
+    5.3789,
+    14.2873
+   ],
+   "counts": {
+    "explicit/matched": [
+     38,
+     40
+    ],
+    "implicit/matched": [
+     19,
+     80
+    ],
+    "unmatched/A_top2": [
+     3,
+     110
+    ],
+    "unmatched/B_2to10": [
+     8,
+     130
+    ],
+    "unmatched/C_rest": [
+     5,
+     960
+    ]
+   }
+  },
+  "undisclosed": {
+   "missed_share_of_all_SATD": [
+    0.6823,
+    0.5638,
+    0.7904
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.4721,
+    0.7916
+   ],
+   "found_by_explicit_only": [
+    0.2961,
+    0.194,
+    0.4072
+   ],
+   "found_by_implicit": [
+    0.0216,
+    0.0127,
+    0.0328
+   ],
+   "SATD_per_1000_comment_blocks": [
+    21.3841,
+    15.2036,
+    31.5953
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    15.0525,
+    8.9925,
+    25.4662
+   ],
+   "counts": {
+    "explicit/matched": [
+     20,
+     20
+    ],
+    "implicit/matched": [
+     21,
+     40
+    ],
+    "unmatched/A_top2": [
+     6,
+     50
+    ],
+    "unmatched/B_2to10": [
+     2,
+     60
+    ],
+    "unmatched/C_rest": [
+     8,
+     520
+    ]
+   }
+  },
+  "human_pre2022": {
+   "missed_share_of_all_SATD": [
+    0.3309,
+    0.2238,
+    0.4881
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.1478,
+    0.4402
+   ],
+   "found_by_explicit_only": [
+    0.5869,
+    0.4455,
+    0.6783
+   ],
+   "found_by_implicit": [
+    0.0822,
+    0.0385,
+    0.1405
+   ],
+   "SATD_per_1000_comment_blocks": [
+    23.4445,
+    19.7116,
+    30.3024
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    9.6853,
+    6.3719,
+    16.7477
+   ],
+   "counts": {
+    "explicit/matched": [
+     20,
+     20
+    ],
+    "implicit/matched": [
+     7,
+     40
+    ],
+    "unmatched/A_top2": [
+     7,
+     50
+    ],
+    "unmatched/B_2to10": [
+     6,
+     60
+    ],
+    "unmatched/C_rest": [
+     0,
+     520
+    ]
+   }
+  }
+ },
+ "A": {
+  "ai": {
+   "missed_share_of_all_SATD": [
+    0.6975,
+    0.5615,
+    0.8182
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.4762,
+    0.8109
+   ],
+   "found_by_explicit_only": [
+    0.2582,
+    0.1542,
+    0.3733
+   ],
+   "found_by_implicit": [
+    0.0443,
+    0.0221,
+    0.0733
+   ],
+   "SATD_per_1000_comment_blocks": [
+    7.2663,
+    4.9634,
+    11.9447
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    5.3901,
+    3.1512,
+    10.117
+   ],
+   "counts": {
+    "explicit/matched": [
+     38,
+     40
+    ],
+    "implicit/matched": [
+     17,
+     80
+    ],
+    "unmatched/A_top2": [
+     2,
+     110
+    ],
+    "unmatched/B_2to10": [
+     5,
+     130
+    ],
+    "unmatched/C_rest": [
+     3,
+     960
+    ]
+   }
+  },
+  "undisclosed": {
+   "missed_share_of_all_SATD": [
+    0.6435,
+    0.5099,
+    0.7725
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.3899,
+    0.7733
+   ],
+   "found_by_explicit_only": [
+    0.3333,
+    0.2124,
+    0.4594
+   ],
+   "found_by_implicit": [
+    0.0232,
+    0.0133,
+    0.0354
+   ],
+   "SATD_per_1000_comment_blocks": [
+    18.9983,
+    13.4493,
+    28.8484
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    12.6667,
+    7.2718,
+    22.6337
+   ],
+   "counts": {
+    "explicit/matched": [
+     20,
+     20
+    ],
+    "implicit/matched": [
+     20,
+     40
+    ],
+    "unmatched/A_top2": [
+     6,
+     50
+    ],
+    "unmatched/B_2to10": [
+     1,
+     60
+    ],
+    "unmatched/C_rest": [
+     7,
+     520
+    ]
+   }
+  },
+  "human_pre2022": {
+   "missed_share_of_all_SATD": [
+    0.2758,
+    0.1783,
+    0.449
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.102,
+    0.3933
+   ],
+   "found_by_explicit_only": [
+    0.6832,
+    0.5124,
+    0.7721
+   ],
+   "found_by_implicit": [
+    0.041,
+    0.0117,
+    0.0933
+   ],
+   "SATD_per_1000_comment_blocks": [
+    20.1405,
+    17.2806,
+    26.146
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    6.3813,
+    3.9406,
+    12.7031
+   ],
+   "counts": {
+    "explicit/matched": [
+     20,
+     20
+    ],
+    "implicit/matched": [
+     3,
+     40
+    ],
+    "unmatched/A_top2": [
+     6,
+     50
+    ],
+    "unmatched/B_2to10": [
+     4,
+     60
+    ],
+    "unmatched/C_rest": [
+     0,
+     520
+    ]
+   }
+  }
+ },
+ "B": {
+  "ai": {
+   "missed_share_of_all_SATD": [
+    0.7768,
+    0.6748,
+    0.859
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.634,
+    0.8545
+   ],
+   "found_by_explicit_only": [
+    0.1922,
+    0.1211,
+    0.2805
+   ],
+   "found_by_implicit": [
+    0.0311,
+    0.0159,
+    0.0525
+   ],
+   "SATD_per_1000_comment_blocks": [
+    9.7636,
+    6.662,
+    15.3316
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    7.8875,
+    4.8141,
+    13.45
+   ],
+   "counts": {
+    "explicit/matched": [
+     38,
+     40
+    ],
+    "implicit/matched": [
+     16,
+     80
+    ],
+    "unmatched/A_top2": [
+     2,
+     110
+    ],
+    "unmatched/B_2to10": [
+     7,
+     130
+    ],
+    "unmatched/C_rest": [
+     5,
+     960
+    ]
+   }
+  },
+  "undisclosed": {
+   "missed_share_of_all_SATD": [
+    0.6479,
+    0.5182,
+    0.7773
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.3783,
+    0.7805
+   ],
+   "found_by_explicit_only": [
+    0.327,
+    0.2066,
+    0.4446
+   ],
+   "found_by_implicit": [
+    0.0252,
+    0.0145,
+    0.0383
+   ],
+   "SATD_per_1000_comment_blocks": [
+    18.3952,
+    13.1145,
+    28.0301
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    12.3802,
+    7.3504,
+    22.157
+   ],
+   "counts": {
+    "explicit/matched": [
+     19,
+     20
+    ],
+    "implicit/matched": [
+     21,
+     40
+    ],
+    "unmatched/A_top2": [
+     5,
+     50
+    ],
+    "unmatched/B_2to10": [
+     1,
+     60
+    ],
+    "unmatched/C_rest": [
+     7,
+     520
+    ]
+   }
+  },
+  "human_pre2022": {
+   "missed_share_of_all_SATD": [
+    0.3279,
+    0.2168,
+    0.4951
+   ],
+   "missed_share_repo_clustered_interval": [
+    0.1424,
+    0.4642
+   ],
+   "found_by_explicit_only": [
+    0.5967,
+    0.4379,
+    0.6942
+   ],
+   "found_by_implicit": [
+    0.0754,
+    0.0323,
+    0.1375
+   ],
+   "SATD_per_1000_comment_blocks": [
+    21.9066,
+    18.1533,
+    28.7281
+   ],
+   "unmarked_SATD_per_1000_blocks": [
+    8.8353,
+    5.6728,
+    15.8275
+   ],
+   "counts": {
+    "explicit/matched": [
+     19,
+     20
+    ],
+    "implicit/matched": [
+     6,
+     40
+    ],
+    "unmatched/A_top2": [
+     5,
+     50
+    ],
+    "unmatched/B_2to10": [
+     6,
+     60
+    ],
+    "unmatched/C_rest": [
+     0,
+     520
+    ]
+   }
+  }
+ },
+ "main_definition": "final",
+ "missed_SATD_that_64_keywords_would_catch": [
+  4,
+  36
+ ]
+}

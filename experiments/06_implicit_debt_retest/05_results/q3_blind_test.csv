@@ -1,0 +1,8 @@
+model,trained_on,n_debt,auc,lo,hi,auc_unweighted,avg_precision,recall_at_5fpr,r_lo,r_hi
+tfidf,human comments,36,0.678,0.577,0.777,0.753,0.028,0.154,0.049,0.28
+tfidf,"AIDev, phrases visible",36,0.784,0.694,0.858,0.759,0.037,0.225,0.095,0.425
+tfidf,"AIDev, phrases hidden",36,0.716,0.58,0.832,0.762,0.044,0.278,0.126,0.432
+intent,human comments,36,0.754,0.643,0.849,0.746,0.044,0.233,0.09,0.41
+intent,"AIDev, phrases visible",36,0.626,0.508,0.753,0.636,0.044,0.268,0.079,0.48
+intent,"AIDev, phrases hidden",36,0.639,0.524,0.761,0.654,0.046,0.343,0.16,0.551
+length only,length only,36,0.587,0.492,0.687,0.594,0.015,0.102,0.02,0.199

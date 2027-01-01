@@ -1,0 +1,17 @@
+model,trained_on,n_debt,auc,lo,hi,auc_unweighted,avg_precision,recall_at_5fpr,r_lo,r_hi
+tfidf,human comments,36,0.678,0.577,0.777,0.753,0.028,0.154,0.049,0.28
+tfidf,"AIDev, phrases visible",36,0.781,0.686,0.861,0.755,0.037,0.225,0.078,0.431
+tfidf,"AIDev, phrases hidden",36,0.722,0.578,0.844,0.767,0.044,0.278,0.141,0.451
+intent,human comments,36,0.754,0.643,0.849,0.746,0.044,0.233,0.09,0.41
+intent,"AIDev, phrases visible",36,0.618,0.499,0.744,0.633,0.044,0.268,0.079,0.48
+intent,"AIDev, phrases hidden",36,0.634,0.52,0.758,0.65,0.045,0.343,0.135,0.529
+emb,human comments,36,0.756,0.642,0.85,0.773,0.042,0.139,0.044,0.273
+emb,"AIDev, phrases visible",36,0.719,0.577,0.845,0.74,0.044,0.393,0.104,0.597
+emb,"AIDev, phrases hidden",36,0.771,0.676,0.84,0.755,0.028,0.125,0.013,0.264
+emb+intent,human comments,36,0.799,0.719,0.871,0.804,0.048,0.267,0.111,0.435
+emb+intent,"AIDev, phrases visible",36,0.745,0.618,0.854,0.765,0.054,0.248,0.1,0.415
+emb+intent,"AIDev, phrases hidden",36,0.805,0.712,0.876,0.788,0.042,0.195,0.08,0.471
+ft,human comments,36,0.742,0.644,0.827,0.745,0.048,0.302,0.089,0.484
+ft,"AIDev, phrases visible",36,0.705,0.554,0.829,0.742,0.069,0.285,0.121,0.482
+ft,"AIDev, phrases hidden",36,0.69,0.566,0.807,0.725,0.024,0.147,0.014,0.304
+length only,length only,36,0.587,0.492,0.687,0.594,0.015,0.102,0.02,0.199

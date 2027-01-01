@@ -3,7 +3,7 @@
 Self-Admitted Technical Debt (SATD) is debt that developers admit in writing, such as *"TODO: hack, fix later"*. This project asks two things:
 
 1. **Can frozen text embeddings with a light classifier find and type SATD** as well as purpose-trained BiLSTM and BERT models? (experiments 1–4)
-2. **How does SATD change when an AI coding agent writes the code?** (experiment 5)
+2. **How does SATD change when an AI coding agent writes the code?** (experiments 5 and 6)
 
 **New here? Read [`EXPERIMENTS.md`](EXPERIMENTS.md).** It covers every experiment in order, with results on one page.
 
@@ -14,6 +14,7 @@ Self-Admitted Technical Debt (SATD) is debt that developers admit in writing, su
 | 3 | BGE-M3 as a third encoder | Best average (0.926), barely ahead of Qwen3 and E5 | [`03_bge_m3_extension`](experiments/03_bge_m3_extension/) |
 | 4 | Inference on 458,232 real issues | 55% flagged as SATD (title + description); no ground truth | [`04_inference_458k_issues`](experiments/04_inference_458k_issues/) |
 | 5 | SATD written by AI coding agents | AI words its debt differently, and the standard keyword list misses about half of it | [`05_ai_agent_satd`](experiments/05_ai_agent_satd/) |
+| 6 | Does the implicit-debt finding hold? | Only partly: "less explicit debt" repeated on new commits, "more implicit debt" did not | [`06_implicit_debt_retest`](experiments/06_implicit_debt_retest/) |
 
 > **Scores from experiments 1–3 need a re-run.** Experiment 5 found paraphrased copies of the same comments in both training and test data.
 > In simple word-based models, correcting this lowers the score for typing SATD in code comments from 0.96 to 0.68.
@@ -30,7 +31,9 @@ Self-Admitted Technical Debt (SATD) is debt that developers admit in writing, su
 │   ├── 02_pipeline_b_paper_data/
 │   ├── 03_bge_m3_extension/
 │   ├── 04_inference_458k_issues/
-│   └── 05_ai_agent_satd/
+│   ├── 05_ai_agent_satd/
+│   └── 06_implicit_debt_retest/
+├── research/             MIDE study and paper draft, tested in experiment 6
 ├── Demo/                 Flask demo of the issue classifier
 ├── data/                 keyword lists, and where to download the large files
 ├── docs/                 background: literature, method, configuration, reproduction
@@ -179,13 +182,21 @@ Experiment 5 mined 84,418 commits (69,483 by AI agents, 14,935 by people) from t
 - **Detectors trained on human SATD rely on marker words.** A baseline finds 94% of AI-written SATD that has one and 23% of the rest.
 
 The word lists were validated by an AI assistant on 150 comments, so human raters still need to confirm them.
-Details: [`EXPERIMENTS.md`](EXPERIMENTS.md#experiment-5-satd-written-by-ai-coding-agents) · [plain-language story (PDF)](experiments/05_ai_agent_satd/reports/The_Story_So_Far.pdf) · [dataset](experiments/05_ai_agent_satd/data/processed/satd_ai_vs_human.csv)
+
+**Experiment 6 re-tested these claims** on 48,149 commits from 98 repositories:
+
+- **"Less explicit debt" repeated.** The odds ratio is 0.69 [0.52, 0.91].
+- **"More implicit debt" did not repeat.** The odds ratio is 1.09 [0.73, 1.65], so treat the 2.45 above as a result about AIDev only.
+- **Both phrase lists together miss most debt in AI code:** about 74%, with a plausible range of 55–83%. AI assistants made these labels, so this is provisional.
+- **Detectors lean on the phrase list.** A MIDE-style detector finds 44% of implicit debt, and 22% once the defining phrases are hidden.
+
+Details: [`EXPERIMENTS.md`](EXPERIMENTS.md#experiment-5-satd-written-by-ai-coding-agents) · [plain-language story (PDF)](experiments/05_ai_agent_satd/reports/The_Story_So_Far.pdf) · [dataset](experiments/05_ai_agent_satd/data/processed/satd_ai_vs_human.csv) · [experiment 6 report (PDF)](experiments/06_implicit_debt_retest/REPORT.pdf)
 
 ---
 
 ## Experimental design
 
-This section covers experiments 1–4. Experiment 5 has its [own README](experiments/05_ai_agent_satd/README.md).
+This section covers experiments 1–4. Experiments [5](experiments/05_ai_agent_satd/README.md) and [6](experiments/06_implicit_debt_retest/README.md) have their own READMEs.
 
 | | Identification | Categorization |
 |---|---|---|
@@ -239,6 +250,8 @@ SATD Project - Data & Models/
 
 **Experiment 5:** the final dataset is in git. Its raw data (1.4 GB) downloads itself; see the [experiment README](experiments/05_ai_agent_satd/README.md#files-that-are-not-in-git).
 
+**Experiment 6:** the new dataset and the scores are in git. The answer keys, AI labels and two fine-tuned models [are not](experiments/06_implicit_debt_retest/README.md#files-that-are-not-in-git).
+
 ---
 
 ## Setup
@@ -249,7 +262,7 @@ cd SATD-embedding-DP2
 pip install -r requirements.txt
 ```
 
-The requirements file covers experiments 1–4. Experiment 5 lists its own packages in its [README](experiments/05_ai_agent_satd/README.md#reproduce), and the demo has [its own file](Demo/requirements.txt).
+The requirements file covers experiments 1–4. Experiment 5 lists its own packages in its [README](experiments/05_ai_agent_satd/README.md#reproduce), experiment 6 has [its own file](experiments/06_implicit_debt_retest/requirements.txt), and the demo has [its own file](Demo/requirements.txt).
 
 Place Drive downloads on the paths expected by the notebooks. GPU (CUDA) is required for embedding generation and Pipeline A paraphrasing; classifier training runs on CPU. The 458k inference requires a **2×T4 Kaggle session with internet on** (first run downloads the encoder from Hugging Face).
 
@@ -303,6 +316,7 @@ print(df[["Title_SATD","Description_SATD","Title_Description_SATD"]].apply(pd.Se
 - **No ground truth for the 458k issues:** the inference output is a model-labeled resource for triage/analysis, not an accuracy benchmark.
 - **Single encoder deployed:** only Pipeline A Qwen3+XGBoost issue heads were run at scale; E5/BGE and Pipeline B heads remain un-deployed.
 - **Experiment 5:** its word lists still need human validation, and its human commits come from inside AI-agent pull requests. See the [full list](EXPERIMENTS.md#limits-of-experiment-5).
+- **Experiment 6:** its labels come from AI, not people, and only 36 debt comments fall outside the phrase lists. See the [full list](EXPERIMENTS.md#limits-of-experiment-6).
 
 More on experiments 1–3: [docs/SATD_Research_Progress.md](docs/SATD_Research_Progress.md).
 
@@ -313,9 +327,11 @@ More on experiments 1–3: [docs/SATD_Research_Progress.md](docs/SATD_Research_P
 - [x] Pipelines A and B with Qwen3, E5 and BGE-M3
 - [x] Inference on 458k issues
 - [x] First study of SATD written by AI agents
-- [ ] Two people label the 150-comment sample
+- [x] Re-test of the AI findings on new 2026 commits (experiment 6)
+- [ ] Two people label the [400-comment sheet](experiments/06_implicit_debt_retest/08_for_human_raters/human_rater_sheet.xlsx)
 - [ ] Re-run the embedding models with the corrected split ([notebook ready](experiments/05_ai_agent_satd/notebooks/kaggle_gpu_transfer.ipynb), not run)
-- [ ] Label about 1,000 comments and build a detector for implicit SATD
+- [ ] Run the original MIDE with the defining phrases hidden
+- [ ] Build a benchmark of about 2,000 comments chosen without any phrase list
 - [ ] Save the debt type (C/D, REQ, TES, DOC) for the 458k issues
 
 The full list is in [EXPERIMENTS.md](EXPERIMENTS.md#what-to-do-next).

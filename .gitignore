@@ -34,3 +34,16 @@ __pycache__/
 !Demo/data/issue_demo_sample_1000.parquet
 !Demo/data/issue_demo_embeddings_title_desc_1000.npy
 !Demo/data/issue_demo_batch_results.parquet
+
+# Experiment 06: data and scores are tracked, with two exceptions.
+# 1. Answer keys and AI labels stay out of git, so that human raters with access
+#    to this repo do not see them. Commit them once the human labelling is done.
+# 2. Trained models (57 MB each) are too large for git, like the other models.
+!experiments/06_implicit_debt_retest/**/*.csv
+experiments/06_implicit_debt_retest/**/KEY_*.csv
+experiments/06_implicit_debt_retest/03_data/blind_labels/labels_*.csv
+experiments/06_implicit_debt_retest/05_results/q3_scores.csv
+experiments/06_implicit_debt_retest/06_models/*.pt
+experiments/06_implicit_debt_retest/03_data/external/
+experiments/06_implicit_debt_retest/roberta/
+experiments/06_implicit_debt_retest/tmp/

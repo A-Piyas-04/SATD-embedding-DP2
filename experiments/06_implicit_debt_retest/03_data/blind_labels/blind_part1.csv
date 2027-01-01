@@ -1,0 +1,301 @@
+id,language,is_test,comment
+C0000,Rust,True,TX2: Try resuming with yield_resume_with_yield_id using the data_id as a yield_id. / No yield_id mapping exists for this data_id → returns 0 (failure).
+C0001,Python,False,Limit to 100 entries and use a specific model
+C0002,Go,False,placeholder for future optional parameters
+C0003,JS/TS,True,Response is a simple number
+C0004,JS/TS,False,Re-emit each Set-Cookie separately. Comma-joining would let one cookie's / attributes (e.g. the PKCE deletion's Max-Age=0) bleed into the session's.
+C0005,Go,False,placeholder for future optional parameters
+C0006,JS/TS,False,"A recording with no length to move within leaves these keys to the page, / which is where they were going before this control existed."
+C0007,C/C++,False,"Moreover, if we are currently out of range in the second / table, there will be no elements in both tables up to / the current rehashing index, so we jump if possible. / (this happens when going from big to small table)."
+C0008,Config/Shell,False,"The backward formula is done in this order to improve numerical stability / of the higher order derivatives, see https://github.com/pytorch/pytorch/issues/43414 / Note that we don't use ""result"" because saving it would be BC-breaking when it is used in an inplace operation later"
+C0009,JS/TS,False,"Wire contract (STS2 D-0019, SPEC §7.7): a query that negotiated / `options.vectorEncoding = ""binary-v1""` receives native vector cells as / `{$t:""vector"", version:1, status:""ok"", dimensions, baseType:""float32"", / encoding:""f32le"", byteLength, data:<base64 little-endian components>}` or an / unavailable sentinel `{$t:""vector"", version:1, status:""unavailable"", / reason, dimensions?, baseType?}`. The payload field is `data`, never `v` — / generic `{$t, v}` objec"
+C0010,Rust,True,TODO(<name>): Assess if this test is relevant for spice and if yes fix it.
+C0011,Rust,False,! `Graph` -> [`CchInput`](super::CchInput) (#3211). / ! / ! Filled in by the graph-input change (#3211).
+C0012,JS/TS,False,"Most `.gitignore` rules are a file name (`node_modules`), an extension / (`*.log`), or a path without wildcards (`build/Release`). This module / matches them with string comparisons, like the match strategies of / ripgrep's `globset` crate. When a rule uses anything else (`?`, `[...]`, / `\`, spaces, non-ASCII characters, ...), {@link compileFastIgnore} / returns null and the caller uses node-ignore for the rules."
+C0013,Go,True,"ListSecrets emulates the real API's server-side, case-sensitive ""name"" prefix filter."
+C0014,Go,True,no full config; use default + partial
+C0015,JS/TS,True,"Regression for the PR #40470 review: [null, null] is a range filter's / canonical ""cleared"" value. It must count as ""no value"" so the empty state / does not wipe a newly-defined default — consistent with `loadedHasValue` / in fillNativeFilters."
+C0016,Other,False,Distrusts the roots of the compromised eMudhra intermediates; / see https://emudhra.we-have-a-problem.com/. / TODO: revert to plain pkgs.cacert once nixpkgs ships cacert >= 3.131.1.
+C0017,JVM,False,<p><strong>Response Body Schema</strong></p>
+C0018,Rust,False,"Two phases under different locks. The scan runs as a *reader*, so concurrent / `db.constraints()` keeps seeing the constraint UNDER CONSTRUCTION; the write / lock is taken only to publish the outcome."
+C0019,Rust,False,"`--check` reads the lockfile as it is, so it cannot take flags that / change what would be locked or that write."
+C0020,Rust,False,Records decoded on demand.
+C0021,Go,False,VirtualNetworkRulesListByServerResponse contains the response from method VirtualNetworkRules.ListByServer.
+C0022,JS/TS,True,"it('connects JSONResponse', async () => { / class ConnectedJSONResponse extends JSONResponse { / get helpers() { / return { BrowserRequest: I } / } / } / const json = new ConnectedJSONResponse({ requestHelper: 'BrowserRequest' }) / json._beforeSuite() / json._before()"
+C0023,Go,False,"URL client should use to fetch the next page (per server side paging). It's null for now, added for future use."
+C0024,C/C++,False,No transaction-specific invariants yet (future work).
+C0025,JVM,True,BetweenPredicate throws on toThrift/getNodeType since it should be rewritten
+C0026,Rust,False,TODO: reduce copy-paste
+C0027,JS/TS,False,TODO: rename to agent — https://linear.app/onyx-app/issue/ENG-3766
+C0028,Go,False,REQUIRED; The firewall rule properties to use when creating a new firewall rule.
+C0029,Rust,False,"! Bounded borsh decoders for field types from crates that primitives-core does not depend on, / ! plus the helpers of `near_primitives_core::borsh_bounded`."
+C0030,Go,False,parseJSONVarFlag parses a --var-json flag value as a JSON object.
+C0031,C#,False,"<summary> / Defines a contract for data source types that need to know the key they were created with / when using <see cref=""SharedType.Keyed""/> sharing. / </summary> / <remarks> / <para> / When a class is used as a <c>[ClassDataSource]</c> with <see cref=""SharedType.Keyed""/>, / implementing this interface allows the instance to receive its sharing key before / <see cref=""IAsyncInitializer.InitializeAsync""/> is called. / </para> / <para> / This is useful when a singl"
+C0032,JS/TS,False,A low-level selection function that works with Sizzle's compiled / selector functions / @param {String|Function} selector A selector or a pre-compiled / selector function built with Sizzle.compile / @param {Element} context / @param {Array} [results] / @param {Array} [seed] A set of elements to match against
+C0033,JS/TS,False,"wdio v9 implements `element.isDisplayed()` for non-mobile contexts by / injecting a JS visibility check via POST /execute/sync. Appium's native / context cannot execute JS, so each call logs an ugly / ""Method is not implemented"" ERROR before the existing catch swallows it. / Short-circuit isDisplayed to `true` while in native context so the / request is never issued (matches existing _isDisplayedSafe semantics)."
+C0034,Go,False,"Note: Negation operator (!) is handled in checkCondition, not as a separate listener / This prevents duplicate errors for patterns like !!a"
+C0035,Go,False,placeholder for future optional parameters
+C0036,C#,True,Modify them in some way.
+C0037,C/C++,False,"@param[in] path File name to open. / @param[in] object_name Optional object name to override file name / as the object name. / @param[in] program_type Optional program type for all programs. / If NULL, the program type is derived from the section names. / @param[in] attach_type Default attach type for all programs. / If NULL, the attach type is derived from the section names. / @param[out] object Returns a pointer to the object created. / @param[out] error_messa"
+C0038,JS/TS,True,This is a complex dictionary
+C0039,Python,False,Substrings in ffprobe's stderr that indicate the failure was a codec/CUDA / initialization problem rather than e.g. a missing/corrupt file.
+C0040,Go,False,RegistrySources returns configured catalog and repository sources in declaration order.
+C0041,Rust,False,"! Synthesis of spice execution artifacts from a pre-spice chunk application, for / ! the chunks at the spice activation boundary."
+C0042,JS/TS,True,"Note: This test is skipped because the retry mechanism includes actual sleep delays / which cause the test to timeout. In production, this is intentional backoff behavior."
+C0043,JS/TS,False,"Derives the channel from the explicit deployment origin rather than the git branch: production / docs are built from `docs/stable`, so a branch check (`=== 'main'`) mislabels them as dev. / Only a build whose `LIVESTORE_DOCS_SITE_URL` is the stable origin (set by / `mono docs deploy --prod`) is stable; local, preview, and dev builds default to `dev`."
+C0044,JVM,False,"TODO (<name>): it may be better to refactor it to type initialization, similar as / defaultValueExpressionConverter"
+C0045,Go,False,placeholder for future optional parameters
+C0046,Go,True,Infof no longer returns an error.
+C0047,JS/TS,False,@internal Inspect cache reuse without coupling tests to parser details.
+C0048,Config/Shell,False,--- Export env for training script ---
+C0049,C#,True,"/TUnit.TestProject.Bugs._7105/GenericMethodNames/SameSimpleName"", / [ / result => result.ResultSummary.Outcome.ShouldBe(""Completed""), / result => result.ResultSummary.Counters.Total.ShouldBe(2), / result => result.ResultSummary.Counters.Passed.ShouldBe(2), / result => result.Results.Select(x => x.TestName).ToArray() / .ShouldBe(new[] { ""SameSimpleName<SamePayload>"", ""SameSimpleName<SamePayload>"" }) / ]); / }"
+C0050,JS/TS,False,"true the incoming text is revealed at a steady frame-aligned rate via / {@link useSmoothText}, avoiding the ""catch up, pause, catch up"" pulse that / happens when each network burst is revealed as fast as possible."
+C0051,Go,False,LogNonRunningContainerOutput mocks base method.
+C0052,Rust,True,"Restarting a node on a pre-spice chain must be inert too: the actors' `start_actor` / recovery paths read the store head, and an ungated one would request missing spice / data or try to execute the chain from scratch."
+C0053,JS/TS,False,"The per-model binding also prepares for the planned UI move: thinking levels / will be edited from the model picker (an ""edit thinking"" affordance per model) / instead of the input-box control, and that UI needs each model's level stored / independently."
+C0054,JS/TS,False,"Computes the COMPLETE config that belongs in the linked repo's config file: the / project's current BRANCH config override (the user's full intended config — / enabled apps, sign-up rules WITH their content, auth settings, …) merged with / the dashboard's pending change, normalized to a nested object. The repo agent / writes this WHOLE object to the file, so the file stays complete instead of / accreting one-key deltas. (The config file maps 1:1 to the bra"
+C0055,JS/TS,False,unfortunately this is needed if a modal needs to open on iOS
+C0056,C#,True,FHIR R4 HTTP Update: bringing a deleted resource back to life is a create (201).
+C0057,JS/TS,False,"This is how you create a ""param"". A param is a placeholder for a value / which is determined at install/deploy time. Use a param whenever you want / the value to differ. Learn more at / https://firebase.google.com/docs/functions/config-env#params"
+C0058,JS/TS,False,"\""nextjs-cookie\"" for Next.js, \""cookie\"" for other web frontends, null for backend environments\n      urls: {\n        default: {\n          type: \""hosted\"",\n        }\n      },\n    });\n    ```\n\n    In a backend where you can keep a secret key safe, you can use the `HexclaveServerApp`, which provides access to more sensitive APIs compared to `HexclaveClientApp`:\n    \n    ```ts src/hexclave/server.ts\n    import { HexclaveServerApp } fro"
+C0059,Go,True,501 Not Implemented is a 5xx status that should NOT be retried.
+C0060,Rust,True,`UpdateData` is `#[non_exhaustive]` since stdlib 0.6.0; / the wildcard handles future variants the same way as / any other unexpected variant in this assertion.
+C0061,Go,True,You could use page here. We use blank identifier for just demo purposes.
+C0062,Go,False,"For now, we short-cut straight to the preview query engine if provided. / In the future, we could consider running the normal pipeline until the Gateway fails due to an unsupported query and then switch over. / However, this logic could also just be handled in the query engine itself."
+C0063,Rust,False,"! 1. **Hard cap on entry count** ([`MAX_TRACKED_PAIRS`]). At the cap, / !    the oldest entries are evicted to make room — an attacker / !    churning distinct `(sender, contract)` pairs cannot grow the map / !    past this size. Critical because the address space is attacker-"
+C0064,JS/TS,False,Chip's size. Number or a width and height object.
+C0065,Rust,False,"With a `python` option the request alone decides the interpreter, so every / other environment was built for something the config no longer asks for. / Without one the interpreter comes from the directory mise runs in, so only / environments built with the same Python, with other options or another / dependency graph, are replaced."
+C0066,Other,True,"Bare and FQDN string shorthand route through the registry (out of scope / for v1), so only the explicit clone URLs -- including a `.git`-suffixed / bare ref, which APM also treats as an explicit git form -- remain as git / dependencies."
+C0067,Go,False,placeholder for future response values
+C0068,JS/TS,False,Ignore unknown sections or throw? Worker throws.
+C0069,C#,False,This code is licensed under the MIT License.
+C0070,JS/TS,False,Requires: org:rbac:manage scope / @param data The data for the request. / @param data.requestBody / @returns GroupRoleAssignmentReadWithDetails Successful Response / @throws ApiError
+C0071,Go,False,READ-ONLY; The reason why the name is not available.
+C0072,Go,False,"HTTPAuthenticationClassification provides polymorphic access to related types. / Call the interface's GetHTTPAuthentication() method to access the common type. / Use a type switch to determine the concrete type.  The possible types are: / - *BasicAuthentication, *ClientCertAuthentication, *HTTPAuthentication, *OAuthAuthentication"
+C0073,Other,False,"Give the benefit of the doubt if something goes wrong fetching / version details (could be that it's a private index, etc.)"
+C0074,JS/TS,False,eslint-disable @repo/no-style-props
+C0075,C#,True,Give this a chance to succeed - will fail
+C0076,Rust,False,"Drop graph handles on a thread of their own. Any of them can be the last one on its / graph, and freeing a large graph and its indexes is slow."
+C0077,JS/TS,False,"ZCF_PRESETS_URL when the copy came from it, so a changed setting never serves another list."
+C0078,Rust,False,A strike only counts toward telemetry for now / (`recycle::ACK_WAITS_EXPIRED_CLOSES`).
+C0079,JS/TS,False,"Convert one frame of FFT magnitudes into 8-bit color indices, exactly as the spectrogram / plugins have always done: dB = 20*log10(max(magnitude, 1e-12)); 255 strictly above whiteDb, / 0 strictly below whiteDb - rangeDB, and the historical ramp arithmetic for everything in / between - including both exact boundaries, where the negative ramp expression and / Uint8Array's mod-256 wrap map valueDB === whiteDb to 0 and valueDB === whiteDb - rangeDB / to 1. Kep"
+C0080,JS/TS,True,All checkboxes should be checked
+C0081,JS/TS,True,switchTo/iframes are not implemented in CDPBrowser
+C0082,Python,False,removed below either way
+C0083,Python,True,"Licensed under the Apache License, Version 2.0 (the ""License""); / you may not use this file except in compliance with the License. / You may obtain a copy of the License at"
+C0084,C/C++,False,"Resolve the table before you take any lock: a fill acquires the GIL, and / nothing under ipc_import_mutex may acquire it (#2840). The raw p_ calls / below rely on this."
+C0085,Go,True,missing provisioning state on initial response / NOTE: ARM RPC forbids this but we allow it for back-compat
+C0086,Go,False,"HTTPExpect defines success criteria for an http step. / When unset, any 2xx response is considered a success."
+C0087,Python,True,"dispatches: one that named images, one that did not (a night on the public pages), and / one that named images but whose artifacts are gone"
+C0088,C/C++,True,"l, env.app().timeKeeper().closeTime());"
+C0089,C/C++,False,Only S3-compatible storage is supported for now: the S3 file system is used for every URI instead of being / resolved from the scheme of each one.
+C0090,Rust,False,"Kept in the signature, unused for now: see the emitter below."
+C0091,C#,False,Equivalent (order independent) - use collection assertion for proper overload resolution
+C0092,Config/Shell,False,https://www.digitalocean.com/community/tutorials/using-ldflags-to-set-version-information-for-go-applications / https://blog.kowalczyk.info/article/vEja/embedding-build-number-in-go-executable.html / https://polyverse.com/blog/how-to-embed-versioning-information-in-go-applications-f76e2579b572/ / https://medium.com/geekculture/golang-app-build-version-in-containers-3d4833a55094
+C0093,Go,False,fall through to substring match
+C0094,JS/TS,False,"@param {{ / sharedColumnOrder?: boolean, / projectColumnDefaults?: boolean, / personalOrder?: Record<string, number>, / tabColumnOrder?: Record<string, number>, / columnIds?: string[], / }} [opts] / @returns {Record<string, number>}"
+C0095,C#,False,"Unchanged from rung 2: the publication says where GreetingEvent goes. Naming the type here / is also what loads the Greetings assembly, which AutoFromAssemblies below needs to have / happened already — moving this line beneath the registration is a silent no-op."
+C0096,Rust,True,"! thresholds through the builder's `early_kickout_thresholds` so the gate trips in tens / ! of blocks. Other tests keep the production defaults; the exact production values / ! (100 / 80% / 1000) stay covered by the epoch-manager unit tests that keep the / ! defaults. What these tests prove is the end-to-end wiring, which the thresholds do / ! not affect."
+C0097,Python,True,"Detach is opt-in now (the default terminates), so ask for it."
+C0098,Config/Shell,False,numpy>=2.3 stubs use PEP 695 syntax that mypy can't parse under / python_version=3.10; skip following its imports to keep the 3.10 target.
+C0099,JS/TS,False,Mock mode — return sample orgs for development/testing
+C0100,Config/Shell,False,"gh-aw-metadata: {""schema_version"":""v4"",""frontmatter_hash"":""fa6eb1df7e8164472bf45b19c35f9f349e8906cb51b5f034dbbd13684135862a"",""body_hash"":""71a906a87a507ddbfaf81b4cc9292b0da283515520eb1ad3f347e091d91af2e5"",""compiler_version"":""v0.84.3"",""strict"":true,""agent_id"":""copilot"",""engine_versions"":{""copilot"":""1.0.77""}} / gh-aw-manifest: {""version"":1,""secrets"":[""COPILOT_GITHUB_TOKEN"",""GH_AW_CI_TRIGGER_TOKEN"",""GH_AW_GITHUB_MCP_SERVER_TOKEN"",""GH_AW_GITHUB_TOKEN"","""
+C0101,JVM,False,Creates a strategy for the selected status-monitor response header.
+C0102,Config/Shell,False,"Note: libcurl >= 8.18.0 requires OpenSSL >= 3.0.0. / On RHEL8/UBI8, openssl3-devel installs OpenSSL 3 to a non-standard path / (/usr/lib64/openssl3/pkgconfig/); set PKG_CONFIG_PATH so configure finds it."
+C0103,Go,True,Save old context and renderer.
+C0104,JS/TS,False,"Licensed to the Apache Software Foundation (ASF) under one / or more contributor license agreements.  See the NOTICE file / distributed with this work for additional information / regarding copyright <name> / to you under the Apache License, Version 2.0 (the / ""License""); you may not use this file except in compliance / with the License.  You may obtain a copy of the License at"
+C0105,Go,True,"TestTerraformComponentMocksFallbackFlociS3 runs `--use-mocks` against a real S3 backend on the / Floci emulator: a missing state object falls back to the mock, applied state wins in fallback / mode, `always` ignores it, and an unreachable backend fails with the `--use-mocks=always` hint / instead of being masked by the mock."
+C0106,Go,False,Items contains the items returned by the pipeline.
+C0107,Rust,False,"Parsed for validation only. The TTL is deliberately NOT applied here: / pruning is the receiving merge's job, and pruning on the sender's side / would be deciding what the recipient may keep on its behalf. / Only the log line below reads this, and that is compiled out without the / `contract` feature — but the parse itself is NOT decoration: a malformed / parameters blob must be rejected here as it is in every other entry point."
+C0108,C/C++,False,namespace jit / namespace torch
+C0109,C#,False,Uncomment this line if you want to internalize this library / #define TINYIOC_INTERNAL
+C0110,Go,False,placeholder for future optional parameters
+C0111,Go,False,ParameterValue - Value for the specified parameter. Can be either 'value' or 'reference' but not both.
+C0112,JS/TS,True,"The native side runs `defaultDataProcessor` (via `globalThis.processData`) as a / separate call BEFORE `updatePage`. After the first `renderPage`, the previous tree / is still latched ready, so a naive implementation would sync that STALE tree the / moment the mark is made, and the following `updatePage` would then skip its / main-thread render entirely — the new data would never render on the main thread / (it would only re-render later on the background "
+C0113,C/C++,False,"addJob returns false only once the JobQueue has been stopped, i.e. during / process shutdown. At that point NetworkOPsImp's maps are about to be / destroyed wholesale and no publish path can run, so dropping the cleanup / is harmless; no inline fallback is needed."
+C0114,Rust,True,"The dependency on commit B should be detected because B's deletion at old / line 14 creates a tracked point at position 14 in the final file, and the / worktree insertion after position 13 is adjacent to it."
+C0115,Python,True,ignored: the result must still be written
+C0116,Python,True,Test False on alert that shouldnt be triggered
+C0117,Go,False,"attachRepoVisibilityIFCLabelLazy is like attachRepoVisibilityIFCLabel but / resolves the REST client itself, only when IFC labels are enabled. It is used / by tools whose handler holds a GraphQL client (or no client yet) and would / otherwise have to acquire a REST client solely to compute the label. The / feature-flag check is centralized here so callers can invoke it / unconditionally; if the client cannot be obtained or the visibility lookup / fails, the "
+C0118,C/C++,False,Async IOCTL operation returned with success status. Read the ring buffer records and indicate it to the / subscriber.
+C0119,Go,False,placeholder for future optional parameters
+C0120,C/C++,False,"All CubCalls must share the same CUB header — we emit it once at the top / of the merged TU. (If a future use case needs heterogeneous includes, / extend this to union the set; for now keep it strict so silent mismatches / can't slip through.)"
+C0121,C/C++,False,This file is licensed under the Elastic License 2.0. Copyright <name>
+C0122,C#,False,"<summary> / Whether the generated code names every type that it depends on, or only depends on the member it implements. / Others can collect types, so an edit can change their output without a trace. The OpenAPI generator of ASP.NET Core / copies documentation comments, for example. / </summary>"
+C0123,JVM,False,"TODO: If plugin.exec throws OutOfMemoryError, the corresponding audit event / (i.e., that audit log entry) will be lost; this scenario should be considered later."
+C0124,Go,False,placeholder for future optional parameters
+C0125,JS/TS,True,The UI allows it; the server still refuses (a stale scope set).
+C0126,JS/TS,True,"Simulate first paint on a mobile-sized window: useBreakpoint returns {} / and the viewport-width fallback (below the md threshold) → mode=""inline"", / so mobile users don't see a horizontal flash either."
+C0127,C/C++,False,@retval EBPF_SUCCESS The operation was successful.
+C0128,Go,True,The fixture includes the remote component settings through the local mock URL.
+C0129,Go,False,placeholder for future optional parameters
+C0130,C#,False,This tool is a developer utility; console output does not need to be localized.
+C0131,JS/TS,False,Minimum Calinski–Harabasz improvement (vs. K=1 / no split) required to / accept a split at this depth. Higher → more aggressive leaf-keeping. / Expressed as the variance-ratio criterion itself; a node is left a leaf / when the best K's score is below this.
+C0132,Rust,False,Why this dial is made (telemetry only).
+C0133,C/C++,True,EBPF_OP_ADD64_IMM pc=17 dst=r2 src=r0 offset=0 imm=-24
+C0134,JVM,True,$ guarded='E1:match' guarded='x:E1' guarded='x:not null' guarded=g(1):true guarded=g(2):false guarded=g(Alt2):false guarded=g(3):false
+C0135,C#,False,"<summary> / Creates an instance of a given type in the test source host. / </summary> / <param name=""type""> The type that needs to be created in the host. </param> / <param name=""args"">The arguments to pass to the constructor. / This array of arguments must match in number, order, and type the parameters of the constructor to invoke. / Pass in null for a constructor with no arguments. / </param> / <returns> An instance of the type created in the host. </returns>"
+C0136,JS/TS,False,"The buyer tried to add more than max_allowed_cart_products; the caller must / surface the ""too many products"" alert (a side effect kept out of this pure fn)."
+C0137,Go,True,@deprecated Use replacementVar instead.
+C0138,C/C++,True,"2. Rejected during Redemption: broker is set up normally (which lands the vault in / Investment), then advance the clock past RedemptionDate before attempting LoanSet."
+C0139,Python,True,Pull a spec that moves the nested table into a folder that does not exist yet / and moves the root table into an existing folder.
+C0140,Go,False,MarshalJSON implements the json.Marshaller interface for type SystemData.
+C0141,C/C++,False,@param[in] security_descriptor Security descriptor representing the / security policy. / @param[in] request_access Access the caller is requesting. / @param[in] generic_mapping Mappings for generic read/write/execute to / specific rights. / @retval EBPF_ERROR_SUCCESS Requested access is granted. / @retval EBPF_ERROR_ACCESS_DENIED Requested access is denied.
+C0142,Rust,False,"This test runs under `cfg(test)` AND from the cargo `deps/` harness, so / it pins the real entry point's early-return via the two surviving / signals — `cfg!(test)` and `running_under_cargo_test()`. The production / binary trips neither and is unaffected."
+C0143,C/C++,False,return non-zero value to avoid minimizing our own window if it's not in focus
+C0144,Go,False,componentArgCompletion provides completion values for positional component arguments.
+C0145,JS/TS,False,"@param {CodeceptJS.LocatorOrString|number} locator element to scroll to, or an X coordinate if no element. / @param {number} [offsetX=0] X offset, or Y coordinate if `locator` is a number. / @param {number} [offsetY=0] Y offset applied when scrolling to an element. / @returns {Promise<void>}"
+C0146,JS/TS,False,"Until this is true, menus.getMenu(sqllab.newTab) can't be trusted to / reflect the final set of contributions — an extension that hasn't / finished loading yet looks identical to ""no extensions at all"". Without / this, clicking ""+"" during that window fell back to adding a plain SQL / tab instead of waiting to show the real dropdown."
+C0147,Config/Shell,False,"Generate the new packages.config file. The template pins two WDK versions: the $(WDKVersion) / placeholder for the Visual Studio 2026 toolset, and a hardcoded entry for the last / VS 2022-compatible WDK. Regenerating from the template therefore preserves both."
+C0148,Python,True,TODO: unregister_model functionality was removed/disabled by https://github.com/ogx-ai/ogx/pull/2916
+C0149,Python,True,Copyright <name>
+C0150,Rust,False,"! recurses only where the type and the value both have a level. With a / ! recursive type (F17 12.7) the type no longer bounds that: a run's walk is / ! bounded by the run's depth limit, and the conformance function's by the / ! default depth limit, 200."
+C0151,JS/TS,False,XXX CHECK THIS
+C0152,Go,False,nolint:funlen // Straightforward per-component checks; splitting would reduce readability.
+C0153,C/C++,False,https://www.apache.org/licenses/LICENSE-2.0
+C0154,Go,False,nolint:revive //TODO: figure out a better name for this package
+C0155,Go,False,"if len(configFilePath1) > 0 { / configFile1 := path.Join(configFilePath1, configFileName) / err = processConfigFile(configFile1, v) / if err != nil { / return err / } / }"
+C0156,JS/TS,False,should animate layout change / Note?: For Android you must set 'setLayoutAnimationEnabledExperimental(true)' via RN's 'UIManager'
+C0157,JS/TS,False,TODO: way to filter out extensions deployed on GCFv2. May have to just replace / the existing backend with operation results as functions deploy rather than / calling existingBackend twice.
+C0158,Rust,False,TODO(<name>): Adding projects to a list of active projects requires some more / knowledge around how many unique tabs are looking at it
+C0159,Go,False,The list of virtual network rules associated with this Data Lake Store account.
+C0160,C#,False,"An <see cref=""ITestHostLauncher""/> for Windows test applications: it deploys a non-packaged / (loose-layout) test host (for example, unpackaged WinUI) into an isolated directory and launches / it from there, instead of starting the test host in place. Genuinely packaged (MSIX) layouts — / UWP or packaged WinUI — are rejected for now (see the remarks)."
+C0161,Go,False,placeholder for future optional parameters
+C0162,JS/TS,True,"local models\n  ""providers"": {\n    ""ollama"": { ""baseUrl"": ""http://localhost:11434/v1"" }\n  }\n}\n'"
+C0163,Go,False,placeholder for future optional parameters
+C0164,JS/TS,False,"Setup steps for LiveStore CI jobs after checkout: Nix, the read-only `livestore` Cachix cache, the / CI helper scripts, the devenv pinned in devenv.lock and job-local pnpm state."
+C0165,Rust,False,"# What this actually costs, in rounds"
+C0166,Go,False,UnmarshalJSON implements the json.Unmarshaller interface for type AlertRuleTemplate.
+C0167,C/C++,True,"The case the refresh is for: a consumer answers ""Unknown partition"" from its metadata cache until librdkafka / refreshes it, for example after partitions were added to the topic. The mock broker cannot add partitions, so here / the consumer caches the topic as missing before the topic is created. The offset query must refresh the metadata / once and find the partitions."
+C0168,Other,True,rubocop:enable RSpec/ScatteredLet
+C0169,C#,False,Licensed to the .NET Foundation under one or more agreements. / The .NET Foundation licenses this file to you under the MIT license.
+C0170,Go,False,getCapabilityCreateRequest creates the GetCapability request.
+C0171,Go,True,fake-ffmpeg 是用于 e2e 测试的极简 FFmpeg 替身。 / 它响应 -version 参数，其余情况返回非零退出码。
+C0172,Rust,False,"Only the escape hatch arms the flush here. Latching alone must not: / a decision `wait` left latched is deliberately deferred to the next / version, and executing it here would be the mid-tx fold that / deferral exists to prevent."
+C0173,JS/TS,False,For now just catch presign requests and cache them / to void constantly requesting the same presign URL / even when it is not expired. / This is so the server can just naively proxy the presign request / and the performance is not degraded.
+C0174,Rust,False,"n.children.iter_mut().for_each(|child| match child { / JSXElementChild::JSXText(_) => { / child.visit_mut_children_with(self); / } / JSXElementChild::JSXElement(_) => { / child.visit_mut_children_with(self); / } / JSXElementChild::JSXFragment(_) => { / child.visit_mut_children_with(self); / } / JSXElementChild::JSXExprContainer(JSXExprContainer { / expr: JSXExpr::Expr(_expr), / .. / }) => { / unreachable!(""should be handled by WrapDynamicPart""); / } / JSXElementChild::JSXExprCo"
+C0175,JS/TS,True,TODO: we probably want to return error and improve types
+C0176,Rust,False,At 99ms since `old`: neither entry is expired yet.
+C0177,Python,False,Names of the keys a secret or variable holds. Values are never accepted.
+C0178,Go,False,An alert created in alert management service.
+C0179,JS/TS,True,This file is auto-generated by @hey-api/openapi-ts
+C0180,Python,False,"Strip an existing copy suffix in either the legacy "" (Copy[ N])"" form / or the new ""-Copy[-N]"" form so re-duplicating doesn't stack suffixes."
+C0181,C/C++,False,"q(i) currently contains the parent of node i in tree (off by one / so it won't have any zero values, for valued mask). / pi<q> = q"
+C0182,JS/TS,True,This is a model that contains a some patterns
+C0183,C#,False,Exclude non-static-abstract explicit interface implementations — they are / forwarding shims (e.g. IEnumerable.GetEnumerator) with no independent / setup/verify. Static abstract methods legitimately use ExplicitInterfaceName / for bridge interface generation and still need setup extensions.
+C0184,Rust,False,options used by `mise watch` for this task
+C0185,Go,True,"OperationalState: to.Ptr(armmanagednetworkfabric.OperationalStateUp),"
+C0186,Config/Shell,False,"TODO: Reinstate once we've fixed the permission problem on push / push-development-image: / runs-on: ubuntu-latest / needs: push-core-image / env: / DEV_IMAGE: dependabot/dependabot-core-development / steps: / - name: Checkout code / uses: actions/checkout@v2 / - name: Build dependabot-core image / env: / DOCKER_BUILDKIT: 1 / run: | / docker build \ / -t ""$DEV_IMAGE:latest"" \ / --build-arg BUILDKIT_INLINE_CACHE=1 \ / --cache-from ""$BASE_IMAGE"" \ / --cache-from ""$CORE_IMAGE:latest"
+C0187,JVM,True,"DoNotIncludeTestsOrTestJars (not the built-in DoNotIncludeTests) because / qa/archunit-tests pulls in zeebe-gateway-rest as a test-jar; without filtering / test-jar entries, gateway test classes would be analyzed as production code."
+C0188,C#,False,Should have retried 3 times total and then given up silently
+C0189,Rust,True,"Hub SUBSCRIBES to the demand contracts (real, pinned demand)."
+C0190,C/C++,False,RocksDB is included only when it was compiled in (xrpl.libxrpl carries / XRPL_ROCKSDB_AVAILABLE transitively).
+C0191,JS/TS,True,Default runtime profile: silent (old typeVersions are supported by design)
+C0192,JS/TS,False,Additional metadata about the Operation.
+C0193,JS/TS,True,This is a free-form object with additionalProperties: true.
+C0194,Other,False,"Skip pure direct dependencies (top-level with no transitive versions). / But allow processing of deps that carry transitive versions in all_versions, / even if top-level, since npm/yarn/pnpm may store the full set there."
+C0195,Go,False,"BeginCreate - Creates a new support ticket for Subscription and Service limits (Quota), Technical, Billing, and Subscription Management issues for the / specified subscription. Learn the prerequisites / [https://aka.ms/supportAPI] required to create a support ticket. / Always call the Services and ProblemClassifications API to get the most recent set of services and problem categories required for support ticket creation. / Adding attachments is not curr"
+C0196,JS/TS,False,"The check is the workflow, action or agent the response action names as / its check, such as a check that the target exists. Its arguments or prompt / read the inputs of the run from `TRIGGER` and what a finished run returned / from `RUN.result`. A check workflow without arguments starts with the / inputs of the run."
+C0197,Go,False,READ-ONLY; The managed application management mode.
+C0198,Rust,False,"Compared on the validator, not on the freshness stamp. A fresh stamp only / says somebody spoke to upstream, and a 304 stamps too: a process whose / cached copy was still current when it asked renews the window without / publishing anything. Deciding on the stamp would make that 304 discard / THIS newer body and keep the older one for another window, which is the / very thing being fixed here, just with the processes swapped."
+C0199,JS/TS,False,Assume we're on v8
+C0200,Go,False,ProviderRegistrationsGenerateOperationsResult contains the result from method ProviderRegistrations.GenerateOperations.
+C0201,JVM,False,The ExtensibleStringsImpl object to access its operations.
+C0202,Go,True,"TestRepoAccessCacheIdentityScopedEntriesAreReclaimed proves the storage held / for distinct identities is bounded: because identity scoping lives in the / entry key, per-identity state is removed by the cache table's ordinary TTL / cleanup. A table-per-identity design could not shrink this way, since / cache2go retains every named table for the life of the process."
+C0203,C/C++,False,TODO: do we really need to clear ?
+C0204,Python,True,A volume stamped with include_if_exists for the old /tmp default / would keep reading a world-writable location on every future boot; / the entrypoint must drop that line once the fragment lives / elsewhere.
+C0205,Go,True,Remove multiple at once.
+C0206,JS/TS,True,TODO: Remove these once FilteredActionList feature stories no longer trigger label/nested-interactive axe violations.
+C0207,Config/Shell,False,default_timeout_s: per-entry default; max_timeout_s: per-entry ceiling after config merging; / cleanup_timeout_s: post-run cleanup buffer; min_timeout_s: floor covering container setup. / max_timeout_s is 3h59m so a max-length entry plus the 60s cleanup buffer fits in 4h.
+C0208,C/C++,False,"In the non-object branch the caller must supply the proposal ID as a / hex string (the object form is the {account, ticket_seq} pair handled / below). Passing ""hex string"" here — rather than the more general / ""hex string or object"" default — makes the error message name the / exact form still on the table once an object has been ruled out."
+C0209,Go,False,FinalResponse performs a final GET to the service and returns the final response / for the polling operation. If there is an error performing the final GET then an error is returned. / If the final GET succeeded then the final ServersStartResponse will be returned.
+C0210,Go,False,msg.GroupSequence = &amqpMsg.Properties.GroupSequence
+C0211,Go,False,PossibleManagedIdentityTypeValues returns the possible values for the ManagedIdentityType const type.
+C0212,C/C++,False,Prepare for process shutdown. (Stoppable)
+C0213,Rust,False,All of a MULTI pair's ids live in `me`; read the row once / and take every removal for this pair out of that list / instead of re-reading a row we are about to dirty.
+C0214,Config/Shell,False,Print the platform of this machine as it is in the file name of the binary: {os}-{arch}
+C0215,JS/TS,False,"Normalized on the way IN, so what is stored is what is actually pulled and / every write path agrees. Doing it here rather than in each client is what / keeps `postgres:16` from the CLI and `postgres:16` from a direct API call / from becoming two different stored strings for one image."
+C0216,Go,True,"If the HTTP response code is 200 as defined in example definition, your response structure would look as follows. Please pay attention that all the values in the output are fake values for just demo purposes. / res = armslis.ClientDeleteResponse{ / }"
+C0217,Go,False,Convert messages to OpenAI format using shared utility.
+C0218,C/C++,False,mutex used for open() and close()
+C0219,C#,True,"<summary> / Exercises the base's default <c>RedetectStateAsync</c> — the override is intentionally / absent. Path-dispatch is recorded into <see cref=""PathInvoked""/> so the test can observe / the value the default implementation returned via the branch <c>MigrateAsync</c> took. / </summary>"
+C0220,Go,True,Callback without code parameter.
+C0221,Go,False,placeholder for future optional parameters
+C0222,JVM,False,"Registers a temporary table that this FE loads from an image or replays from the journal, under the session / that created it. Only the thread that loads an image or replays the journal calls it, and while an FE is not / the leader no other thread adds or drops its temporary tables, so the steps below need not be atomic."
+C0223,Go,False,placeholder for future optional parameters
+C0224,Rust,False,"Redaction is substring replacement over every later log line, so a very / short pattern would blank out unrelated text everywhere. Leaving a / two-character value unmasked is the lesser harm, and nothing a registry / issues as a token is that short."
+C0225,C#,False,Arrange - RiskAssessment?probability=0.5 after a union of two filtered scopes; the predicate is split into Normal + Concatenation.
+C0226,JS/TS,False,"Password changes go through the dedicated endpoint, which requires the / current password. Email changes are admin-only because the new address / isn't verified."
+C0227,JS/TS,False,@param {...string} classes / @returns {Locator}
+C0228,Rust,False,"Phase 2 only, same structure, new weights."
+C0229,JS/TS,True,Some servers return 200 with no Content-Length and empty body. / response.json() would throw; read as text and parse if non-empty.
+C0230,JVM,False,"The same placement matters wherever a lookup key ends in a MIN that stands for ""any value of / this column"", NULL included: `a = 5` on RANGE(a, b) is looked up from (5, MIN), and (5, NULL) / sits just below it. Add the partition covering the keys immediately below `key`. The ranges are / disjoint and ascending, so that is the last one starting below it; keeping the rest would be / sound but would scan partitions that cannot match. Nothing lies below the "
+C0231,JS/TS,False,Get attendee by ID / Throws error if ID was not declared in requirements (bug in getDataRequirements) / Returns null if attendee was declared but doesn't exist in database
+C0232,JS/TS,False,"When true, ""True"" label maps to filter value=false, used for parent_observation_id filter for is Root?"
+C0233,JS/TS,False,"Unless required by applicable law or agreed to in writing, software / distributed under the License is distributed on an ""AS IS"" BASIS, / WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied. / See the License for the specific language governing permissions and / limitations under the License."
+C0234,C#,False,Handle lambda: Assert.Multiple(() => { ... })
+C0235,C#,False,TODO: Reader is not propagating all failures to the code
+C0236,Config/Shell,False,PyTorch reads USE_CCACHE as a CMake option and can otherwise install its own launcher.
+C0237,Python,False,default_trigger_values change - validate against the current target
+C0238,JS/TS,False,"Single non-null bin, no nulls — full-width bar"
+C0239,Rust,False,! Inspired by rust-fsm. Brought in tree for modifying and tailoring it to / ! this application needs.
+C0240,Rust,False,"TODO(<name>): poll a set of delivered, not yet done ids instead of / walking every item, together with the bounded pull walk. / Removes the items whose delivered data is in the store."
+C0241,JS/TS,True,Custom message: Not Implemented
+C0242,C#,False,An internal error that should not happen.
+C0243,JS/TS,False,"@note This hook is overly restrictive in that it forces the provided ref to be a ref object rather than a callback. / In particular, it should **not** be used to merge internal refs with forwarded refs. For this, use / {@linkcode useMergedRefs} instead."
+C0244,JS/TS,True,This is a simple number that is optional with default value
+C0245,Go,False,NewActionsClient creates a new instance of ActionsClient with the specified values.
+C0246,C/C++,False,workaround for clang with nodiscard
+C0247,C#,False,Determine the highest version for the upgrade suggestion.
+C0248,C#,False,Ignore methods we can't access - added for Silverlight
+C0249,JS/TS,False,check il filtering gave no results
+C0250,Go,False,"weight is the weight of s, kept for a long string the run has read."
+C0251,Go,False,placeholder for future optional parameters
+C0252,C#,False,"Simpler approach: use AllSatisfy with type check / Since we have a Type argument, we'll create a comment explaining manual conversion needed"
+C0253,JS/TS,False,"Every close on this socket is currently a transport drop — no code path / closes it intentionally. Terminate via SIGTERM so the application's / centralized shutdown path can run cleanup and flush logs before exit, / while still letting the orchestrator restart the worker. If an / intentional close path is ever added, gate this listener with a flag."
+C0254,JS/TS,False,"`src/index.ts` exports the public surface. What this module exports beyond / it (marked ""Internal"") serves the suite runner, the tools and the tests."
+C0255,Go,True,"Each argument is a program of its own, with spans in the whole text."
+C0256,JS/TS,False,Show invalid (destructive) border
+C0257,Rust,False,"The ordering is the whole fix, so the ordering is what is pinned: the / fully-covered early return must precede the retry branch. Mutation-check / when editing this — move the return after the retry branch and confirm / this test FAILS."
+C0258,Go,False,placeholder for future response values
+C0259,Config/Shell,False,"Publish the auditor first: onyx-devtools[audit] depends on it, so it must / exist by the time onyx-devtools is installable."
+C0260,Config/Shell,False,"rest <user:pass> <path> [json] / Basic auth in a header, never in the URL: a password containing a URI / delimiter (#, ?, /) would change where the authority ends. REST_T is the / read timeout (default 20s)."
+C0261,Rust,False,"Unparseable / truncated input is treated as ""no debug sections"": / malformed-WASM rejection is the executor's job, not this scan's. / We must not reject a contract here just because the lightweight / parser tripped."
+C0262,C/C++,False,NOLINTNEXTLINE(cppcoreguidelines-avoid-non-const-global-variables)
+C0263,JS/TS,False,Mock implementation - return empty (all teams inherit)
+C0264,Rust,True,TODO(<name>): Assess if this test is relevant for spice and if yes fix it.
+C0265,Go,True,"// TestValidationRepositoryPath_CrossVolumeFallsBackToAbsolute guards against a / // regression where GitHub Actions Windows runners check out the repo on one / // drive letter while t.TempDir() and other temp paths live on another, and / // filepath.Rel errors on cross-volume paths on Windows. That used to fail the / // whole ExcludePaths call for any absolute path outside the repo, as hit for / // real by TestFilterValidationSchemaFiles in internal/exec."
+C0266,JVM,True,Add a slow response (simulated by adding delay in mock)
+C0267,JVM,False,"For now, we only allow adding new partitions with continuous IDs within this group. In / theory it should not matter, but there might be legacy code that assumes this, such as / message routing."
+C0268,Go,False,READ-ONLY; The access review instance name.
+C0269,Rust,False,A non-string label matches nothing: this row yields no rows.
+C0270,Rust,True,"TODO(<name>): blocked on state sync, see slow_test_protocol_upgrade_no_missing_chunks. / In a spice build both versions have spice enabled too."
+C0271,Rust,False,"! What the tree asks of its leaf pages: [`Page`]. / ! / ! The tree above the leaves — branches, separators, copy-on-write path copying, splits, merges, / ! batched writes — needs only an order on keys and a handful of page operations. Each key type / ! brings its own page format: `u64` keys use [`Leaf`](super::leaf::Leaf) (array-of-structs or / ! compact), string keys use [`StrLeaf`](super::str_leaf::StrLeaf) (each string once, prefix / ! compressed). A page"
+C0272,C/C++,False,This file is licensed under the Elastic License 2.0. Copyright <name>
+C0273,Rust,False,TODO(<name>): Implement garbage collection for ChunkProducers before / stabilizing EarlyKickout.
+C0274,Python,False,"Merge under the row lock, so a concurrent save keeps the fields it set."
+C0275,JS/TS,False,"\""nextjs-cookie\"" for Next.js, \""cookie\"" for other web frontends, null for backend environments\n      urls: {\n        default: {\n          type: \""hosted\"",\n        }\n      },\n    });\n    ```\n\n    #### Browser `<script>` tag (no bundler)\n    \n    <Note>\n      This approach is significantly less preferred than installing the `@hexclave/js` npm package and using a bundler. Reach for it only for quick prototypes, static HTML pages, or e"
+C0276,Rust,False,filter to receipts that belong to `shard_id` in the current shard layout
+C0277,JS/TS,False,Shows a result's latest state in the multi-results view.
+C0278,Go,True,"// Every source resolved against its own manifest, so each component carries that manifest's / // marker file content rather than another manifest's. / for _, name := range []string{""root"", ""mid"", ""nested""} { / vendored := filepath.Join(tempDir, ""components"", ""terraform"", name, ""main.tf"") / content, readErr := os.ReadFile(vendored) / require.NoError(t, readErr, ""component %q should have been vendored from its declaring manifest"", name) / assert.Equal(t, ""# """
+C0279,C/C++,False,"Tensors are treated as immutable for the dict-tag optimization, but / their metadata (e.g. requires_grad) can be mutated in-place without / changing the parent dict's version tag. For now we only check / requires_grad since it is the most common mutation; other metadata / changes (dtype, device, etc.) are possible but rare in practice."
+C0280,JS/TS,False,"conflict the seam's `area` tag wins. Optional `fingerprint` overrides / Sentry's default grouping for callers whose errors would otherwise / collapse into one issue (all TRPCClientErrors share the same throw-site / stack) — values must be bounded and static, never user data. Optional `warnMessage` overrides the"
+C0281,C/C++,True,the reader's Decoder throws on this value
+C0282,Rust,False,"F16: each annotation's program type, by the start of its span: / resolved, or `None` when a static rule refused it (3.3 item 2)."
+C0283,JS/TS,False,A fullscreen workspace stays behind the dialog on top of it: hiding it would uncover the page.
+C0284,Rust,False,"Reconcile-controller SHADOW counters for the single-aspect EDGE sites / (keystone step-2 completion, #4642). Each edge site is compared FOCUSED on / one action class, so `comparisons` + `divergences` fully captures it (the / per-action split would be redundant — a single relevant class): the FLIP / hook for `inbound_unsubscribe` is `Collapse` (would the controller tear / down on a downstream leave?), for `connection_drop` is `ReRootSearch` / (would it re-roo"
+C0285,Config/Shell,False,make sure those env vars are aligned with the ones in ci-cd.yml workflow
+C0286,JS/TS,True,"The stream classification is the one piece of real logic in the mapping: / a line from a non-""app"" provider is the RUNTIME talking about the service / (machine started), not the service talking. Getting this backwards would / present platform chatter as the app's own output."
+C0287,Config/Shell,False,"Interface members default to public. A partial type part may omit its accessibility, / which another part declares, so treat it as visible rather than silently skipping it."
+C0288,Config/Shell,False,"Generic: each entry is a ValueRange with an optional majorDimension, and the / vendor rejects an explicit null on it, so a literal map cannot omit it."
+C0289,JS/TS,True,```ts / declare module '@hey-api/client-fetch' { / interface ClientMeta { / timeout?: number; / } / } / ```
+C0290,Rust,False,"Enforced ONLY when `X-Forwarded-Proto` is present, i.e. when the / client-facing scheme is actually knowable. An absent header is NOT treated / as ""therefore http"": a TLS-terminating proxy that rewrites `Host` correctly / but omits `X-Forwarded-Proto` is a common misconfiguration, and rejecting it / would refuse the socket for a legitimate deployment and drop every tab to / the 3s poll with nothing surfaced — reintroducing the silent-degradation / class this"
+C0291,JS/TS,False,Gesture recognition is not implemented on web yet. Keep these PAPIs as / no-ops so ReactLynx bundles using `main-thread:gesture` can still render.
+C0292,Go,True,"Skip the catch block, which is one Nop"
+C0293,JS/TS,True,Custom message: Not Implemented
+C0294,JS/TS,False,"A week of real one-minute candles, for comparing a ported strategy against the class it replaces."
+C0295,C#,False,"<summary> / Determines whether a state represents a final (terminal) test outcome — i.e. anything / other than the discovery or in-progress placeholder states. Returns <c>false</c> for / <c>null</c>. Shared by the node builder (<see cref=""TestExtensions""/>) and the reporters / so the ""is this the reportable result?"" rule lives in exactly one place. / </summary>"
+C0296,JS/TS,False,TODO(<name>): Implement (get the reasoning as the Actual Output + Reasoning Specification Method) (Also treat prompt syntax errors as learnable)
+C0297,Go,False,placeholder for future optional parameters
+C0298,JS/TS,False,"`pagesinit` normally needs only the first ranges of the file, so a minute is generous; the / deadline surfaces the error state rather than rejecting the document."
+C0299,Python,True,off-grid register N / register is fp32-only

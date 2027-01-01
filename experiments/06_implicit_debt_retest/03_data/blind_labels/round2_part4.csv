@@ -1,0 +1,301 @@
+id,language,is_test,comment
+D0900,Go,False,LabPlansUpdateResult contains the result from method LabPlans.Update.
+D0901,JS/TS,False,===== GraphQL-specific (resolution in GetAccountRecordsForRRSkip) =====
+D0902,C#,False,if (targetPlan != null && TargetPlanContansTag(targetPlan.Id)) / { / return; / }
+D0903,JS/TS,False,workspace-scoped. Pricing follows feature availability independently of the / billing rail. The routing matrix is covered in useBillingRouting.test.ts.
+D0904,C/C++,False,set pointers to start point
+D0905,Go,True,"Name: to.Ptr(""myArchiveVersionName""),"
+D0906,Rust,False,Selects the source used to build [`InitialTips`] before commit traversal / starts.
+D0907,Go,False,HasMinisignConfig reports whether any meaningful field is set on a minisign / verification configuration.
+D0908,JS/TS,False,Height of one channel row in CSS pixels
+D0909,Rust,True,Verify ReceiptToTx entries exist for all distribution receipts.
+D0910,C/C++,True,"To start, we'll create an environment with some trust lines, offers / and a signers list."
+D0911,Go,False,PurchaseSender sends the Purchase request. The method will close the / http.Response Body if it receives an error.
+D0912,Go,False,"IngestionPrivateEndpointConnectionsServerTransport connects instances of armpurview.IngestionPrivateEndpointConnectionsClient to instances of IngestionPrivateEndpointConnectionsServer. / Don't use this type directly, use NewIngestionPrivateEndpointConnectionsServerTransport instead."
+D0913,C/C++,True,EBPF_OP_MOV64_REG pc=13 dst=r3 src=r10 offset=0 imm=0
+D0914,Rust,True,Get reference balance from any source node that tracks the shard.
+D0915,Rust,False,Check if the resolved toolset has a matching request.
+D0916,JS/TS,False,Computes a unique key for reference-counted query caching.
+D0917,C#,False,Initialise supported sort params with SQL related values
+D0918,Go,False,"For non-tree formats, process instances normally. The single call threads / every relevant option through one canonical path: --skip bypasses named / YAML functions, opts.Stack applies the glob filter post-describe, and / --identity=false (opts.AuthDisabled) short-circuits per-component auth."
+D0919,Go,True,TestResolveVendorComponentSelector_ScopedByStack proves a non-empty stack narrows to just that / stack's components.
+D0920,Rust,False,Wait for a replica to reach the LSN before `lsn_fallback` applies.
+D0921,Config/Shell,False,- github/gh-aw-actions/setup-cli@924af5fdc64061cfbf66fb584c8b07e2ac230c60 # v0.89.21 / - github/gh-aw-actions/setup@924af5fdc64061cfbf66fb584c8b07e2ac230c60 # v0.89.21
+D0922,JVM,False,"Only refusals: each changed version is audited by its own Process SUSPENDED or RESUMED event / (PROCESS_CONFIG), so auditing the summary event too would log every change twice. All three / refusals a user can cause are kept: NOT_FOUND (unknown id, key or version), INVALID_ARGUMENT / (malformed target) and INVALID_STATE. FORBIDDEN is left out like in the sibling configs, as / authorization failures are not audited."
+D0923,C#,False,<summary> / Class used to represent the metadata and state of a subsystem. / </summary>
+D0924,C#,False,<summary> / Return all the values of constants of the specified type / </summary> / <returns>List of constant values</returns>
+D0925,Go,False,listByConfigurationStoreHandleError handles the ListByConfigurationStore error response.
+D0926,Go,False,ResourcesClientListByResourceGroupOptions contains the optional parameters for the ResourcesClient.NewListByResourceGroupPager / method.
+D0927,C/C++,False,do not wait forever for threads to complete their work
+D0928,JS/TS,False,"The indicator's own result rather than the last update: sparse indicators (swing points, / breakouts) return null on a bar that emits nothing while still holding their last reading."
+D0929,JS/TS,False,"@param args options for creating an extension version from local source / @param args.extensionVersionRef user-friendly identifier for the extension version (publisher-id/<email>) / @param args.packageUri public URI of the extension archive (zip or tarball) / @param args.extensionRoot root directory that contains this extension, defaults to ""/""."
+D0930,C#,False,Assert - NotContains adds concatenation regardless of length
+D0931,Config/Shell,False,"graph_queries' IdSpace model (`GQ.IdS`, `GQ.rCancel`) is imported, not copied."
+D0932,JS/TS,False,"Dispatches to the native `Uint8Array.fromBase64` intrinsic when / available (stage-4 TC39 proposal-arraybuffer-base64). / Otherwise falls through to the legacy `globalThis.Base64.decode` XS / binding, and finally to the pure-JavaScript `jsDecodeBase64`."
+D0933,Python,False,"Built from the record each time history loads. It names the integration's / tool name prefixes, which code mode also uses as namespaces, and no search / function: that name depends on the model's tool family."
+D0934,Go,True,x-ms-original-file: specification/cost-management/resource-manager/Microsoft.CostManagement/stable/2021-10-01/examples/GenerateDetailedCostReportOperationStatusBySubscriptionScope.json
+D0935,C/C++,False,4. load from new meta
+D0936,JVM,False,Creates an instance of Plant class.
+D0937,Python,True,Test the default behavior for dynamic classes
+D0938,Rust,False,Stays positive enough that `t * (1 + 3p)` is increasing in `t`.
+D0939,Go,True,renderMCPListToString is a test helper that runs the full mcp list renderer pipeline / and returns the formatted string output without writing to stdout (avoids data.InitWriter).
+D0940,JS/TS,True,Tools read earlier calls from these messages by name and arguments.
+D0941,Go,False,"The tenant id to connect to, and get the data from."
+D0942,Go,False,"maxRequestBodyBytes returns the configured request-body size limit, or / middleware.DefaultMaxRequestBodyBytes if none was configured."
+D0943,JS/TS,False,Read the name of a directory: the rules of its parent directory that can still match are checked with the / name only. This is the only way the rules of a directory are picked: {@link forDirectory} reads the names / of the path one by one.
+D0944,C#,False,"Legacy fallback: ""actort"" is an unsigned nested JWT (not validated here, matching the classic / behavior). Its chain depth is not bounded by MaxActorChainLength (that bounds ""act"" only)."
+D0945,Go,True,"- configureYqLogger (now yqLoggerLevel + atmosyq.WithEvaluationLevel) / used to call logging.SetLevel directly on every call, so concurrent"
+D0946,Rust,False,"Steady state evicts zero or one entry per unpack, so this never binds there. / It exists for the ONE-OFF case this whole change is motivated by: the first / sweep on a node that upgrades with an unbounded legacy cache. The 1.2 GB / / 82-entry directory measured on a real peer would otherwise do ~78 / `remove_dir_all`s inline before the shell page returns — a visible stall on / the first webapp load after an upgrade. Capped, that backlog drains over the / nex"
+D0947,JS/TS,False,Hexclave rebrand: accept either param name from both URLs.
+D0948,Config/Shell,False,The next argument is the directory.
+D0949,Go,False,Generated from API version 2026-07-01
+D0950,Go,True,Copyright <name> / Licensed under the MIT License.
+D0951,Go,False,LabPlansCreateOrUpdateResponse contains the response from method LabPlans.CreateOrUpdate.
+D0952,JS/TS,False,Start of the error a request fails with when its page's renderer crashed.
+D0953,Go,False,nolint:revive // argument-limit: needs the same full context processMatrixedFileEntry received
+D0954,JS/TS,False,"The feral Error constructor is safe for internal use, but must not be / revealed to post-lockdown code in any compartment including the start / compartment since in V8 at least it bears stack inspection capabilities."
+D0955,Go,False,An array of run outputs
+D0956,JS/TS,True,@type {(value?: unknown) => void}
+D0957,C/C++,True,EBPF_OP_MOV64_REG pc=44 dst=r1 src=r6 offset=0 imm=0
+D0958,Go,True,Verify the varfile was written.
+D0959,JS/TS,False,`fullPath` is the absolute path to test (native separators OK). / `isDirectory` controls whether a trailing slash is appended for the / matcher (`foo` vs `foo/` are distinct in gitignore semantics).
+D0960,Python,False,"CNN for image classification. Only trainable params are counted / (BatchNorm running statistics, like PyTorch buffers, are not)."
+D0961,C/C++,False,Negate the element ID for internal storage — filter subscriptions use negative IDs to distinguish them from / key subscriptions. All subsequent internal functions receive and use this negated ID directly.
+D0962,C/C++,False,Persistent stream for query/synchronize benchmarks
+D0963,JS/TS,False,"Matches the specifier as written, which for the broker's dynamic import is relative."
+D0964,JS/TS,False,Present for 28-day reports
+D0965,C#,False,<summary> / Whether this type (or its base types) has properties with IDataSourceAttribute / </summary>
+D0966,C/C++,True,EBPF_OP_LDDW pc=9 dst=r1 src=r0 offset=0 imm=-1
+D0967,Go,False,Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
+D0968,C#,False,"Clone the MLDsa instance so each adapter holds an independent copy. / MLDsa instance methods are not guaranteed thread-safe, and multiple / adapters from the object pool may reference the same source key."
+D0969,C/C++,False,"Allocations are bounded before construction: the WKB reader counts / declared children as well as nodes/rings/coordinates; paths have <=5000 / positions and <=1024 components. There are <=5000 active edges/items, / query results, and retained indices. Exact coordinates use <=2098 bits / each; all integer temporaries have a checked 16384-bit maximum. The / ring/contact incidence graph is a forest (a cycle is rejected immediately), / hence has O(rings) nodes/l"
+D0970,Go,True,TestShuffleConstantsMatchRender verifies that layout.Order shuffle constants / match the corresponding render package constants
+D0971,Python,False,Copyright <name>
+D0972,JS/TS,False,`**` matches directories only if it is a whole segment of the path
+D0973,Go,True,Must execute does not imply must succeed; the governing ignore mode is respected.
+D0974,JS/TS,False,The item currently being configured with arguments.
+D0975,C#,False,"Precomputed final smr.bones arrays, keyed by the original (non-proxy) renderer"
+D0976,JS/TS,False,"The signed change against the period before, and how it reads."
+D0977,Go,False,"When MCP servers are configured, use --dangerously-bypass-approvals-and-sandbox / because --full-auto only auto-approves file writes, not MCP tool calls."
+D0978,Go,False,PossibleActionTypeValues returns the possible values for the ActionType const type.
+D0979,Python,True,"Exiting the patch restores old values via __setattr__, which marks dirty"
+D0980,JS/TS,True,A model that moved the box 6px up and left its texts at the old place.
+D0981,JS/TS,False,Absent when the service doesn't report it.
+D0982,JS/TS,True,"A file tab's Download button, in the right panel's URL bar."
+D0983,Rust,True,This should NOT increment the nonce of the deploying contract / And NO CODE should be deployed
+D0984,Go,True,"text := requireErrorText(t, result) / assert.Contains(t, text, ""failed to create branch"") / assert.Contains(t, text, ""HTTP 422 Validation Failed"") / assert.Contains(t, text, ""ref name does not match the required pattern 'feature/*'"") / assert.Contains(t, text, ""See https://docs.github.com/rest/git/refs#create-a-reference"") / assert.NotContains(t, text, ""Resource:"") / })"
+D0985,Python,False,"Older envelopes can omit ""raw"". A legacy response can have exactly / the same field names, so try the inner document first."
+D0986,Config/Shell,False,./build-icegridgui-macos-app.sh <jar-path> <output-dir>
+D0987,Python,False,"[multimodal-patch] Per-row dict (or None for text rows), matching / verl 0.8.0 extract_multi_modal_inputs expectations."
+D0988,JS/TS,True,Only the log write fires — no review-mcp-call for an errored response.
+D0989,JVM,False,use index id as the schema id. assume schema change will assign a new index id.
+D0990,Rust,False,"Remove the (not-yet-loaded, data-src) iframe and show the message. The / iframe never had its .src set, so the app never started."
+D0991,Go,False,ServersListOptions contains the optional parameters for the Servers.List method.
+D0992,Go,False,Necessary for safely adding multi-module repo. See: https://github.com/golang/go/wiki/Modules#is-it-possible-to-add-a-module-to-a-multi-module-repository
+D0993,Rust,False,"Hedged because this sqlstate alone cannot confirm the cause, / but a forced read-only cluster is most often disk exhaustion."
+D0994,Go,True,Copyright <name> / Licensed under the MIT License. See License.txt in the project root for license information. / Code generated by Microsoft (R) Go Code Generator. DO NOT EDIT.
+D0995,Python,True,Two traces for grouped bars
+D0996,JS/TS,True,The next click must reset the stale state and start a fresh region.
+D0997,JS/TS,False,@ts-expect-error - no expression in ArrayExpression
+D0998,C/C++,False,"eWiseAdd: C=A+B, C<M>=A+B, C<!M>=A+B"
+D0999,Go,True,names should contain both keys comma-separated
+D1000,Rust,False,"Create column `(entity, label, attr)` `Building`, replacing any column there, and fill it with / one indexer batch with no limit on its size, which reaches the end and flips it `Ready`."
+D1001,Go,False,Blob index tag based filtering for blob objects
+D1002,JS/TS,False,"oxlint-disable-next-line typescript-eslint(no-unsafe-type-assertion) -- arguments-based overload dispatch: with 2 args, arg2 is the callback"
+D1003,Go,True,Generated from example definition: 2026-07-29-preview/CertificateObjectGlobalRulestack_Delete_MaximumSet_Gen.json
+D1004,JS/TS,False,"newest `ingested_at`, ordered by `end_time`, `start_time`, `ingested_at`, / `span_id`. Unlike `listByTraceId` this"
+D1005,Other,False,Output goes to stderr because stdout carries the helper's JSON result.
+D1006,Go,False,"gitCommandError is a failed Git invocation together with what Git printed to stderr, which holds / the actual reason that ""exit status 128"" does not."
+D1007,Go,False,A SHA is a 40-character (SHA-1) or 64-character (SHA-256) hexadecimal string.
+D1008,Python,False,Copyright <name>
+D1009,C/C++,False,Initialize the edge_count array
+D1010,Go,False,"Pos is a position in the source text. Line and Column count from 1. A line / ends at U+000A only, and a column counts code points (03-host.md 3.7.7)."
+D1011,Go,False,Specifies the host OS name of the virtual machine. This name cannot be updated after the VM is created. **Max-length (Windows):** / 15 characters. **Max-length (Linux):** 64 characters. For naming conventions and restrictions see [Azure infrastructure / services implementation guidelines](https://docs.microsoft.com/azure/azure-resource-manager/management/resource-name-rules).
+D1012,C#,False,<summary> / Configuration Options for the Azure Service Bus Messaging Transport. / </summary>
+D1013,Go,True,An error that is already a usage error is not prefixed twice.
+D1014,Go,True,Define the working directory (workspaces-disabled fixture).
+D1015,Go,False,Get - Get a server's security alert policy. / If the operation fails it returns a generic error.
+D1016,Go,False,The rights associated with the rule.
+D1017,Rust,False,Compute random start ONCE and rotate
+D1018,Go,False,AddData adds the state of the cluster. For use in referential Constraints.
+D1019,Config/Shell,False,"Converts the Craft sandbox image into a read-only ext4 root drive for / Firecracker VMs, and writes manifest.json next to it."
+D1020,Go,False,"simple table with a header row: one line per stack, with a ""managed""/""unmanaged"" marker."
+D1021,Go,False,getHandleResponse handles the Get response.
+D1022,Rust,False,The path grows in place: a copy at each step would make a / long chain cost the square of its length.
+D1023,Config/Shell,False,"Generic: Graph rejects explicit nulls on unset nested sensorSettings fields, and / allowed fields vary by sensor version (< 3.x vs 3.x) and sensor type."
+D1024,Rust,False,"READ-ONLY: repeated checks must not remove the entry, so the receive / arm's require-and-consume still succeeds afterwards."
+D1025,JS/TS,False,oxlint-disable-next-line no-prototype-builtins
+D1026,JS/TS,False,"Never arrived and already filled look the same, so the strategy decides again."
+D1027,Rust,False,"An empty list of candidates, to give back with [`Self::keep_candidates`]."
+D1028,Go,False,TerraformLookupOptions is retained for compatibility with existing reference getters. / Evaluation settings are owned by pkg/terraform.
+D1029,Go,False,Available Tests: / * MustExist    - the path must exist or do not mutate / * MustNotExist - the path must not exist or do not mutate
+D1030,Go,False,getVersionHandleResponse handles the GetVersion response.
+D1031,Rust,False,The list rides on the header rather than inside / [`BroadcastStreamingPayload`] because that struct is bincode too and / adding a field to it would break the same compatibility the parallel / variant exists to preserve. The header is still the message that / delivers the payload — it is what opens the stream — so the / honor-only-from-the-payload-bearing-message rule holds.
+D1032,Python,True,Assume contiguous case is correct
+D1033,Go,False,NotificationHubsListKeysResult contains the result from method NotificationHubs.ListKeys.
+D1034,C/C++,False,"Converts two low-order float values in a 128-bit vector of [4 x / float] into a 64-bit vector of [2 x i32], truncating the result when it / is inexact."
+D1035,JS/TS,False,`metadata` covers both the `metadata` map and `tags`.
+D1036,Go,True,Generated by this command:
+D1037,Go,True,"Use the cluster the write produces, so only the user and context can conflict."
+D1038,C/C++,False,The X509 chain is invalid due to invalid name constraints *
+D1039,Go,True,x-ms-original-file: specification/guestconfiguration/resource-manager/Microsoft.GuestConfiguration/stable/2020-06-25/examples/getGuestConfigurationAssignment.json
+D1040,Rust,False,"Generates the style content in chunks of `STYLE_CONTENT_CHUNK_SIZE`, / moving each one out to a JS string, instead of in one `String` of the / size of the whole style content. Linear memory never shrinks, and one / large allocation is also hard to reuse for the next style info."
+D1041,JS/TS,False,"A lambda passed to the library (02 5.6, 11.3)."
+D1042,Go,False,TagGitSha returns the current Git HEAD commit SHA.
+D1043,Rust,False,"A zstd frame of `blocks` blocks that each decode to 128 KiB of `byte` from / 4 bytes, and that does not declare how much it decodes to."
+D1044,Go,False,PossibleLiftrResourceCategoriesValues returns the possible values for the LiftrResourceCategories const type.
+D1045,Rust,False,"Handle all the cross-shard complexity: aggregates, sorting, deduping server messages, etc."
+D1046,Go,False,ErrorDetailsError - The error object.
+D1047,Go,True,"A dry run never downloads source, so a cold source Helmfile component must not be rejected as missing. / Helmfile dry runs return through previewHelmfile before the component directory check."
+D1048,Go,False,REQUIRED; Specifies the default action of allow or deny when no other rules match.
+D1049,Rust,False,Put the alternatives of `u` beside those of `t`. Two of one kind are / joined; the unfolding of a resolved type meets none.
+D1050,JS/TS,False,@see https://docs.alpaca.markets/us/docs/market-data-faq#checklist-for-broker-partners
+D1051,Rust,False,The two headline counters survive the trip into the emitted body under / the RIGHT keys.
+D1052,Rust,False,"Ingress cap for AnnounceAccount entries: each one is signature-verified downstream, / so an unbounded `accounts` field is a parallel DoS vector to the edges field above."
+D1053,Go,False,Get - Get a Disk pool. / If the operation fails it returns the *Error error type.
+D1054,Go,False,LabState - The state of a virtual machine.
+D1055,Go,True,Interface returns the original pointer
+D1056,Go,False,ResumeListUpdateConfigurations creates a new ServerParametersListUpdateConfigurationsPoller from the specified resume token. / token - The value must come from a previous call to ServerParametersListUpdateConfigurationsPoller.ResumeToken().
+D1057,JS/TS,True,"Starts a request in the app frame using the standard API, the way an app / does, and records what comes back in window.__geo."
+D1058,JS/TS,True,Testing multiline comments in string: First line / Second line
+D1059,Rust,True,Writes the changes of `state` to `tries` and returns the new state root.
+D1060,Go,False,getCreateRequest creates the Get request.
+D1061,Go,False,MarshalJSON implements the json.Marshaller interface for type QueryTimePeriod.
+D1062,Config/Shell,False,Use ANTHROPIC_AUTH_TOKEN if ANTHROPIC_API_KEY not set. / The controller sets both OPENAI_API_KEY and ANTHROPIC_API_KEY from AGL_KEY.
+D1063,C#,True,using HttpResponseMessage matchingStatusResponse = await matchingClient.GetAsync(contentLocation); / AssertStatusIsAcceptedOrOk(matchingStatusResponse.StatusCode);
+D1064,Config/Shell,False,shellcheck disable=SC2016  # expanded by that user's shell
+D1065,Go,False,LimitToEndpoint limits the operations to the provided endpoint on the CosmosClient. See https://docs.microsoft.com/azure/cosmos-db/troubleshoot-sdk-availability
+D1066,JS/TS,False,"console.log(""play"", this.player);"
+D1067,Rust,True,"Saves `block` and records it in the epoch manager the way block postprocessing / does, without processing the block: the epoch manager has to know the block / to answer activation-boundary questions about it, and its chunks have to be on / disk for the executor to read them."
+D1068,Go,False,CloudEndpointsPreRestorePollerResponse contains the response from method CloudEndpoints.PreRestore.
+D1069,C#,False,"<summary> / Returns a string that represents the <see cref=""Argument""/>. / </summary> / <returns><c>Null</c> if the <see cref=""Argument""/> is <c>null</c>, otherwise calls <see cref=""System.ValueType.ToString()""/> method of the <see cref=""Argument""/>.</returns>"
+D1070,JS/TS,False,Allows to setup an absolute path to a custom module that overrides / the default styleTagTransform behavior.
+D1071,Rust,False,"A call of a free function name, or `n.m(...)` with a free `n` (3.6)."
+D1072,JS/TS,False,"f16 11.4: Close passes a field on, with its description."
+D1073,C/C++,True,Expecting 2 rows since the middle row failed quality checks and was filtered out
+D1074,Go,False,RawResponse contains the underlying HTTP response.
+D1075,Go,True,"A string whose length alone passes the copy limit is refused before it / is read. ""€"" weighs a third of its bytes, so the refusal by length and by / weight meet: 703 of them have size 10, 704 size 11. An ASCII string of / 704 bytes, also size 11, is refused by its weight."
+D1076,C/C++,True,"UNSUPPORTED: c++98, c++03, c++11"
+D1077,JS/TS,False,Callers own reporting or propagating the returned diagnostics; the tuple itself / does not report them to a program. An empty list indicates no collected issues.
+D1078,Rust,False,"Collect the attribute of every member of a union, paired with whether the native union serves / that member kind: an `Equal` or an `IN` list, directly in the union. `NumericIndex::union` / declines a nested combinator, so the members of a nested union or conjunction count by their / attributes but are not served (`top_level` is `false` for them)."
+D1079,JS/TS,False,───────────────────────────────────────────────────────────────────────────── / Test rules section + dialog / ─────────────────────────────────────────────────────────────────────────────
+D1080,Rust,False,Both are points — adjacent if within 1 position of each other.
+D1081,JS/TS,False,The standard npm prefix candidates below still cover non-symlink shims.
+D1082,Go,False,PossibleProvisioningStateValues returns the possible values for the ProvisioningState const type.
+D1083,Go,False,Err returns the last error encountered while paging.
+D1084,Rust,False,"Other passes add at most a level next to an operator (a scan, a label / check), which the per-level stack budget has room for. Sibling subtrees (the / branches of a `UNION`, the sub-plans of an `Apply`) are independent, so only / the worst of them counts, and a plan that is wide for any other reason stays / as short as it is. The walk is iterative."
+D1085,Config/Shell,False,Required by data-designer-engine==1.0.1; overrides lightning==2.4.0's fsspec<2026.0 cap (lightning<=2.4.0 from nemo-toolkit[asr]>=3.0.0)
+D1086,C/C++,False,PersistentTupleDestReceiver handles the persistent-cursor and single-result / execution paths.  Rows are single-column BSON values written into the array / writer (or captured as a standalone pgbson for single-result queries).
+D1087,JVM,False,@param value The value parameter. / @throws IllegalArgumentException thrown if parameters fail the validation. / @throws HttpResponseException thrown if the service returns an error. / @throws RuntimeException all other wrapped checked exceptions if the request fails to be sent. / @return the response.
+D1088,Go,True,"Code: to.Ptr(""ResourceNotFound""), / Message: to.Ptr(""The specified resource was not found.""), / Target: to.Ptr(""virtualMachines/myVm""),"
+D1089,Config/Shell,False,Build/Run libc++ & libcu++ Tests
+D1090,JS/TS,False,Frontend-derived. Always populated by the SWR hooks before data reaches / any consumer. Resolution order: custom_display_name → display_name → name. / Use this field everywhere a model name is rendered — never read / custom_display_name / display_name / name directly for display purposes.
+D1091,JS/TS,False,New input cell. Omit to leave it unchanged.
+D1092,C#,False,A bare minimum set of things that should vaguely work for all databases
+D1093,Go,True,"func TestRun_Update_CreatesWhenDestinationMissing(t *testing.T) { / dir := t.TempDir() / src := filepath.Join(dir, ""src"") / writeFixture(t, src) / dest := filepath.Join(dir, ""out.zip"")"
+D1094,Python,True,stat_rate should be set directly from power_config.stat_rate
+D1095,Go,True,Generated from example definition: 2026-07-29-preview/GlobalRulestack_listCountries_MinimumSet_Gen.json
+D1096,Other,True,Simulates another writer adding a section after the caller's read but before this write takes / the product lock: only a check made under the lock can see it.
+D1097,Go,True,authDisabled=false — regular path expected.
+D1098,JS/TS,False,@template TResult The type of data the created pass produces. / @param location The module's file URL. / @param specifier The module specifier. / @returns A visitor pass
+D1099,Rust,True,"`wants` and `codes`, signed by the second producer for the first, as the first producer checks / them at genesis."
+D1100,Rust,False,"The lowest id this segment carries — what a descending push tests / against, as [`Self::max`] is what an ascending one tests."
+D1101,Python,False,LOAD_FAST_CHECK handles NULL locals on Python 3.12 and newer.
+D1102,JS/TS,False,"Residual skew after resolution, in either pin - the fallback release can match on / n8n-workflow while shipping a different n8n-nodes-base (and so a different schema). / The axis still runs: it can only fail loudly (a human investigates at update time), / never silently pass what a matching set would fail."
+D1103,JVM,True,Copyright <name> / one or more contributor license agreements. See the NOTICE file distributed / with this work for additional information regarding copyright <name> / Licensed under the Camunda License 1.0. You may not use this file / except in compliance with the Camunda License 1.0.
+D1104,Go,False,"Resource ID of a subnet, for example: /subscriptions/{subscriptionId}/resourceGroups/{groupName}/providers/Microsoft.Network/virtualNetworks/{vnetName}/subnets/{subnetName}."
+D1105,C/C++,True,"@param env The test environment. / @param batchID Hash of the outer Batch transaction. / @param txHash Hash of the inner transaction. / @param txType Expected TransactionType, e.g. ""Payment"". / @param result Expected TransactionResult, e.g. ""tesSUCCESS"". / @param loc Call site to report failures at."
+D1106,JS/TS,False,Check direct patterns (user content)
+D1107,Go,True,failingStore fails the test if the state record is ever consulted.
+D1108,Go,False,HTTPAuthenticationType - Gets or sets the HTTP authentication type.
+D1109,C/C++,True,EBPF_OP_ADD64_IMM pc=12 dst=r2 src=r0 offset=0 imm=-20
+D1110,Rust,True,"About -8.5% sends here against -37% in the single-writer test on the same / topology. That gap is the point: every update in the headline measurement / originates at the GATEWAY, and quoting its number as the expected fleet / saving would overstate it, since real River traffic is multi-writer."
+D1111,C/C++,False,"M = (hi's 53-bit mantissa with implicit 1, at bit 52) / + (signed lo contribution at the same scale). / Range: [2^52 - 2^28, 2^53 - 2^29 + 2^28]. Always positive."
+D1112,C#,False,"No ScheduleBatchedJobs here: Complete flushes the pending batch itself, and there's no main-thread / work in between that it could overlap with."
+D1113,C#,False,"<summary> / Returns the resource types that must be authorized for the export route itself, independent of any / explicit or inferred output _type, per <see cref=""ExportJobType""/>. / </summary>"
+D1114,Rust,False,"key length, key, value length"
+D1115,C/C++,True,Keep the operand string alive for the lifetime of the predicate: the Slice / is a non-owning view over this buffer.
+D1116,Go,False,SecretResourceDescription - This type describes a secret resource.
+D1117,Go,False,ListByLabPlan - Gets all images from galleries attached to a lab plan. / If the operation fails it returns the *ErrorResponse error type.
+D1118,Config/Shell,False,Generated file - DO NOT EDIT / Source: pnpm-workspace.yaml.genie.ts
+D1119,C/C++,False,"Not narrowed: an ordinary publish, or a cross publish whose ownership was decided per row."
+D1120,Go,False,Time the certificate is created.
+D1121,Python,True,"Different outcome, same execution plan."
+D1122,Go,True,"TestParseVendorTagsFlag proves --tags trims whitespace around each tag and drops empty / segments, matching cmd/vendor's splitTags (e.g. ""networking, database"" yields ""networking"" and / ""database"" with no leading space, and ""a,,b"" doesn't yield an empty entry)."
+D1123,JS/TS,False,"If the local function isn't scheduled but the existing one is, delete the schedule."
+D1124,Go,True,"When we have an access token, we use GOOGLE_OAUTH_ACCESS_TOKEN instead of / GOOGLE_APPLICATION_CREDENTIALS (to avoid refresh token requirement in ADC file)."
+D1125,Rust,False,Infer target remote/local tracking links without exposing correlation ids on / public tips.
+D1126,Go,False,Delete - Deletes an existing Confidential Ledger. / If the operation fails it returns the *ErrorResponse error type.
+D1127,Go,False,RawResponse contains the underlying HTTP response.
+D1128,Go,False,createOrUpdateHandleError handles the CreateOrUpdate error response.
+D1129,Python,False,The value of a local `const` or `let` that names a function.
+D1130,Rust,False,Sweep the starting offsets a random cycle boundary could pick.
+D1131,Rust,False,F16 12.2 item 2: a program may omit its result expression only when / it has at least one `export const` line.
+D1132,Rust,False,"Far-away points are not returned, and the degenerate radii answer empty rather than / everything."
+D1133,Go,False,NetworkSecurityPerimeterConfigurationProvisioningStateSucceeded - The configuration was provisioned successfully.
+D1134,Go,False,REQUIRED; The PrivateLinkResource items on this page
+D1135,Rust,False,"The missing chunk produced no receipts row of its own: the root still covers / the last included chunk's receipts, while the chunk extra is the block's own / (applying a missed chunk writes one)."
+D1136,Go,True,"dispatchStackEvent must route a completed (non-failed) terminal event to / Spinner.Println with FormatSuccess coloring (checkmark icon), not a plain line."
+D1137,Go,False,QueueCreateOptions contains the optional parameters for the Queue.Create method.
+D1138,C/C++,False,"If given an array, returns a value in a specific index in an array."
+D1139,Rust,False,"Refresh hosting TTL on subscription success. / This extends the hosting lifetime for contracts we're actively subscribed to. / (Unlike UPDATE, SUBSCRIBE is user-initiated so safe to extend TTL)"
+D1140,JS/TS,False,Fire-and-forget: dispatch() catches and logs its own failures.
+D1141,C/C++,False,"Use last endpoint if it is successfully connected / and is in the list, otherwise pick a random endpoint / from the list (excluding last endpoint). If there is / only one endpoint and it is the last endpoint then / use the last endpoint."
+D1142,JS/TS,False,export default meta / type Story = StoryObj<typeof meta>
+D1143,C/C++,True,A single-row column of `type` holding `wkb` unchanged.
+D1144,JS/TS,True,"The command that exits on its own gets a timeout no loaded machine reaches, so its exit is never read as a timeout."
+D1145,Rust,False,"CRITICAL: Reopen the file handle after compaction. / The compaction renamed a new file over the original path. / Without reopening, our file handle points to the old (deleted) file."
+D1146,Go,False,Total number of tests executed.
+D1147,Go,True,Generated from example definition: 2026-07-29-preview/CertificateObjectGlobalRulestack_CreateOrUpdate_MaximumSet_Gen.json
+D1148,Go,False,"CONSTANT; The name of the condition for the delivery rule. / Field has constant value MatchVariableRequestURI, any specified value is ignored."
+D1149,Go,False,"netemLabRuntimeSelected reports whether tools netem runs with a lab runtime, which sets the / impairments on the runtime's links instead of in local network namespaces."
+D1150,JS/TS,True,A second finger touches and lifts mid-drag
+D1151,Go,True,Non-ATMOS keys never touched: AWS_PROFILE keeps its pre-existing value / and FOO_BAR never gets created.
+D1152,JS/TS,True,Test vectors taken from: / https://github.com/TulipCharts/tulipindicators/commit/41e59fb33cef5bc97b03d2751dab2b006525c23f
+D1153,Go,False,Generated from API version 2026-10-15-preview
+D1154,C#,False,<summary> / And continuation for async enumerable assertions that preserves item type. / Inherits from AsyncEnumerableAssertionBase to automatically expose all async enumerable methods. / </summary>
+D1155,JS/TS,False,"f08 3.4: `whole` for a number with no fraction and no exponent, or a hex number."
+D1156,JVM,False,"New-model counterpart of {@code ConfigurationChangeAppliers}, dispatching a {@link / PartitionGroupOperation} to its {@link PartitionGroupConfigurationChangeApplier}."
+D1157,Go,False,MetricFilterPattern - The metric filter pattern.
+D1158,C#,False,"Before the rewrite the predicate ignores the base URI, which is how the scope matched other servers."
+D1159,Rust,False,For operations that involved broadcasting updates this signals that the broadcast / has reached the max htl and no more broadcasting is required
+D1160,Go,False,Value returns the current value or a zero-initialized value if the / iterator has advanced beyond the end of the collection.
+D1161,JVM,True,Copyright <name>
+D1162,Go,False,"PublicNetworkAccess - Whether or not public endpoint access is allowed for this account. Value is optional but if passed in, must be 'Enabled' or 'Disabled'"
+D1163,Python,False,pint-pandas (from `Decimal` source values)
+D1164,C/C++,False,The stream cannot be reused
+D1165,Go,False,"reportStackSetAlreadyDeleted is the successful outcome of deleting a StackSet / that does not exist, matching how stack delete treats a missing stack."
+D1166,Go,True,Ensure we have >= TF 0.12 locally.
+D1167,JS/TS,False,"items.map(item => ({ json: {...} })) maps fields, one item per item"
+D1168,Go,False,AIGatewaysServer contains the fakes for client AIGatewaysClient
+D1169,C#,False,"how <c>TypeDescriptor</c> picks a converter declared on the type or a base type, or one it supplies for a / built-in type such as <c>CultureInfo</c>. Types that already"
+D1170,C/C++,False,"result = (uint32_t)(ubpf_exec(code->vm, context, 1024, &error_message));"
+D1171,JS/TS,False,Dialog for creating a new API key
+D1172,Go,False,"Retain quoted old scalar strings, without the former 40-byte truncation."
+D1173,JS/TS,True,Host: owns the chatroom Far and exposes it under a known / swissnum so the remote side can enliven it via sturdyref.
+D1174,C#,False,"<summary> / Adds a middleware that will run around the execution of a workflow step. / </summary> / <param name=""services"">The services collection.</param> / <param name=""factory"">Optionally configure using your own factory.</param> / <typeparam name=""TMiddleware"">The type of middleware. / It must implement <see cref=""IWorkflowStepMiddleware""/>.</typeparam> / <returns>The services collection for chaining.</returns>"
+D1175,Go,False,"ForSteps returns the delimiters that workflow, custom-command, and lifecycle-hook step / templates use. The configured templates.settings.delimiters apply when the project's / edition pin selects the ""templates.step_delimiters"" behavior (unpinned projects and pins on / or after its date); earlier pins keep the default pair. An invalid pin or an invalid / configured pair is returned as an error instead of silently selecting a pair."
+D1176,JS/TS,True,eslint-disable-next-line @typescript-eslint/no-empty-object-type
+D1177,C/C++,True,EBPF_OP_STXW pc=74 dst=r10 src=r1 offset=-80 imm=0
+D1178,C#,False,"Accessing m_y, m_z upto 35"
+D1179,JVM,False,"<p>A CTE is in scope only after its own definition: in {@code WITH t0 AS (SELECT * FROM t0)} the inner / {@code t0} is the table. In a WITH RECURSIVE clause a CTE defined by a union is in scope after its anchor, the / first operand, and before its recursive members, the other operands, as / {@code QueryAnalyzer#tryProcessRecursiveCte} has it: a self-reference there is the CTE, not a table. That / analysis takes the operands alone: the union's own with cl"
+D1180,JS/TS,True,Method names mirror the real WorkflowVersioningService (getVersionHistory / / getVersion / restoreVersion / deleteVersion / deleteAllVersions / / pruneVersions / compareVersions).
+D1181,Go,False,The type of storage to provision the cluster servers with. Defaults to 'PremiumSSDv2' when omitted during cluster creation. / Omitting this property during an update leaves the storage type unchanged.
+D1182,C/C++,True,"featureLendingProtocolV1_1 is excluded from `all_` by convention (see the comment on / `all_`), so callers must opt in. Closed-ended vaults are gated on this amendment; without / it VaultCreate returns temDISABLED and every follow-on txn sees tecNO_ENTRY."
+D1183,Python,False,"noqa: PLR0913, C901, PLR0915"
+D1184,JS/TS,False,"A tool-input notification marks a new invocation, and the spec / guarantees it is delivered before that invocation's tool-result. / Drop any prior result so a completed result from a previous / invocation can't leak into the new render (e.g. a stale success card / showing over a fresh, still-deferred form). The current invocation's / result, if any, arrives next via ontoolresult."
+D1185,Rust,True,Deploy the test contract.
+D1186,JS/TS,False,"The one details pane for every address-carrying selection. It dispatches on / the selection itself: a branch is applied or unapplied by what the / workspace holds (`headInfo`), not by which page selected it — the address / says what the value is; the data says how it stands. A commit is shown the / same way whichever page selected it."
+D1187,JS/TS,True,"error may already be processed by parseErrorResponse, in this case / we can skip running interceptors again"
+D1188,Rust,False,"Deleted, then written again: 0 is live, but `connect` still chooses."
+D1189,Go,True,Generated from example definition: 2026-04-01/FrontdoorPurgeContent.json
+D1190,C#,False,Swap last and at random position which can be last in which case we don't swap. / 0 .. last - 1
+D1191,JS/TS,False,Custom access pattern for this node.
+D1192,Go,False,REQUIRED; The publisher ID.
+D1193,C/C++,False,@brief existsTransaction Checks if node transaction DB exists.
+D1194,JS/TS,True,Buy at 50 — far below the 92 stopLossPrice. Guard still arms and fires at 92.
+D1195,Rust,False,"Whether a hostname still leaves room for the configured TLD. A name nothing / can resolve is worse than no name, and pitchfork refuses the same ones."
+D1196,JS/TS,False,"Reads `record[key]` only when `key` is the record's own property. Tool names / in DISABLED_TOOL_OPERATIONS come from the environment, and a name such as / ""constructor"" would otherwise resolve to a member of Object.prototype."
+D1197,Go,False,RawResponse contains the underlying HTTP response.
+D1198,JS/TS,False,"Every removal is rebuilt under the root, so a parent whose spelling the root does not share cannot carry the walk past it (ONL-3568)."
+D1199,JS/TS,False,Slug of the temporary organization.

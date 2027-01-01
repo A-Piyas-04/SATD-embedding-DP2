@@ -41,7 +41,9 @@ satd-embedding-comparison/
 │   ├── 02_pipeline_b_paper_data/       glm_pipeline_artifacts_separated.ipynb, method, report, results/
 │   ├── 03_bge_m3_extension/            BGE-M3 report (code is in the 02 notebook)
 │   ├── 04_inference_458k_issues/       inference notebooks, report, run log
-│   └── 05_ai_agent_satd/               scripts/, notebooks/, data/, results/, reports/
+│   ├── 05_ai_agent_satd/               scripts/, notebooks/, data/, results/, reports/
+│   └── 06_implicit_debt_retest/        numbered folders 01–09, REPORT.md, REPORT.pdf
+├── research/implicit_ai_satd/          MIDE study: scripts, results, paper draft
 ├── Demo/                               Flask demo application
 │   ├── app.py, satd_infer.py
 │   ├── data/                           cached demo sample

@@ -1,0 +1,23 @@
+{
+ "rule": "added comment blocks, >=4 words, matching neither RX_STRICT nor RX_IMPLICIT, not moved; one-pass reservoir, seed 2026",
+ "groups": {
+  "ai": {
+   "total_blocks": 236729,
+   "sampled": 9000,
+   "weight": 26.30322222222222,
+   "all_comment_blocks": 292166
+  },
+  "undisclosed": {
+   "total_blocks": 187263,
+   "sampled": 4500,
+   "weight": 41.614,
+   "all_comment_blocks": 242752
+  },
+  "human_pre2022": {
+   "total_blocks": 78892,
+   "sampled": 3000,
+   "weight": 26.297333333333334,
+   "all_comment_blocks": 109817
+  }
+ }
+}

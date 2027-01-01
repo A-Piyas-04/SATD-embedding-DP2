@@ -1,0 +1,142 @@
+{"i": 0, "repo": "bennycode/trading-signals", "n_ai": 16, "n_undisclosed": 392, "n_bot": 211, "n_pre2022": 200, "no_code": 11, "status": "ok", "kept": {"ai": 14, "undisclosed": 304, "human_pre2022": 101}, "sec": 6.5}
+{"i": 1, "repo": "microsoft/ebpf-for-windows", "n_ai": 146, "n_undisclosed": 140, "n_bot": 49, "n_pre2022": 441, "bulk": 1, "no_code": 10, "status": "ok", "kept": {"ai": 114, "undisclosed": 108, "human_pre2022": 296}, "sec": 8.5}
+{"i": 2, "repo": "kiwicom/orbit", "n_ai": 0, "n_undisclosed": 1, "n_bot": 0, "status": "ineligible", "sec": 1.0}
+{"i": 3, "repo": "mRemoteNG/mRemoteNG", "n_ai": 323, "n_undisclosed": 234, "n_bot": 331, "n_pre2022": 364, "no_code": 41, "bulk": 2, "status": "ok", "kept": {"ai": 257, "undisclosed": 203, "human_pre2022": 155}, "sec": 5.7}
+{"i": 4, "repo": "bodo-run/yek", "n_ai": 12, "n_undisclosed": 8, "n_bot": 7, "n_pre2022": 0, "status": "ok", "kept": {"ai": 10, "undisclosed": 8}, "sec": 1.1}
+{"i": 5, "repo": "Kocoro-lab/Shannon", "n_ai": 0, "n_undisclosed": 81, "n_bot": 0, "status": "ineligible", "sec": 0.9}
+{"i": 6, "repo": "danielgerlag/workflow-core", "n_ai": 13, "n_undisclosed": 27, "n_bot": 0, "n_pre2022": 180, "no_code": 6, "status": "ok", "kept": {"ai": 13, "undisclosed": 19, "human_pre2022": 130}, "sec": 1.8}
+{"i": 7, "repo": "Kotlin-Android-Open-Source/MVI-Coroutines-Flow", "n_ai": 0, "n_undisclosed": 2, "n_bot": 6, "status": "ineligible", "sec": 0.7}
+{"i": 8, "repo": "srl-labs/containerlab", "n_ai": 32, "n_undisclosed": 352, "n_bot": 137, "n_pre2022": 1371, "bulk": 2, "no_code": 13, "status": "ok", "kept": {"ai": 29, "undisclosed": 286, "human_pre2022": 295}, "sec": 4.7}
+{"i": 9, "repo": "endojs/endo", "n_ai": 112, "n_undisclosed": 441, "n_bot": 18, "n_pre2022": 709, "no_code": 22, "status": "ok", "kept": {"ai": 84, "undisclosed": 267, "human_pre2022": 221}, "sec": 5.9}
+{"i": 10, "repo": "thomhurst/TUnit", "n_ai": 264, "n_undisclosed": 2678, "n_bot": 55, "n_pre2022": 0, "no_code": 4, "status": "ok", "kept": {"ai": 242, "undisclosed": 181}, "sec": 8.2}
+{"i": 11, "repo": "yonahd/kor", "n_ai": 12, "n_undisclosed": 69, "n_bot": 18, "n_pre2022": 0, "no_code": 1, "status": "ok", "kept": {"ai": 12, "undisclosed": 62}, "sec": 1.3}
+{"i": 12, "repo": "FalkorDB/FalkorDB", "n_ai": 396, "n_undisclosed": 224, "n_bot": 90, "n_pre2022": 513, "no_code": 33, "bulk": 9, "status": "ok", "kept": {"ai": 370, "undisclosed": 211, "human_pre2022": 333}, "sec": 17.9}
+{"i": 13, "repo": "pytorch/pytorch", "n_ai": 5420, "n_undisclosed": 12145, "n_bot": 1697, "n_pre2022": 15470, "no_code": 32, "status": "ok", "kept": {"ai": 374, "undisclosed": 362, "human_pre2022": 357}, "sec": 96.5}
+{"i": 14, "repo": "casibase/casibase", "n_ai": 0, "n_undisclosed": 875, "n_bot": 0, "status": "ineligible", "sec": 0.9}
+{"i": 15, "repo": "livestorejs/livestore", "n_ai": 314, "n_undisclosed": 1243, "n_bot": 9, "n_pre2022": 0, "no_code": 48, "bulk": 1, "status": "ok", "kept": {"ai": 230, "undisclosed": 312}, "sec": 7.7}
+{"i": 16, "repo": "near/nearcore", "n_ai": 440, "n_undisclosed": 1015, "n_bot": 59, "n_pre2022": 1625, "no_code": 35, "status": "ok", "kept": {"ai": 368, "undisclosed": 366, "human_pre2022": 355}, "sec": 15.6}
+{"i": 17, "repo": "LittleLittleCloud/RazorConsole", "n_ai": 42, "n_undisclosed": 110, "n_bot": 0, "n_pre2022": 0, "no_code": 1, "bulk": 2, "status": "ok", "kept": {"ai": 35, "undisclosed": 94}, "sec": 2.3}
+{"i": 18, "repo": "llamastack/llama-stack", "n_ai": 391, "n_undisclosed": 907, "n_bot": 208, "n_pre2022": 0, "no_code": 25, "bulk": 1, "status": "ok", "kept": {"ai": 338, "undisclosed": 351}, "sec": 12.4}
+{"i": 19, "repo": "katspaugh/wavesurfer.js", "n_ai": 98, "n_undisclosed": 156, "n_bot": 0, "n_pre2022": 146, "no_code": 12, "status": "ok", "kept": {"ai": 96, "undisclosed": 118, "human_pre2022": 89}, "sec": 3.1}
+{"i": 20, "repo": "NVIDIA/cuda-python", "n_ai": 332, "n_undisclosed": 900, "n_bot": 37, "n_pre2022": 14, "no_code": 24, "bulk": 3, "status": "ok", "kept": {"ai": 297, "undisclosed": 317}, "sec": 6.9}
+{"i": 21, "repo": "tech-systems/panes", "n_ai": 0, "n_undisclosed": 0, "n_bot": 1, "status": "ineligible", "sec": 0.8}
+{"i": 22, "repo": "AgentOps-AI/agentops", "n_ai": 0, "n_undisclosed": 2, "n_bot": 0, "status": "ineligible", "sec": 0.9}
+{"i": 23, "repo": "secretlint/secretlint", "n_ai": 161, "n_undisclosed": 10, "n_bot": 291, "n_pre2022": 68, "no_code": 8, "status": "ok", "kept": {"ai": 134, "undisclosed": 8, "human_pre2022": 32}, "sec": 4.7}
+{"i": 24, "repo": "collinbarrett/FilterLists", "n_ai": 73, "n_undisclosed": 62, "n_bot": 308, "n_pre2022": 1316, "bulk": 7, "no_code": 8, "status": "ok", "kept": {"ai": 61, "undisclosed": 9, "human_pre2022": 199}, "sec": 30.5}
+{"i": 25, "repo": "Kiranism/next-shadcn-dashboard-starter", "n_ai": 0, "n_undisclosed": 206, "n_bot": 1, "status": "ineligible", "sec": 0.8}
+{"i": 26, "repo": "amantus-ai/vibetunnel", "n_ai": 0, "n_undisclosed": 124, "n_bot": 0, "status": "ineligible", "sec": 0.9}
+{"i": 27, "repo": "Lightning-AI/litgpt", "n_ai": 3, "n_undisclosed": 44, "n_bot": 8, "status": "ineligible", "sec": 0.8}
+{"i": 28, "repo": "chatboxai/chatbox", "n_ai": 337, "n_undisclosed": 1043, "n_bot": 1, "n_pre2022": 0, "bulk": 6, "no_code": 13, "status": "ok", "kept": {"ai": 323, "undisclosed": 366}, "sec": 11.9}
+{"i": 29, "repo": "pgdogdev/pgdog", "n_ai": 5, "n_undisclosed": 958, "n_bot": 0, "n_pre2022": 0, "no_code": 8, "status": "ok", "kept": {"ai": 5, "undisclosed": 377}, "sec": 4.0}
+{"i": 30, "repo": "oxc-project/tsgolint", "n_ai": 33, "n_undisclosed": 475, "n_bot": 187, "n_pre2022": 0, "no_code": 9, "status": "ok", "kept": {"ai": 27, "undisclosed": 360}, "sec": 3.7}
+{"i": 31, "repo": "hey-api/openapi-ts", "n_ai": 194, "n_undisclosed": 821, "n_bot": 398, "n_pre2022": 277, "no_code": 53, "bulk": 9, "status": "ok", "kept": {"ai": 127, "undisclosed": 257, "human_pre2022": 158}, "sec": 12.7}
+{"i": 32, "repo": "microsoft/agent-lightning", "n_ai": 28, "n_undisclosed": 407, "n_bot": 0, "n_pre2022": 0, "no_code": 7, "status": "ok", "kept": {"ai": 19, "undisclosed": 244}, "sec": 3.4}
+{"i": 33, "repo": "microsoft/WinUI-Gallery", "n_ai": 75, "n_undisclosed": 69, "n_bot": 1, "n_pre2022": 26, "no_code": 7, "status": "ok", "kept": {"ai": 49, "undisclosed": 33, "human_pre2022": 8}, "sec": 2.9}
+{"i": 34, "repo": "microsoft/GSL", "n_ai": 6, "n_undisclosed": 24, "n_bot": 2, "n_pre2022": 73, "no_code": 4, "status": "ok", "kept": {"ai": 6, "undisclosed": 15, "human_pre2022": 20}, "sec": 1.6}
+{"i": 35, "repo": "gluesql/gluesql", "n_ai": 1, "n_undisclosed": 108, "n_bot": 3, "status": "ineligible", "sec": 0.8}
+{"i": 36, "repo": "gdg-x/hoverboard", "n_ai": 67, "n_undisclosed": 129, "n_bot": 268, "n_pre2022": 223, "no_code": 11, "bulk": 1, "status": "ok", "kept": {"ai": 56, "undisclosed": 115, "human_pre2022": 160}, "sec": 12.2}
+{"i": 37, "repo": "cjo4m06/mcp-shrimp-task-manager", "n_ai": 0, "n_undisclosed": 0, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 38, "repo": "primer/react", "n_ai": 393, "n_undisclosed": 259, "n_bot": 250, "n_pre2022": 1441, "no_code": 44, "bulk": 2, "status": "ok", "kept": {"ai": 319, "undisclosed": 207, "human_pre2022": 270}, "sec": 12.8}
+{"i": 39, "repo": "xcancloud/AngusTester", "n_ai": 3, "n_undisclosed": 1, "n_bot": 0, "status": "ineligible", "sec": 0.7}
+{"i": 40, "repo": "anysphere/priompt", "n_ai": 0, "n_undisclosed": 0, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 41, "repo": "keepassxreboot/keepassxc", "n_ai": 10, "n_undisclosed": 165, "n_bot": 1, "n_pre2022": 398, "no_code": 9, "bulk": 2, "status": "ok", "kept": {"ai": 9, "undisclosed": 137, "human_pre2022": 333}, "sec": 7.2}
+{"i": 42, "repo": "langfuse/langfuse", "n_ai": 3465, "n_undisclosed": 3283, "n_bot": 168, "n_pre2022": 0, "no_code": 25, "bulk": 1, "status": "ok", "kept": {"ai": 383, "undisclosed": 363}, "sec": 24.3}
+{"i": 43, "repo": "NVIDIA-NeMo/Curator", "n_ai": 95, "n_undisclosed": 449, "n_bot": 47, "n_pre2022": 0, "no_code": 5, "bulk": 1, "status": "ok", "kept": {"ai": 79, "undisclosed": 342}, "sec": 6.4}
+{"i": 44, "repo": "wailsapp/wails", "n_ai": 504, "n_undisclosed": 573, "n_bot": 1043, "n_pre2022": 1407, "bulk": 3, "no_code": 4, "status": "error", "error": "TimeoutError diff", "sec": 244.5}
+{"i": 45, "repo": "XRPLF/rippled", "n_ai": 107, "n_undisclosed": 1149, "n_bot": 37, "n_pre2022": 316, "no_code": 13, "bulk": 3, "status": "ok", "kept": {"ai": 103, "undisclosed": 357, "human_pre2022": 284}, "sec": 14.2}
+{"i": 46, "repo": "stumpapp/stump", "n_ai": 1, "n_undisclosed": 583, "n_bot": 71, "status": "ineligible", "sec": 0.8}
+{"i": 47, "repo": "reactiveui/Akavache", "n_ai": 2, "n_undisclosed": 84, "n_bot": 64, "status": "ineligible", "sec": 0.7}
+{"i": 48, "repo": "StarRocks/starrocks", "n_ai": 2423, "n_undisclosed": 3471, "n_bot": 532, "n_pre2022": 1235, "no_code": 31, "status": "ok", "kept": {"ai": 362, "undisclosed": 335, "human_pre2022": 369}, "sec": 39.1}
+{"i": 49, "repo": "bililive-go/bililive-go", "n_ai": 79, "n_undisclosed": 365, "n_bot": 1, "n_pre2022": 54, "no_code": 8, "bulk": 1, "status": "ok", "kept": {"ai": 65, "undisclosed": 349, "human_pre2022": 47}, "sec": 4.7}
+{"i": 50, "repo": "github/codeql", "n_ai": 1245, "n_undisclosed": 4800, "n_bot": 198, "n_pre2022": 14367, "no_code": 23, "status": "ok", "kept": {"ai": 230, "undisclosed": 145, "human_pre2022": 116}, "sec": 29.4}
+{"i": 51, "repo": "Humanizr/Humanizer", "n_ai": 11, "n_undisclosed": 473, "n_bot": 13, "n_pre2022": 168, "bulk": 4, "no_code": 8, "status": "ok", "kept": {"ai": 11, "undisclosed": 364, "human_pre2022": 130}, "sec": 6.2}
+{"i": 52, "repo": "unbug/codelf", "n_ai": 0, "n_undisclosed": 0, "n_bot": 0, "status": "ineligible", "sec": 0.7}
+{"i": 53, "repo": "zeromq/netmq", "n_ai": 16, "n_undisclosed": 11, "n_bot": 0, "n_pre2022": 40, "no_code": 3, "status": "ok", "kept": {"ai": 15, "undisclosed": 7, "human_pre2022": 29}, "sec": 1.6}
+{"i": 54, "repo": "microsoft/vscode-mssql", "n_ai": 92, "n_undisclosed": 1034, "n_bot": 165, "n_pre2022": 160, "no_code": 12, "bulk": 4, "status": "ok", "kept": {"ai": 76, "undisclosed": 232, "human_pre2022": 67}, "sec": 19.9}
+{"i": 55, "repo": "lukas-krecan/ShedLock", "n_ai": 1, "n_undisclosed": 155, "n_bot": 769, "status": "ineligible", "sec": 1.0}
+{"i": 56, "repo": "gitbutlerapp/gitbutler", "n_ai": 569, "n_undisclosed": 11733, "n_bot": 147, "n_pre2022": 0, "no_code": 21, "status": "ok", "kept": {"ai": 365, "undisclosed": 352}, "sec": 18.9}
+{"i": 57, "repo": "documentdb/documentdb", "n_ai": 33, "n_undisclosed": 1033, "n_bot": 0, "n_pre2022": 0, "bulk": 5, "no_code": 4, "status": "ok", "kept": {"ai": 23, "undisclosed": 347}, "sec": 10.5}
+{"i": 58, "repo": "runatlantis/atlantis", "n_ai": 106, "n_undisclosed": 144, "n_bot": 441, "n_pre2022": 317, "bulk": 1, "no_code": 8, "status": "ok", "kept": {"ai": 77, "undisclosed": 117, "human_pre2022": 251}, "sec": 5.4}
+{"i": 59, "repo": "deepnoodle-ai/risor", "n_ai": 319, "n_undisclosed": 33, "n_bot": 10, "n_pre2022": 0, "no_code": 1, "bulk": 1, "status": "ok", "kept": {"ai": 244, "undisclosed": 27}, "sec": 5.7}
+{"i": 60, "repo": "foyer-rs/foyer", "n_ai": 3, "n_undisclosed": 66, "n_bot": 0, "status": "ineligible", "sec": 0.7}
+{"i": 61, "repo": "Expensify/App", "n_ai": 3192, "n_undisclosed": 77666, "n_bot": 31, "n_pre2022": 12808, "status": "timeout", "sec": 165.2}
+{"i": 62, "repo": "open-policy-agent/gatekeeper", "n_ai": 28, "n_undisclosed": 105, "n_bot": 308, "n_pre2022": 440, "no_code": 25, "status": "ok", "kept": {"ai": 25, "undisclosed": 85, "human_pre2022": 313}, "sec": 9.6}
+{"i": 63, "repo": "umasteeringgroup/UMA", "n_ai": 0, "n_undisclosed": 301, "n_bot": 0, "status": "ineligible", "sec": 1.7}
+{"i": 64, "repo": "bdunderscore/modular-avatar", "n_ai": 6, "n_undisclosed": 211, "n_bot": 155, "n_pre2022": 0, "no_code": 3, "bulk": 1, "status": "ok", "kept": {"ai": 5, "undisclosed": 181}, "sec": 3.9}
+{"i": 65, "repo": "github-copilot-resources/copilot-metrics-viewer", "n_ai": 130, "n_undisclosed": 5, "n_bot": 48, "n_pre2022": 0, "no_code": 1, "status": "ok", "kept": {"ai": 110, "undisclosed": 3}, "sec": 3.3}
+{"i": 66, "repo": "HumanSignal/label-studio", "n_ai": 162, "n_undisclosed": 1485, "n_bot": 152, "n_pre2022": 804, "bulk": 3, "no_code": 48, "status": "ok", "kept": {"ai": 123, "undisclosed": 296, "human_pre2022": 246}, "sec": 35.5}
+{"i": 67, "repo": "onlook-dev/onlook", "n_ai": 70, "n_undisclosed": 205, "n_bot": 0, "n_pre2022": 0, "no_code": 1, "bulk": 1, "status": "ok", "kept": {"ai": 65, "undisclosed": 198}, "sec": 6.3}
+{"i": 68, "repo": "mixpanel/mixpanel-android", "n_ai": 28, "n_undisclosed": 56, "n_bot": 24, "n_pre2022": 75, "no_code": 8, "bulk": 1, "status": "ok", "kept": {"ai": 25, "undisclosed": 36, "human_pre2022": 23}, "sec": 3.8}
+{"i": 69, "repo": "Ayush0Chaudhary/blurr", "n_ai": 0, "n_undisclosed": 1, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 70, "repo": "termuxhackers-id/SARA", "n_ai": 0, "n_undisclosed": 0, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 71, "repo": "stackrox/kube-linter", "n_ai": 0, "n_undisclosed": 19, "n_bot": 152, "status": "ineligible", "sec": 1.0}
+{"i": 72, "repo": "gensx-inc/gensx", "n_ai": 0, "n_undisclosed": 0, "n_bot": 0, "status": "ineligible", "sec": 1.0}
+{"i": 73, "repo": "marcosnils/bin", "n_ai": 9, "n_undisclosed": 30, "n_bot": 0, "n_pre2022": 133, "no_code": 4, "status": "ok", "kept": {"ai": 9, "undisclosed": 29, "human_pre2022": 107}, "sec": 1.6}
+{"i": 74, "repo": "wix/react-native-ui-lib", "n_ai": 9, "n_undisclosed": 64, "n_bot": 2, "n_pre2022": 1036, "no_code": 12, "status": "ok", "kept": {"ai": 9, "undisclosed": 53, "human_pre2022": 342}, "sec": 8.9}
+{"i": 75, "repo": "marimo-team/marimo", "n_ai": 355, "n_undisclosed": 2364, "n_bot": 124, "n_pre2022": 0, "no_code": 11, "status": "ok", "kept": {"ai": 329, "undisclosed": 370}, "sec": 15.0}
+{"i": 76, "repo": "VirtualBox/virtualbox", "n_ai": 0, "n_undisclosed": 2268, "n_bot": 0, "status": "ineligible", "sec": 3.0}
+{"i": 77, "repo": "kubernetes/autoscaler", "n_ai": 2, "n_undisclosed": 1062, "n_bot": 159, "status": "ineligible", "sec": 1.4}
+{"i": 78, "repo": "Azure/AKS", "n_ai": 295, "n_undisclosed": 908, "n_bot": 30, "n_pre2022": 241, "no_code": 17, "status": "ok", "kept": {"ai": 29, "undisclosed": 54, "human_pre2022": 30}, "sec": 5.0}
+{"i": 79, "repo": "BeaconBay/ck", "n_ai": 49, "n_undisclosed": 26, "n_bot": 21, "n_pre2022": 0, "no_code": 2, "status": "ok", "kept": {"ai": 46, "undisclosed": 23}, "sec": 1.6}
+{"i": 80, "repo": "firebase/firebase-tools", "n_ai": 40, "n_undisclosed": 930, "n_bot": 119, "n_pre2022": 656, "no_code": 28, "bulk": 1, "status": "ok", "kept": {"ai": 31, "undisclosed": 322, "human_pre2022": 345}, "sec": 6.8}
+{"i": 81, "repo": "stack-auth/stack-auth", "n_ai": 184, "n_undisclosed": 1228, "n_bot": 168, "n_pre2022": 0, "bulk": 2, "no_code": 17, "status": "ok", "kept": {"ai": 174, "undisclosed": 331}, "sec": 12.4}
+{"i": 82, "repo": "element-hq/dendrite", "n_ai": 0, "n_undisclosed": 3, "n_bot": 4, "status": "ineligible", "sec": 0.9}
+{"i": 83, "repo": "microsoft/testfx", "n_ai": 2429, "n_undisclosed": 601, "n_bot": 964, "n_pre2022": 96, "no_code": 30, "status": "ok", "kept": {"ai": 308, "undisclosed": 290, "human_pre2022": 71}, "sec": 15.6}
+{"i": 84, "repo": "AzureAD/azure-activedirectory-identitymodel-extensions-for-dotnet", "n_ai": 43, "n_undisclosed": 53, "n_bot": 0, "n_pre2022": 154, "no_code": 8, "bulk": 1, "status": "ok", "kept": {"ai": 36, "undisclosed": 35, "human_pre2022": 125}, "sec": 4.6}
+{"i": 85, "repo": "calcom/cal.com", "n_ai": 529, "n_undisclosed": 630, "n_bot": 12, "n_pre2022": 1119, "no_code": 27, "status": "ok", "kept": {"ai": 367, "undisclosed": 290, "human_pre2022": 355}, "sec": 16.5}
+{"i": 86, "repo": "microsoft/fhir-server", "n_ai": 133, "n_undisclosed": 281, "n_bot": 74, "n_pre2022": 628, "no_code": 77, "bulk": 1, "status": "ok", "kept": {"ai": 108, "undisclosed": 231, "human_pre2022": 273}, "sec": 9.1}
+{"i": 87, "repo": "AliyunContainerService/terway", "n_ai": 1, "n_undisclosed": 152, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 88, "repo": "latitude-dev/latitude-llm", "n_ai": 962, "n_undisclosed": 1353, "n_bot": 400, "n_pre2022": 0, "no_code": 19, "bulk": 2, "status": "ok", "kept": {"ai": 354, "undisclosed": 348}, "sec": 22.8}
+{"i": 89, "repo": "rstudio/reticulate", "n_ai": 2, "n_undisclosed": 221, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 90, "repo": "Shopify/roast", "n_ai": 13, "n_undisclosed": 172, "n_bot": 26, "n_pre2022": 0, "no_code": 3, "bulk": 1, "status": "ok", "kept": {"ai": 13, "undisclosed": 152}, "sec": 1.7}
+{"i": 91, "repo": "apache/superset", "n_ai": 2992, "n_undisclosed": 2763, "n_bot": 2131, "n_pre2022": 5285, "no_code": 18, "bulk": 2, "status": "ok", "kept": {"ai": 352, "undisclosed": 363, "human_pre2022": 310}, "sec": 70.2}
+{"i": 92, "repo": "microsoft/OpenAPI.NET", "n_ai": 91, "n_undisclosed": 125, "n_bot": 185, "n_pre2022": 234, "no_code": 17, "status": "ok", "kept": {"ai": 65, "undisclosed": 98, "human_pre2022": 170}, "sec": 3.9}
+{"i": 93, "repo": "microsoft/typespec", "n_ai": 876, "n_undisclosed": 693, "n_bot": 178, "n_pre2022": 517, "no_code": 22, "bulk": 4, "status": "ok", "kept": {"ai": 346, "undisclosed": 328, "human_pre2022": 302}, "sec": 16.8}
+{"i": 94, "repo": "casbin/casbin", "n_ai": 0, "n_undisclosed": 102, "n_bot": 0, "status": "ineligible", "sec": 0.9}
+{"i": 95, "repo": "mastra-ai/mastra", "n_ai": 1295, "n_undisclosed": 8753, "n_bot": 3919, "n_pre2022": 0, "status": "timeout", "sec": 167.1}
+{"i": 96, "repo": "Azure/azure-sdk-for-go", "n_ai": 385, "n_undisclosed": 299, "n_bot": 618, "n_pre2022": 886, "no_code": 24, "bulk": 74, "status": "ok", "kept": {"ai": 300, "undisclosed": 206, "human_pre2022": 290}, "sec": 80.9}
+{"i": 97, "repo": "Azure/azure-mcp", "n_ai": 0, "n_undisclosed": 1, "n_bot": 0, "status": "ineligible", "sec": 1.1}
+{"i": 98, "repo": "TracecatHQ/tracecat", "n_ai": 605, "n_undisclosed": 1924, "n_bot": 60, "n_pre2022": 0, "bulk": 10, "no_code": 12, "status": "ok", "kept": {"ai": 358, "undisclosed": 353}, "sec": 19.7}
+{"i": 99, "repo": "web-infra-dev/rsbuild", "n_ai": 54, "n_undisclosed": 1750, "n_bot": 350, "n_pre2022": 0, "no_code": 25, "status": "ok", "kept": {"ai": 34, "undisclosed": 271}, "sec": 4.0}
+{"i": 100, "repo": "vitest-dev/vscode", "n_ai": 5, "n_undisclosed": 113, "n_bot": 0, "n_pre2022": 0, "no_code": 2, "status": "ok", "kept": {"ai": 5, "undisclosed": 76}, "sec": 1.6}
+{"i": 101, "repo": "567-labs/instructor", "n_ai": 28, "n_undisclosed": 271, "n_bot": 4, "n_pre2022": 0, "bulk": 2, "no_code": 2, "status": "ok", "kept": {"ai": 25, "undisclosed": 228}, "sec": 3.4}
+{"i": 102, "repo": "cloudposse/atmos", "n_ai": 725, "n_undisclosed": 358, "n_bot": 106, "n_pre2022": 59, "bulk": 21, "no_code": 2, "status": "ok", "kept": {"ai": 368, "undisclosed": 330, "human_pre2022": 45}, "sec": 23.4}
+{"i": 103, "repo": "freenet/freenet-core", "n_ai": 921, "n_undisclosed": 1585, "n_bot": 296, "n_pre2022": 218, "no_code": 34, "bulk": 1, "status": "ok", "kept": {"ai": 371, "undisclosed": 385, "human_pre2022": 183}, "sec": 21.1}
+{"i": 104, "repo": "intellectronica/ruler", "n_ai": 86, "n_undisclosed": 199, "n_bot": 6, "n_pre2022": 0, "no_code": 4, "status": "ok", "kept": {"ai": 35, "undisclosed": 154}, "sec": 2.7}
+{"i": 105, "repo": "JMBeresford/retrom", "n_ai": 6, "n_undisclosed": 146, "n_bot": 14, "n_pre2022": 0, "no_code": 7, "status": "ok", "kept": {"ai": 5, "undisclosed": 118}, "sec": 2.4}
+{"i": 106, "repo": "mfat/sshpilot", "n_ai": 900, "n_undisclosed": 3451, "n_bot": 187, "n_pre2022": 0, "no_code": 8, "status": "ok", "kept": {"ai": 365, "undisclosed": 365}, "sec": 25.7}
+{"i": 107, "repo": "dotnet/performance", "n_ai": 119, "n_undisclosed": 75, "n_bot": 60, "n_pre2022": 370, "no_code": 18, "status": "ok", "kept": {"ai": 102, "undisclosed": 61, "human_pre2022": 285}, "sec": 6.3}
+{"i": 108, "repo": "PowerShell/PowerShell", "n_ai": 47, "n_undisclosed": 257, "n_bot": 49, "n_pre2022": 976, "no_code": 26, "status": "ok", "kept": {"ai": 39, "undisclosed": 151, "human_pre2022": 284}, "sec": 14.1}
+{"i": 109, "repo": "zeroc-ice/ice", "n_ai": 10, "n_undisclosed": 1141, "n_bot": 60, "n_pre2022": 240, "no_code": 23, "status": "ok", "kept": {"ai": 9, "undisclosed": 357, "human_pre2022": 148}, "sec": 13.3}
+{"i": 110, "repo": "home-assistant/core", "n_ai": 6453, "n_undisclosed": 20288, "n_bot": 623, "n_pre2022": 16265, "no_code": 30, "status": "ok", "kept": {"ai": 360, "undisclosed": 309, "human_pre2022": 330}, "sec": 97.1}
+{"i": 111, "repo": "neerazz/FAANG", "n_ai": 3, "n_undisclosed": 7, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 112, "repo": "nkdAgility/azure-devops-migration-tools", "n_ai": 252, "n_undisclosed": 654, "n_bot": 0, "n_pre2022": 254, "no_code": 17, "status": "ok", "kept": {"ai": 172, "undisclosed": 291, "human_pre2022": 206}, "sec": 6.9}
+{"i": 113, "repo": "nadirbad/VerticalSliceArchitecture", "n_ai": 1, "n_undisclosed": 4, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 114, "repo": "wuchangming/spy-debugger", "n_ai": 0, "n_undisclosed": 0, "n_bot": 0, "status": "ineligible", "sec": 0.7}
+{"i": 115, "repo": "arikchakma/maily.to", "n_ai": 0, "n_undisclosed": 19, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 116, "repo": "czlonkowski/n8n-mcp", "n_ai": 335, "n_undisclosed": 64, "n_bot": 14, "n_pre2022": 0, "no_code": 7, "status": "ok", "kept": {"ai": 270, "undisclosed": 50}, "sec": 141.5}
+{"i": 117, "repo": "ozlerhakan/poiji", "n_ai": 8, "n_undisclosed": 9, "n_bot": 0, "n_pre2022": 91, "no_code": 5, "status": "ok", "kept": {"ai": 3, "undisclosed": 6, "human_pre2022": 48}, "sec": 2.9}
+{"i": 118, "repo": "microsoft/amplifier", "n_ai": 0, "n_undisclosed": 156, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 119, "repo": "google/clusterfuzz", "n_ai": 1, "n_undisclosed": 414, "n_bot": 1, "status": "ineligible", "sec": 1.0}
+{"i": 120, "repo": "trevorwang/retrofit.dart", "n_ai": 7, "n_undisclosed": 23, "n_bot": 2, "n_pre2022": 115, "no_code": 10, "status": "ok", "kept": {"ai": 5, "undisclosed": 20, "human_pre2022": 92}, "sec": 1.7}
+{"i": 121, "repo": "github/github-mcp-server", "n_ai": 336, "n_undisclosed": 264, "n_bot": 128, "n_pre2022": 0, "no_code": 11, "status": "ok", "kept": {"ai": 292, "undisclosed": 211}, "sec": 4.2}
+{"i": 122, "repo": "lynx-family/lynx-stack", "n_ai": 42, "n_undisclosed": 1410, "n_bot": 358, "n_pre2022": 0, "no_code": 10, "status": "ok", "kept": {"ai": 36, "undisclosed": 362}, "sec": 10.9}
+{"i": 123, "repo": "onyx-dot-app/onyx", "n_ai": 2814, "n_undisclosed": 4538, "n_bot": 568, "n_pre2022": 0, "no_code": 22, "bulk": 1, "status": "ok", "kept": {"ai": 377, "undisclosed": 375}, "sec": 35.9}
+{"i": 124, "repo": "UfoMiao/zcf", "n_ai": 91, "n_undisclosed": 131, "n_bot": 2, "n_pre2022": 0, "no_code": 3, "status": "ok", "kept": {"ai": 74, "undisclosed": 90}, "sec": 3.6}
+{"i": 125, "repo": "dependabot/dependabot-core", "n_ai": 383, "n_undisclosed": 1347, "n_bot": 283, "n_pre2022": 2167, "no_code": 30, "status": "ok", "kept": {"ai": 370, "undisclosed": 375, "human_pre2022": 339}, "sec": 12.5}
+{"i": 126, "repo": "SmilyOrg/photofield", "n_ai": 33, "n_undisclosed": 148, "n_bot": 0, "n_pre2022": 71, "no_code": 11, "status": "ok", "kept": {"ai": 23, "undisclosed": 98, "human_pre2022": 63}, "sec": 2.4}
+{"i": 127, "repo": "Comfy-Org/ComfyUI_frontend", "n_ai": 1707, "n_undisclosed": 5946, "n_bot": 373, "n_pre2022": 129, "no_code": 20, "status": "ok", "kept": {"ai": 371, "undisclosed": 382, "human_pre2022": 102}, "sec": 47.7}
+{"i": 128, "repo": "codeceptjs/CodeceptJS", "n_ai": 189, "n_undisclosed": 255, "n_bot": 48, "n_pre2022": 331, "no_code": 13, "status": "ok", "kept": {"ai": 176, "undisclosed": 182, "human_pre2022": 228}, "sec": 4.5}
+{"i": 129, "repo": "expressobits/inventory-system", "n_ai": 0, "n_undisclosed": 12, "n_bot": 0, "status": "ineligible", "sec": 1.1}
+{"i": 130, "repo": "dotnet/vscode-csharp", "n_ai": 285, "n_undisclosed": 366, "n_bot": 153, "n_pre2022": 373, "no_code": 26, "status": "ok", "kept": {"ai": 119, "undisclosed": 171, "human_pre2022": 202}, "sec": 4.0}
+{"i": 131, "repo": "microsoft/Nova", "n_ai": 18, "n_undisclosed": 48, "n_bot": 2, "n_pre2022": 35, "no_code": 1, "status": "ok", "kept": {"ai": 18, "undisclosed": 47, "human_pre2022": 26}, "sec": 1.6}
+{"i": 132, "repo": "NVIDIA/cccl", "n_ai": 518, "n_undisclosed": 2844, "n_bot": 4, "n_pre2022": 877, "no_code": 36, "bulk": 5, "status": "ok", "kept": {"ai": 174, "undisclosed": 243, "human_pre2022": 194}, "sec": 14.9}
+{"i": 133, "repo": "PCSX2/pcsx2", "n_ai": 3, "n_undisclosed": 1381, "n_bot": 184, "status": "ineligible", "sec": 1.7}
+{"i": 134, "repo": "BrighterCommand/Brighter", "n_ai": 3608, "n_undisclosed": 1163, "n_bot": 28, "n_pre2022": 408, "no_code": 31, "bulk": 1, "status": "ok", "kept": {"ai": 193, "undisclosed": 226, "human_pre2022": 316}, "sec": 11.3}
+{"i": 135, "repo": "antiwork/gumroad", "n_ai": 1492, "n_undisclosed": 4109, "n_bot": 39, "n_pre2022": 0, "no_code": 8, "bulk": 1, "status": "ok", "kept": {"ai": 358, "undisclosed": 366}, "sec": 34.5}
+{"i": 136, "repo": "streamich/json-joy", "n_ai": 99, "n_undisclosed": 1280, "n_bot": 30, "n_pre2022": 1058, "no_code": 14, "status": "ok", "kept": {"ai": 99, "undisclosed": 365, "human_pre2022": 359}, "sec": 5.5}
+{"i": 137, "repo": "camunda/camunda", "n_ai": 7727, "n_undisclosed": 19975, "n_bot": 3876, "n_pre2022": 2896, "no_code": 44, "bulk": 2, "status": "ok", "kept": {"ai": 350, "undisclosed": 342, "human_pre2022": 328}, "sec": 63.3}
+{"i": 138, "repo": "doukutsu-rs/doukutsu-rs", "n_ai": 0, "n_undisclosed": 99, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 139, "repo": "wysaid/android-gpuimage-plus", "n_ai": 1, "n_undisclosed": 27, "n_bot": 0, "status": "ineligible", "sec": 0.8}
+{"i": 140, "repo": "jdx/mise", "n_ai": 3362, "n_undisclosed": 2701, "n_bot": 661, "n_pre2022": 0, "no_code": 15, "bulk": 2, "status": "ok", "kept": {"ai": 363, "undisclosed": 349}, "sec": 21.5}
+{"i": 141, "repo": "OrchardCMS/OrchardCore", "status": "stalled", "error": "parser stalled over 8 min on a pre-2022 commit; stopped by hand after the time budget; repo dropped, SATD counts not looked at"}

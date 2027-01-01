@@ -14,6 +14,7 @@ That folder belongs to **Pipeline A** (experiment 1). Other data:
 | Pipeline B (experiments 2 and 3) | [Google Drive](https://drive.google.com/drive/folders/1FUEQaElRBKlYnNHx5tRConDKHigb5BBr?usp=sharing) |
 | 458k issues, input and output (experiment 4) | Links in the [run log](../experiments/04_inference_458k_issues/README.md) |
 | AI-agent SATD (experiment 5) | [In git](../experiments/05_ai_agent_satd/data/processed/satd_ai_vs_human.csv); raw data is described in the [experiment README](../experiments/05_ai_agent_satd/README.md#files-that-are-not-in-git) |
+| New 2026 commits (experiment 6) | [In git](../experiments/06_implicit_debt_retest/03_data/fresh2026/); what is left out is listed in the [experiment README](../experiments/06_implicit_debt_retest/README.md#files-that-are-not-in-git) |
 
 ### Folder structure on Drive (Pipeline A)
 

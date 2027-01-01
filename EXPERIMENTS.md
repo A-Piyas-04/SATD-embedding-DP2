@@ -10,12 +10,16 @@ Scores are **macro F1** on held-out data unless stated otherwise (1.00 is perfec
 | 3 | [BGE-M3 as a third encoder](#experiment-3-bge-m3-as-a-third-encoder) | August | Best overall average (0.926), but only slightly ahead of Qwen3 and E5 | [`experiments/03_…`](experiments/03_bge_m3_extension/) |
 | 4 | [Inference on 458,232 real issues](#experiment-4-inference-on-458232-real-issues) | September | 55% of issues flagged as SATD (title + description). No ground truth to check against | [`experiments/04_…`](experiments/04_inference_458k_issues/) |
 | 5 | [SATD written by AI coding agents](#experiment-5-satd-written-by-ai-coding-agents) | December | AI agents admit debt in different words, and the standard keyword list misses about half of it | [`experiments/05_…`](experiments/05_ai_agent_satd/) |
+| 6 | [Does the implicit-debt finding hold?](#experiment-6-does-the-implicit-debt-finding-hold) | December | Only partly. "Less explicit debt" repeated on new commits, "more implicit debt" did not, and both phrase lists miss most debt in AI code | [`experiments/06_…`](experiments/06_implicit_debt_retest/) |
 
 > **Read this before quoting any score from experiments 1–3.** Experiment 5 found that the training data contains
 > machine-made paraphrases of the same comments, and that a random split puts copies of test comments into the training set.
 > Simple word-based models drop sharply once this is corrected (for example 0.96 → 0.68). Our embedding models have
 > **not** been re-run with the corrected split yet, so their scores are probably too high by an unknown amount.
-> See [5.5](#55-are-our-earlier-scores-inflated).
+> See [5.5](#55-are-our-earlier-scores-inflated). Experiment 6 found the same drop in a fine-tuned RoBERTa model ([6.5](#65-does-the-paraphrase-leak-affect-fine-tuned-models)).
+>
+> **Read this before quoting experiment 5.** Its main finding, that AI writes more implicit debt, did not repeat on new 2026 commits.
+> Treat it as a result about the AIDev dataset, not about AI agents in general. See [6.3](#63-does-the-main-finding-repeat-on-new-commits).
 
 **How the experiments connect**
 
@@ -25,6 +29,7 @@ Scores are **macro F1** on held-out data unless stated otherwise (1.00 is perfec
 3  BGE-M3 ─────► a third encoder changes little
 4  458k issues ► the Pipeline A issue models, used at scale
 5  AI agents ──► new question: what about SATD written by AI? Also shows that 1–3 need a corrected re-run
+6  Re-test ────► checks experiment 5 and the MIDE detector. Part of the finding holds, part does not
 ```
 
 **Terms.** *Identification*: is this text SATD or not? *Categorization*: which type is it: code/design (C/D), requirement (REQ),
@@ -190,6 +195,9 @@ With both kinds counted together, the odds ratio is 0.82 [0.67, 1.01], so **we c
 
 The 64-keyword list used by the paper finds 86% of the human comments in our dataset but only 47% of the AI ones.
 
+> **Update from experiment 6.** The implicit result did not repeat on new commits ([6.3](#63-does-the-main-finding-repeat-on-new-commits)).
+> The 86% and 47% count only debt that our own two lists had already found, so they show how far the lists overlap, not how much debt is found in total ([6.2](#62-how-much-debt-do-both-lists-miss)).
+
 **What happens afterwards, inside the pull request**
 - AI-written explicit SATD is removed sooner (hazard ratio 2.80 [2.13, 3.70]), mostly by AI commits. In 34% of all removals the same commit also added new SATD, so part of this is rewording.
 - Pull requests that add explicit SATD are merged less often (59% vs 75%). After adjustment the odds ratio is 0.76 [0.64, 0.91]. This is an association, not a cause.
@@ -244,14 +252,129 @@ Not from the text of keyword-matched comments. With whole repositories held out,
 - The word-list labels come from an AI assistant, and each group has only 25 comments.
 - The implicit phrase list is our own and is not complete.
 - The human commits come from inside AI-agent pull requests, so they may not represent ordinary human work.
-- Nothing after the merge has been measured yet.
+- This experiment measured nothing after the merge. The later [MIDE study](research/implicit_ai_satd/) followed 300 merged items.
+
+---
+
+## Experiment 6: does the implicit-debt finding hold?
+
+**Question.** Experiment 5 found that AI agents admit debt in quiet words. The later [MIDE study](research/implicit_ai_satd/) built a detector for that debt and reported that it finds 56% of it. Do these claims survive stricter checks?
+
+**Short answer.** Only partly.
+
+| Earlier claim | Earlier result | Result now | Verdict |
+|---|---|---|---|
+| AI writes less explicit debt | odds ratio 0.50 | 0.69 [0.52, 0.91] | **Holds**, but weaker |
+| AI writes more implicit debt | odds ratio 2.45 | 1.09 [0.73, 1.65] | **Did not repeat** |
+| MIDE finds 56% of implicit AI debt | 56% at 5.3% false alarms | MIDE-style model: 44%, or 22% with the phrases hidden | **Inflated by the phrase list** |
+| The keyword list finds 47% of AI debt | 47% | Both lists together find about 26% of all AI debt | **Too optimistic** |
+| Paraphrase copies inflate scores | word models, small encoders | fine-tuned RoBERTa too | **Confirmed, and wider** |
+| Embeddings beat BERT at typing debt | 0.90–0.96 | Not re-run | **Still unconfirmed** |
+
+> **The labels behind 6.2 and 6.4 were made by AI assistants, not people.** Those results are provisional until two people label the [rater sheet](experiments/06_implicit_debt_retest/08_for_human_raters/human_rater_sheet.xlsx).
+
+Full details: [experiment folder](experiments/06_implicit_debt_retest/) · [report (PDF)](experiments/06_implicit_debt_retest/REPORT.pdf) · [plan and every change to it](experiments/06_implicit_debt_retest/02_protocol/PROTOCOL.md) · [audit](experiments/06_implicit_debt_retest/09_audit/audit_report.md)
+
+### 6.1 Did the detector learn debt, or the phrase list?
+
+The phrases that *define* implicit debt, such as "for now", are also inputs to MIDE. So we hid them and tested again, on 2,516 implicit comments and 3,754 ordinary ones. All models were trained on human comments.
+
+| Implicit debt found, at 5% false alarms | Phrases visible | Phrases hidden |
+|---|---:|---:|
+| Word features | 37% | 21% |
+| MIDE's hand-made features only | 43% | 17% |
+| RoBERTa embedding | 26% | 19% |
+| **MIDE-style** (embedding + features) | **44%** | **22%** |
+| Fine-tuned RoBERTa | 9% | 9% |
+
+- **The phrases cause the drop, not the damaged text.** Deleting a different piece of the same length leaves word features at 38%.
+- **There is some real signal beyond the list.** Text models trained on AI comments with the phrases hidden still recognise phrase types they never saw (average AUC 0.80–0.82, where 0.50 is guessing).
+
+This is a rebuild in MIDE's style, **not** the original MIDE. Hiding a phrase also removes some meaning, so the true effect of the list may be smaller.
+([scores](experiments/06_implicit_debt_retest/05_results/q1_summary.csv) · [figure](experiments/06_implicit_debt_retest/07_figures/fig1_circularity.png))
+
+### 6.2 How much debt do both lists miss?
+
+Two AI labellers judged 2,700 comments from new commits without seeing who wrote them. They agreed well: κ = 0.89 overall, and 0.75 on comments that no list matched.
+
+| | AI, 2026 | Other, 2026 | Human, 2020–21 |
+|---|---:|---:|---:|
+| **Debt that both lists miss** | **74%** [55, 83] | 64% [37, 77] | 29% [11, 41] |
+| All debt, per 1,000 comments | 8.4 | 18.7 | 20.4 |
+| With an explicit marker | 1.9 | 6.3 | 13.8 |
+| Without a marker | 6.5 | 12.4 | 6.7 |
+
+AI code and older human code hold about the same amount of *unmarked* debt (6.5 and 6.7). AI code has far fewer TODO-style markers. So a better claim may be **"AI marks less of its debt"**, not "AI hides more debt".
+
+**Be careful with the 74%.** It rests on 11 comments. The first labelling round alone gives 87%, and the second gives 59%.
+([numbers](experiments/06_implicit_debt_retest/05_results/q2_missed_debt.json) · [figure](experiments/06_implicit_debt_retest/07_figures/fig2_missed_debt.png))
+
+### 6.3 Does the main finding repeat on new commits?
+
+We mined 48,149 commits from 98 repositories: 15,199 by AI, 21,065 others from 2026, and 11,885 from 2020–21. The rules were fixed before any debt was counted.
+
+| AI compared with other 2026 commits | Explicit SATD | Implicit SATD |
+|---|---:|---:|
+| Experiment 5 (AIDev, 2025) | 0.50 [0.40, 0.62] | 2.45 [1.91, 3.14] |
+| **New commits (main measure)** | **0.69** [0.52, 0.91] | **1.09** [0.73, 1.65] |
+| New commits, without one repository full of generated code | 0.71 [0.54, 0.94] | 0.91 [0.65, 1.25] |
+
+Three things could explain the difference:
+- AIDev includes unfinished commits inside pull requests. The new data holds only merged code.
+- "Other" commits may contain AI work that nobody disclosed, which pulls the ratio towards 1.
+- Agents may have changed since 2025.
+
+The implicit list also works badly on new code: 61% of its AI matches are generated text such as "placeholder for future optional parameters".
+This does not prove experiment 5 wrong, but we can't present its implicit result as a general fact about AI agents.
+([full table](experiments/06_implicit_debt_retest/05_results/fresh_replication.md) · [dataset](experiments/06_implicit_debt_retest/03_data/fresh2026/) · [figure](experiments/06_implicit_debt_retest/07_figures/fig3_replication.png))
+
+### 6.4 Can any detector find the missed debt?
+
+Not well. We tested 15 detectors on 2,460 comments that no list matched. 36 of them are debt, and no model had trained on the same repositories.
+
+- AUC runs from 0.62 to 0.81 and the intervals overlap, so **no detector clearly wins**.
+- MIDE-style models have the two highest scores (0.81 and 0.80), so the idea may still be useful.
+- Real debt is about 1% of these comments. At 5% false alarms, only about 3 to 8 of every 100 flagged comments would be real debt.
+
+([scores](experiments/06_implicit_debt_retest/05_results/q3_blind_test_with_ft.csv) · [figure](experiments/06_implicit_debt_retest/07_figures/fig5_blind_test.png))
+
+### 6.5 Does the paraphrase leak affect fine-tuned models?
+
+Yes. This extends [5.5](#55-are-our-earlier-scores-inflated) to a fine-tuned transformer. The table shows macro F1 for typing SATD with a random split, and with copies kept together and only original comments scored.
+
+| Model | Commits: random | Corrected | Pull requests: random | Corrected |
+|---|---:|---:|---:|---:|
+| Word features | 0.99 | **0.63** | 0.98 | **0.53** |
+| **Fine-tuned RoBERTa** | 0.93 | **0.53** | 0.90 | **0.45** |
+| RoBERTa embedding + logistic regression | 0.88 | **0.44** | 0.85 | **0.40** |
+| RoBERTa embedding + XGBoost | 0.87 | **0.36** | 0.86 | **0.32** |
+
+Without the leak, plain word features beat RoBERTa on both. Qwen3, E5 and BGE-M3 still need this test.
+([scores](experiments/06_implicit_debt_retest/05_results/q5_summary.csv) · [figure](experiments/06_implicit_debt_retest/07_figures/fig4_leakage.png))
+
+### 6.6 What went wrong along the way
+
+- **Mining.** 142 repositories were tried and 98 kept. 40 did not qualify, 2 timed out, 1 failed and 1 stalled. Mining restarted twice to fix how AI authorship is detected, before any debt was counted.
+- **Models.** Hugging Face could not be reached, so RoBERTa came from a spaCy package, and Qwen3, E5, BGE-M3 and the original MIDE were not tested. Only RoBERTa's top 4 layers were fine-tuned, on a CPU.
+- **Audit.** It found intervals that were too narrow, training data that shared repositories with the blind test, and one incomplete run. These were fixed, and the numbers above are from after the fixes.
+
+The [experiment README](experiments/06_implicit_debt_retest/README.md#what-went-wrong-and-what-was-done) lists every problem and what was done about it.
+
+### Limits of experiment 6
+
+- The labels come from AI, and one labeller already knew the project's hypothesis. The auditor was also one of the two labellers, so label quality has not been checked independently.
+- Only 36 debt comments fall outside the lists, so the detectors can't be ranked.
+- 2020–21 is a different era, not just a time without AI agents.
+- The plan changed along the way, including a second labelling round decided after seeing the first. Every change is in the [protocol](experiments/06_implicit_debt_retest/02_protocol/PROTOCOL.md).
 
 ---
 
 ## What to do next
 
-1. **Two people label the 150-comment sample** and report Cohen's κ. Use [`rater_sheet_blind.xlsx`](experiments/05_ai_agent_satd/data/processed/rater_sheet_blind.xlsx), one copy each.
-2. **Re-run the embedding models with the corrected split.** [`kaggle_gpu_transfer.ipynb`](experiments/05_ai_agent_satd/notebooks/kaggle_gpu_transfer.ipynb) is ready for Qwen3 + XGBoost and CodeBERT but **has never been run**. E5 and BGE-M3 would need to be added.
-3. Label about 1,000 comments and train a detector for implicit SATD. This is the proposed main thesis contribution.
-4. Repeat the measures on AIDev v5, and follow merged SATD up to the current version of each repository.
-5. Older open items: save the debt type for the 458k issues, and try the [keyword features](data/keywords/).
+1. **Two people label the 400-comment sheet** from experiment 6 and report Cohen's κ. Use [`human_rater_sheet.xlsx`](experiments/06_implicit_debt_retest/08_for_human_raters/human_rater_sheet.xlsx), one copy each. The results in 6.2 and 6.4 depend on it.
+   Two older sheets are also still open: [150 comments](experiments/05_ai_agent_satd/data/processed/rater_sheet_blind.xlsx) (experiment 5) and [240 comments](research/implicit_ai_satd/human_validation/rater_sheet_blind_v2.xlsx) (MIDE study).
+2. **Change the claims in the MIDE paper.** Present implicit debt as an AIDev result that did not repeat on merged 2026 code. The title "Hidden in Plain Sight" is already used by [another SATD paper](https://arxiv.org/abs/2511.01529).
+3. **Find out why the new commits differ.** Compare debt before and after merging in the same pull requests.
+4. **Re-run the embedding models with the corrected split, and test MIDE with the phrases hidden.** [`kaggle_gpu_transfer.ipynb`](experiments/05_ai_agent_satd/notebooks/kaggle_gpu_transfer.ipynb) is ready for Qwen3 + XGBoost and CodeBERT but **has never been run**. E5 and BGE-M3 would need to be added.
+5. **Build a benchmark:** about 2,000 comments labelled by people and chosen *without* any phrase list. This is the proposed main thesis contribution. It replaces the earlier plan to label 1,000 comments for an implicit-SATD detector.
+6. Older open items: repeat the measures on AIDev v5, save the debt type for the 458k issues, and try the [keyword features](data/keywords/).
